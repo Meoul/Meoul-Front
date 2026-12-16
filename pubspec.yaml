@@ -1,0 +1,29 @@
+name: meoul
+description: 머문 곳에는 여운이 남고, 여운은 울림이 되어 닿는다.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+
+# 아이콘을 바꾸면 `dart run flutter_launcher_icons`로 다시 만든다
+flutter_launcher_icons:
+  image_path: assets/images/app_logo.png
+  ios: true
+  android: true
+  remove_alpha_ios: true

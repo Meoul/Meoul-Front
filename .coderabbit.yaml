@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: ko-KR
+early_access: false
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - dev
+      - main
+  path_filters:
+    - "!**/*.g.dart"
+    - "!**/*.freezed.dart"
+    - "!ios/**"
+    - "!android/**"
+    - "!pubspec.lock"
+  path_instructions:
+    - path: "lib/features/**"
+      instructions: |
+        feature끼리 직접 import하지 않는지 본다. 공유가 필요하면 shared로 옮긴다.
+        presentation이 data를 직접 import하지 않는지, domain에 Flutter import가 없는지 본다.
+        화면 코드에 색상 · 간격 리터럴이 없고 design_system 토큰만 쓰는지 본다.
+    - path: "lib/design_system/**"
+      instructions: design_system이 features를 import하지 않는지 본다.
+    - path: "**/*.dart"
+      instructions: |
+        import는 상대경로 대신 package:meoul/... 절대경로를 쓴다.
+        print 대신 로거를 쓴다. 주석은 왜 그렇게 했는지만 한 줄로 남긴다.
+chat:
+  auto_reply: true
