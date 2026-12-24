@@ -12,12 +12,14 @@
 - `core/`는 위치·권한·네트워크 같은 기술 인프라를 맡으며 머울의 기능 규칙을 담지 않는다.
 - `design_system/`은 `core/util/`만 참조한다. `shared/`는 `core/`만 참조하며 공용 도메인 코드는 순수 Dart로 유지한다.
 - 각 feature는 `design_system/`, `shared/`, `core/`를 사용할 수 있다. 다른 feature의 화면·컨트롤러·구현을 직접 import하지 않는다.
-- feature 안에서는 `presentation → domain ← data` 방향을 지킨다. `domain`은 순수 Dart로 유지하고 DTO는 `data/` 경계에서 엔티티로 변환한다.
+- feature 안에서는 `presentation → domain ← data` 방향을 지킨다. `presentation`은 `data`를 직접 import하지 않는다.
+- `domain`은 순수 Dart로 유지하고 DTO는 `data/` 경계에서 엔티티로 변환한다.
 - 여러 feature가 쓰는 엔티티·저장소 인터페이스·mock은 각각 `shared/entity/`, `shared/repository/`, `shared/data/`에 둔다. 전용 코드는 해당 feature에 둔다.
 - 새 feature는 필요한 폴더만 만든다. 외부에서는 각 폴더의 공개 barrel을 `package:meoul/...` 경로로 import한다.
 - 컨트롤러는 저장소 인터페이스를 호출한다. 여러 저장소를 묶거나 규칙을 판정할 때 UseCase를 둔다.
 - mock과 실 API 구현의 선택은 `app/di/`에서 한다. mock으로 지연·실패·빈 결과를 재현할 수 있게 한다.
-- 운영자 권한은 서버의 `User.role`을 기준으로 삼는다. 라우터 가드와 설정 메뉴가 같은 권한 상태를 사용하도록 연결한다.
+- 운영자 여부는 서버가 반환한 `User.role`로만 판단한다. H 그룹 화면 진입은 `app/router/guards.dart` 한 곳에서만 제한한다.
+- 위젯에 `if (isAdmin)`을 두지 않는다. G1 설정의 관리자 섹션 노출 여부는 라우터 가드와 같은 `isAdminProvider` 하나로 결정한다.
 
 ## 화면과 코드
 
@@ -25,7 +27,7 @@
 - 시안과 명세가 엇갈리면 화면 ID와 동작 차이를 기록한다.
 - `design_system/theme/`의 시맨틱 토큰과 공용 위젯을 먼저 사용한다. 화면에 색상·간격 리터럴을 두지 않는다.
 - 화면 파일명은 `b5_resonance_screen.dart`처럼 Figma ID를 포함한다. 상태 변형은 컨트롤러에 둔다.
-- 시트·모달은 `_sheet.dart`·`_modal.dart`로 구분하고 현재 화면 위에 띄운다.
+- 시트·모달은 `_sheet.dart`·`_modal.dart`로 구분하고 라우트를 주지 않는다.
 - 파일명은 `snake_case.dart`, 폴더는 소문자 단수형, 클래스는 `UpperCamelCase`, 변수·함수는 `lowerCamelCase`를 사용한다.
 - `const` 생성자와 `StatelessWidget`을 우선한다. 로그는 로거로 남기고, 주석은 코드에서 알기 어려운 이유만 짧게 적는다.
 
@@ -53,4 +55,5 @@ flutter test
 - 커밋은 `{type}(#{issue-number}): {요약}` 한 줄로 쓴다. 타입은 소문자, 요약은 한국어 50자 이내로 쓰고 마침표는 생략한다.
   - 커밋 메시지 예시 `docs(#4): 프론트 AGENTS.md 추가`
 - PR 제목은 `[Type] 작업 내용` 형식을 쓴다. [PR 템플릿](.github/PULL_REQUEST_TEMPLATE.md)에 맞춰 작성하고 PR 본문 상단의 ‘관련 이슈’ 섹션에 `Closes #이슈번호`를 넣는다.
+- PR에도 관련 이슈와 같은 타입 라벨·영역 라벨·마일스톤을 붙인다.
 - 화면 변경은 Before/After를 첨부하고, 구조 변경은 템플릿의 구조 체크리스트를 작성한다. CI 통과·사람 리뷰 승인 1명 이상·리뷰 대화 해결 후 머지한다.
