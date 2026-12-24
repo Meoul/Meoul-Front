@@ -1,3 +1,5 @@
+export 'package:meoul/design_system/component/icon/meoul_icon.dart';
+export 'package:meoul/design_system/component/icon/meoul_icons.dart';
 export 'package:meoul/design_system/theme/extension/meoul_colors.dart';
 export 'package:meoul/design_system/theme/extension/theme_context.dart';
 export 'package:meoul/design_system/theme/meoul_theme.dart';
