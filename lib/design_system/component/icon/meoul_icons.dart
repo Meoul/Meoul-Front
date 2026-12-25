@@ -7,13 +7,17 @@ enum MeoulIcons {
     (asset: 'archive_handle', left: 9.1, top: 11.3),
   ]),
   bell('bell'),
+  block('block'),
   camera('camera'),
   check('check'),
   chevronLeft('chevron_left'),
   chevronRight('chevron_right'),
   clock('clock'),
   close('close'),
+  coin('coin'),
+  copy('copy'),
   disc('disc'),
+  download('download'),
   external('external'),
   home('home'),
   journey('journey'),
@@ -34,13 +38,17 @@ enum MeoulIcons {
     (asset: 'pocket_lid', left: 2.7, top: 2.5),
     (asset: 'pocket_handle', left: 8.3, top: 10.3),
   ]),
+  report('report'),
   search('search'),
   send('send'),
   settings('settings'),
+  share('share'),
   sparkle('sparkle'),
   swap('swap'),
   take('take'),
-  trash('trash');
+  trash('trash'),
+  video('video'),
+  warning('warning');
 
   const MeoulIcons(
     String asset, {

@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/download">
+<path id="arrow" d="M12 4V14.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+<path id="head" d="M7.5 10L12 14.5L16.5 10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+<path id="tray" d="M4.5 15.5V18C4.5 19.3333 5.16667 20 6.5 20H17.5C18.8333 20 19.5 19.3333 19.5 18V15.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+</g>
+</svg>
