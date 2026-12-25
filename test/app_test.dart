@@ -23,6 +23,8 @@ void main() {
       expect(context.colors.textPrimary, text);
       expect(theme.scaffoldBackgroundColor, surface);
       expect(theme.colorScheme.primary, context.colors.brandPrimary);
+      expect(theme.colorScheme.onInverseSurface, surface);
+      expect(theme.colorScheme.inverseSurface, isNot(surface));
       expect(theme.textTheme.bodyMedium?.color, text);
       expect(theme.textTheme.bodyMedium?.fontFamily, 'Pretendard');
     }
@@ -36,7 +38,7 @@ void main() {
     await tester.pumpAndSettle();
     expectTheme(
       Brightness.dark,
-      const Color(0xFF1A1722),
+      const Color(0xFF0E0C13),
       const Color(0xFFFAFAFA),
     );
   });

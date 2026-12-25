@@ -127,6 +127,7 @@ abstract final class MeoulTypography {
 
   static const numericLarge = TextStyle(
     fontFamily: numericFamily,
+    fontFeatures: [FontFeature.tabularFigures()],
     fontSize: 28,
     fontWeight: FontWeight.w600,
     height: 41 / 28,
@@ -135,6 +136,7 @@ abstract final class MeoulTypography {
 
   static const numericSmall = TextStyle(
     fontFamily: numericFamily,
+    fontFeatures: [FontFeature.tabularFigures()],
     fontSize: 14,
     fontWeight: FontWeight.w600,
     height: 20 / 14,
@@ -143,9 +145,18 @@ abstract final class MeoulTypography {
 
   static const numericBadge = TextStyle(
     fontFamily: numericFamily,
+    fontFeatures: [FontFeature.tabularFigures()],
     fontSize: 11,
     fontWeight: FontWeight.w600,
     height: 14 / 11,
     letterSpacing: 0,
+  );
+
+  static const numericChip = TextStyle(
+    fontFamily: numericFamily,
+    fontSize: 10,
+    fontWeight: FontWeight.w500,
+    height: 13 / 10,
+    letterSpacing: -0.22,
   );
 }

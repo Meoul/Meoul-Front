@@ -41,17 +41,17 @@ abstract final class ColorTokens {
   static const warning = Color(0xFF_E8912A);
   static const info = Color(0xFF_3B7FC4);
   static const dangerStrong = Color(0xFF_C1352A);
-  static const danger = Color(0xFF_DC4436);
+  static const danger = Color(0xFF_F02C1A);
   static const dangerSoft = Color(0xFF_F26B5E);
 
   static const white = Color(0xFF_FFFFFF);
   static const paper = Color(0xFF_FCFAF7);
-  static const inverse = Color(0xFF_0E0C13);
+  static const darkSurface = Color(0xFF_0E0C13);
 
   static const light = MeoulColors(
     bgSurface: white,
     bgSunken: Color(0xFF_F7F6F9),
-    bgInverse: inverse,
+    bgInverse: darkSurface,
     borderSubtle: neutral100,
     borderDefault: neutral200,
     borderStrong: neutral400,
@@ -82,9 +82,9 @@ abstract final class ColorTokens {
   );
 
   static const dark = MeoulColors(
-    bgSurface: Color(0xFF_1A1722),
-    bgSunken: Color(0xFF_15121C),
-    bgInverse: inverse,
+    bgSurface: darkSurface,
+    bgSunken: Color(0xFF_1A1722),
+    bgInverse: white,
     borderSubtle: neutral800,
     borderDefault: neutral700,
     borderStrong: neutral600,

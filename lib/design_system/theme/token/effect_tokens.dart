@@ -37,6 +37,6 @@ abstract final class MeoulEffects {
   ];
 
   static const elevationCard = [
-    BoxShadow(color: Color(0x33_959DA5), offset: Offset(0, 8), blurRadius: 24),
+    BoxShadow(color: Color(0x33_959DA5), offset: Offset(0, 8), blurRadius: 19),
   ];
 }

@@ -46,7 +46,7 @@ abstract final class MeoulTheme {
         outline: colors.borderDefault,
         outlineVariant: colors.borderSubtle,
         inverseSurface: colors.bgInverse,
-        onInverseSurface: colors.textInverse,
+        onInverseSurface: colors.bgSurface,
       ),
       disabledColor: colors.textDisabled,
       fontFamily: MeoulTypography.baseFamily,
