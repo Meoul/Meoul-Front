@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/note">
+<path id="envelope" d="M7.116 13.155V2.001H18.336V12.99" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+<path id="fold 1" d="M7.116 2.001L17.973 12.858" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+<path id="fold 2" d="M18.336 2.001L12.726 7.611" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+<path id="card" d="M3.552 16.785L12.726 7.611L17.973 12.858L8.832 21.999L3.552 16.785Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+<path id="stamp" d="M13.716 17.115L16.191 19.59L20.448 15.333L17.973 12.858" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+</g>
+</svg>

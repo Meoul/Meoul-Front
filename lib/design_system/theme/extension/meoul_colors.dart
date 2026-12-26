@@ -1,0 +1,181 @@
+import 'package:flutter/material.dart';
+
+@immutable
+class MeoulColors extends ThemeExtension<MeoulColors> {
+  const MeoulColors({
+    required this.bgSurface,
+    required this.bgSunken,
+    required this.bgInverse,
+    required this.borderSubtle,
+    required this.borderDefault,
+    required this.borderStrong,
+    required this.borderBrand,
+    required this.brandPrimary,
+    required this.brandPressed,
+    required this.brandSubtle,
+    required this.brandOn,
+    required this.brandSecondary,
+    required this.brandSecondarySubtle,
+    required this.fillStrong,
+    required this.fillOnStrong,
+    required this.mapGround,
+    required this.mapRoad,
+    required this.mapBlock,
+    required this.textPrimary,
+    required this.textSecondary,
+    required this.textTertiary,
+    required this.textDisabled,
+    required this.textInverse,
+    required this.textBrand,
+    required this.feedbackSuccess,
+    required this.feedbackWarning,
+    required this.feedbackInfo,
+    required this.feedbackDangerStrong,
+    required this.feedbackDanger,
+    required this.feedbackDangerSoft,
+  });
+
+  final Color bgSurface;
+  final Color bgSunken;
+  final Color bgInverse;
+  final Color borderSubtle;
+  final Color borderDefault;
+  final Color borderStrong;
+  final Color borderBrand;
+  final Color brandPrimary;
+  final Color brandPressed;
+  final Color brandSubtle;
+  final Color brandOn;
+  final Color brandSecondary;
+  final Color brandSecondarySubtle;
+  final Color fillStrong;
+  final Color fillOnStrong;
+  final Color mapGround;
+  final Color mapRoad;
+  final Color mapBlock;
+  final Color textPrimary;
+  final Color textSecondary;
+  final Color textTertiary;
+  final Color textDisabled;
+  final Color textInverse;
+  final Color textBrand;
+  final Color feedbackSuccess;
+  final Color feedbackWarning;
+  final Color feedbackInfo;
+  final Color feedbackDangerStrong;
+  final Color feedbackDanger;
+  final Color feedbackDangerSoft;
+
+  @override
+  MeoulColors copyWith({
+    Color? bgSurface,
+    Color? bgSunken,
+    Color? bgInverse,
+    Color? borderSubtle,
+    Color? borderDefault,
+    Color? borderStrong,
+    Color? borderBrand,
+    Color? brandPrimary,
+    Color? brandPressed,
+    Color? brandSubtle,
+    Color? brandOn,
+    Color? brandSecondary,
+    Color? brandSecondarySubtle,
+    Color? fillStrong,
+    Color? fillOnStrong,
+    Color? mapGround,
+    Color? mapRoad,
+    Color? mapBlock,
+    Color? textPrimary,
+    Color? textSecondary,
+    Color? textTertiary,
+    Color? textDisabled,
+    Color? textInverse,
+    Color? textBrand,
+    Color? feedbackSuccess,
+    Color? feedbackWarning,
+    Color? feedbackInfo,
+    Color? feedbackDangerStrong,
+    Color? feedbackDanger,
+    Color? feedbackDangerSoft,
+  }) {
+    return MeoulColors(
+      bgSurface: bgSurface ?? this.bgSurface,
+      bgSunken: bgSunken ?? this.bgSunken,
+      bgInverse: bgInverse ?? this.bgInverse,
+      borderSubtle: borderSubtle ?? this.borderSubtle,
+      borderDefault: borderDefault ?? this.borderDefault,
+      borderStrong: borderStrong ?? this.borderStrong,
+      borderBrand: borderBrand ?? this.borderBrand,
+      brandPrimary: brandPrimary ?? this.brandPrimary,
+      brandPressed: brandPressed ?? this.brandPressed,
+      brandSubtle: brandSubtle ?? this.brandSubtle,
+      brandOn: brandOn ?? this.brandOn,
+      brandSecondary: brandSecondary ?? this.brandSecondary,
+      brandSecondarySubtle: brandSecondarySubtle ?? this.brandSecondarySubtle,
+      fillStrong: fillStrong ?? this.fillStrong,
+      fillOnStrong: fillOnStrong ?? this.fillOnStrong,
+      mapGround: mapGround ?? this.mapGround,
+      mapRoad: mapRoad ?? this.mapRoad,
+      mapBlock: mapBlock ?? this.mapBlock,
+      textPrimary: textPrimary ?? this.textPrimary,
+      textSecondary: textSecondary ?? this.textSecondary,
+      textTertiary: textTertiary ?? this.textTertiary,
+      textDisabled: textDisabled ?? this.textDisabled,
+      textInverse: textInverse ?? this.textInverse,
+      textBrand: textBrand ?? this.textBrand,
+      feedbackSuccess: feedbackSuccess ?? this.feedbackSuccess,
+      feedbackWarning: feedbackWarning ?? this.feedbackWarning,
+      feedbackInfo: feedbackInfo ?? this.feedbackInfo,
+      feedbackDangerStrong: feedbackDangerStrong ?? this.feedbackDangerStrong,
+      feedbackDanger: feedbackDanger ?? this.feedbackDanger,
+      feedbackDangerSoft: feedbackDangerSoft ?? this.feedbackDangerSoft,
+    );
+  }
+
+  @override
+  MeoulColors lerp(MeoulColors? other, double t) {
+    if (other == null) return this;
+
+    Color blend(Color from, Color to) => Color.lerp(from, to, t)!;
+
+    return MeoulColors(
+      bgSurface: blend(bgSurface, other.bgSurface),
+      bgSunken: blend(bgSunken, other.bgSunken),
+      bgInverse: blend(bgInverse, other.bgInverse),
+      borderSubtle: blend(borderSubtle, other.borderSubtle),
+      borderDefault: blend(borderDefault, other.borderDefault),
+      borderStrong: blend(borderStrong, other.borderStrong),
+      borderBrand: blend(borderBrand, other.borderBrand),
+      brandPrimary: blend(brandPrimary, other.brandPrimary),
+      brandPressed: blend(brandPressed, other.brandPressed),
+      brandSubtle: blend(brandSubtle, other.brandSubtle),
+      brandOn: blend(brandOn, other.brandOn),
+      brandSecondary: blend(brandSecondary, other.brandSecondary),
+      brandSecondarySubtle: blend(
+        brandSecondarySubtle,
+        other.brandSecondarySubtle,
+      ),
+      fillStrong: blend(fillStrong, other.fillStrong),
+      fillOnStrong: blend(fillOnStrong, other.fillOnStrong),
+      mapGround: blend(mapGround, other.mapGround),
+      mapRoad: blend(mapRoad, other.mapRoad),
+      mapBlock: blend(mapBlock, other.mapBlock),
+      textPrimary: blend(textPrimary, other.textPrimary),
+      textSecondary: blend(textSecondary, other.textSecondary),
+      textTertiary: blend(textTertiary, other.textTertiary),
+      textDisabled: blend(textDisabled, other.textDisabled),
+      textInverse: blend(textInverse, other.textInverse),
+      textBrand: blend(textBrand, other.textBrand),
+      feedbackSuccess: blend(feedbackSuccess, other.feedbackSuccess),
+      feedbackWarning: blend(feedbackWarning, other.feedbackWarning),
+      feedbackInfo: blend(feedbackInfo, other.feedbackInfo),
+      feedbackDangerStrong: blend(
+        feedbackDangerStrong,
+        other.feedbackDangerStrong,
+      ),
+      feedbackDanger: blend(feedbackDanger, other.feedbackDanger),
+      feedbackDangerSoft: blend(feedbackDangerSoft, other.feedbackDangerSoft),
+    );
+  }
+}

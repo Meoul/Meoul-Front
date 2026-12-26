@@ -1,0 +1,116 @@
+import 'package:flutter/material.dart';
+import 'package:meoul/design_system/theme/extension/meoul_colors.dart';
+
+// 기본 팔레트는 디자인 시스템 내부에서만 쓰고 화면에는 역할별 색상을 공개한다.
+abstract final class ColorTokens {
+  static const main900 = Color(0xFF_56190C);
+  static const main800 = Color(0xFF_6E200F);
+  static const main700 = Color(0xFF_932B14);
+  static const main600 = Color(0xFF_B8361A);
+  static const main500 = Color(0xFF_C43A1B);
+  static const main400 = Color(0xFF_DD411F);
+  static const main300 = Color(0xFF_F54822);
+  static const main200 = Color(0xFF_FCC6BA);
+  static const main100 = Color(0xFF_FEE4DE);
+  static const main50 = Color(0xFF_FEEDE9);
+
+  static const secondary900 = Color(0xFF_002A2E);
+  static const secondary800 = Color(0xFF_00363B);
+  static const secondary700 = Color(0xFF_00484F);
+  static const secondary600 = Color(0xFF_005A62);
+  static const secondary500 = Color(0xFF_006069);
+  static const secondary400 = Color(0xFF_006C76);
+  static const secondary300 = Color(0xFF_007883);
+  static const secondary200 = Color(0xFF_B0D5D9);
+  static const secondary100 = Color(0xFF_D9EBEC);
+  static const secondary50 = Color(0xFF_E6F2F3);
+
+  static const neutral900 = Color(0xFF_141414);
+  static const neutral850 = Color(0xFF_212121);
+  static const neutral800 = Color(0xFF_2E2E2E);
+  static const neutral700 = Color(0xFF_4D4D4D);
+  static const neutral600 = Color(0xFF_6B6B6B);
+  static const neutral500 = Color(0xFF_8C8C8C);
+  static const neutral400 = Color(0xFF_B2B2B2);
+  static const neutral300 = Color(0xFF_D1D1D1);
+  static const neutral200 = Color(0xFF_E5E5E5);
+  static const neutral100 = Color(0xFF_F2F2F2);
+  static const neutral50 = Color(0xFF_FAFAFA);
+
+  static const success = Color(0xFF_2E9E57);
+  static const warning = Color(0xFF_E8912A);
+  static const info = Color(0xFF_3B7FC4);
+  static const dangerStrong = Color(0xFF_C1352A);
+  static const danger = Color(0xFF_F02C1A);
+  static const dangerSoft = Color(0xFF_F26B5E);
+
+  static const white = Color(0xFF_FFFFFF);
+  static const paper = Color(0xFF_FCFAF7);
+  static const darkSurface = Color(0xFF_0E0C13);
+
+  static const light = MeoulColors(
+    bgSurface: white,
+    bgSunken: Color(0xFF_F7F6F9),
+    bgInverse: darkSurface,
+    borderSubtle: neutral100,
+    borderDefault: neutral200,
+    borderStrong: neutral400,
+    borderBrand: main300,
+    brandPrimary: main300,
+    brandPressed: main400,
+    brandSubtle: main100,
+    brandOn: white,
+    brandSecondary: secondary300,
+    brandSecondarySubtle: secondary50,
+    fillStrong: neutral900,
+    fillOnStrong: white,
+    mapGround: Color(0xFF_F4F2EE),
+    mapRoad: Color(0xFF_EAE7E1),
+    mapBlock: Color(0xCC_FFFFFF),
+    textPrimary: neutral900,
+    textSecondary: neutral600,
+    textTertiary: neutral600,
+    textDisabled: neutral400,
+    textInverse: white,
+    textBrand: main500,
+    feedbackSuccess: success,
+    feedbackWarning: warning,
+    feedbackInfo: info,
+    feedbackDangerStrong: dangerStrong,
+    feedbackDanger: danger,
+    feedbackDangerSoft: dangerSoft,
+  );
+
+  static const dark = MeoulColors(
+    bgSurface: darkSurface,
+    bgSunken: Color(0xFF_1A1722),
+    bgInverse: white,
+    borderSubtle: neutral800,
+    borderDefault: neutral700,
+    borderStrong: neutral600,
+    borderBrand: main300,
+    brandPrimary: main300,
+    brandPressed: main400,
+    brandSubtle: main900,
+    brandOn: white,
+    brandSecondary: secondary200,
+    brandSecondarySubtle: secondary900,
+    fillStrong: neutral50,
+    fillOnStrong: neutral900,
+    mapGround: Color(0xFF_16141C),
+    mapRoad: Color(0xFF_221F2A),
+    mapBlock: Color(0xFF_1D1A25),
+    textPrimary: neutral50,
+    textSecondary: neutral400,
+    textTertiary: neutral500,
+    textDisabled: neutral700,
+    textInverse: white,
+    textBrand: main200,
+    feedbackSuccess: success,
+    feedbackWarning: warning,
+    feedbackInfo: info,
+    feedbackDangerStrong: dangerStrong,
+    feedbackDanger: danger,
+    feedbackDangerSoft: dangerSoft,
+  );
+}

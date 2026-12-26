@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/video">
+<path id="frame" d="M8.5 4H15.5C18.5 4 20 5.5 20 8.5V15.5C20 18.5 18.5 20 15.5 20H8.5C5.5 20 4 18.5 4 15.5V8.5C4 5.5 5.5 4 8.5 4Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+<path id="play" d="M10.2 9L15 12L10.2 15V9Z" fill="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+</g>
+</svg>

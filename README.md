@@ -17,7 +17,7 @@ flutter run --dart-define-from-file=env.json
 | 항목 | 버전 |
 | --- | --- |
 | Flutter | 3.47.6 (stable) |
-| Dart | 3.10 이상 |
+| Dart | 3.13 이상 |
 
 ## 폴더 구조
 
