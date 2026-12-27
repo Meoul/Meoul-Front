@@ -65,12 +65,13 @@ void main() {
           labels: const ['노래 4', '쪽지 24'],
           selectedIndex: 0,
           badgeIndex: 1,
+          badgeCount: 1,
           onChanged: changes.add,
         ),
       ),
     );
     expect(tester.getSize(find.byType(MeoulSegmentTab)), const Size(353, 44));
-    final note = find.bySemanticsLabel('쪽지 24, 새 알림');
+    final note = find.bySemanticsLabel('쪽지 24, 새 알림 1개');
     expect(
       tester.getSemantics(note),
       isSemantics(isSelected: false, hasTapAction: true),
@@ -86,13 +87,17 @@ void main() {
 
   testWidgets('하단 탭은 안전 영역을 한 번만 적용하고 비활성 탭도 이름으로 선택할 수 있다', (tester) async {
     final changes = <int>[];
-    for (final width in [393.0, 320.0, 270.0]) {
+    for (final (width, bottom) in [
+      (393.0, 34.0),
+      (320.0, 0.0),
+      (270.0, 24.0),
+    ]) {
       await tester.pumpWidget(
         testApp(
           MediaQuery(
-            data: const MediaQueryData(padding: EdgeInsets.only(bottom: 34)),
+            data: MediaQueryData(padding: EdgeInsets.only(bottom: bottom)),
             child: MeoulBottomTabBar(
-              items: tabs,
+              items: bottomTabs(badgeCount: 1),
               selectedIndex: 1,
               onChanged: changes.add,
             ),
@@ -102,18 +107,125 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(
-        tester.getSize(find.byType(MeoulBottomTabBar)).height,
-        56 + 2 + 34,
+        tester.getSize(find.byType(MeoulBottomTabBar)),
+        Size(width, 64 + 8 + bottom),
       );
+      expect(tester.getSize(find.byType(BackdropFilter)), Size(width - 40, 64));
       expect(find.byType(MeoulIcon), findsNWidgets(4));
+      expect(find.text('보관함'), width == 270 ? findsNothing : findsOneWidget);
       expect(find.text('설정'), findsNothing);
       expect(
-        tester.getSemantics(find.bySemanticsLabel('보관함, 새 알림')),
+        tester.getSemantics(find.bySemanticsLabel('보관함, 새 알림 1개')),
         isSemantics(isSelected: true),
       );
       await tester.tap(find.bySemanticsLabel('설정'));
       await tester.pumpAndSettle();
     }
     expect(changes, [3, 3, 3]);
+  });
+
+  testWidgets('하단 탭은 선택한 항목에만 라벨과 배경을 표시한다', (tester) async {
+    final items = bottomTabs();
+    for (var selected = 0; selected < items.length; selected++) {
+      await tester.pumpWidget(
+        testApp(
+          MeoulBottomTabBar(
+            items: items,
+            selectedIndex: selected,
+            onChanged: (_) {},
+          ),
+          width: 393,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final bar = find.byType(MeoulBottomTabBar);
+      final surfaces = find.descendant(
+        of: bar,
+        matching: find.byType(Material),
+      );
+      expect(surfaces, findsNWidgets(items.length));
+      for (var i = 0; i < items.length; i++) {
+        final active = i == selected;
+        final surface = surfaces.at(i);
+        final icon = find.byType(MeoulIcon).at(i);
+        expect(tester.getSize(surface).height, 48);
+        expect(tester.getSize(icon), const Size.square(24));
+        expect(tester.widget<MeoulIcon>(icon).icon, items[i].icon);
+        expect(
+          tester.widget<MeoulIcon>(icon).color,
+          active ? Colors.white : const Color(0xFF_6B6B6B),
+        );
+        expect(
+          tester.widget<Material>(surface).color,
+          active ? const Color(0xB8_14141A) : Colors.transparent,
+        );
+        expect(
+          find.text(items[i].label),
+          active ? findsOneWidget : findsNothing,
+        );
+        expect(
+          tester.getTopLeft(icon) - tester.getTopLeft(surface),
+          Offset(active ? 18 : 14, 12),
+        );
+      }
+    }
+  });
+
+  testWidgets('선택과 무관하게 보관함 알림 수를 아이콘 우측 상단에 한 번만 읽어 준다', (tester) async {
+    for (final selected in [1, 3]) {
+      await tester.pumpWidget(
+        testApp(
+          MeoulBottomTabBar(
+            items: bottomTabs(badgeCount: 1),
+            selectedIndex: selected,
+            variant: MeoulTabBarVariant.tinted,
+            onChanged: (_) {},
+          ),
+          width: 393,
+        ),
+      );
+      final pocket = find.byType(MeoulIcon).at(1);
+      expect(
+        tester.getCenter(find.text('1')) - tester.getTopLeft(pocket),
+        const Offset(21, 4),
+      );
+      expect(find.bySemanticsLabel('보관함, 새 알림 1개'), findsOneWidget);
+      expect(find.bySemanticsLabel('1'), findsNothing);
+    }
+  });
+
+  testWidgets('양쪽 탭에서 부모가 알림 수를 갱신하고 0이면 배지를 숨긴다', (tester) async {
+    for (final count in [12, 0]) {
+      await tester.pumpWidget(
+        testApp(
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MeoulSegmentTab(
+                labels: const ['노래 4', '쪽지 24'],
+                selectedIndex: 1,
+                flat: true,
+                badgeIndex: 1,
+                badgeCount: count,
+                onChanged: (_) {},
+              ),
+              MeoulBottomTabBar(
+                items: bottomTabs(badgeCount: count),
+                selectedIndex: 0,
+                variant: MeoulTabBarVariant.solid,
+                onChanged: (_) {},
+              ),
+            ],
+          ),
+          width: 320,
+        ),
+      );
+      final suffix = count == 0 ? '' : ', 새 알림 12개';
+      expect(find.bySemanticsLabel('보관함$suffix'), findsOneWidget);
+      expect(find.bySemanticsLabel('쪽지 24$suffix'), findsOneWidget);
+      expect(find.text('12'), count == 0 ? findsNothing : findsNWidgets(2));
+      expect(find.text('0'), findsNothing);
+      expect(tester.takeException(), isNull);
+    }
   });
 }

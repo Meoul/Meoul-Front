@@ -347,22 +347,38 @@ Widget _tracks() {
 }
 
 Widget _tabs() {
+  final tabs = bottomTabs();
   return Column(
     mainAxisSize: MainAxisSize.min,
     spacing: 16,
     children: [
-      for (final index in [0, 1])
+      for (final (index, flat) in [(0, false), (1, false), (1, true)])
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: MeoulSegmentTab(
             labels: const ['노래 4', '쪽지 24'],
             selectedIndex: index,
-            badgeIndex: index == 0 ? 1 : null,
+            badgeIndex: 1,
+            badgeCount: 1,
+            flat: flat,
             onChanged: (_) {},
           ),
         ),
       for (var index = 0; index < tabs.length; index++)
         MeoulBottomTabBar(items: tabs, selectedIndex: index, onChanged: (_) {}),
+      for (final index in [1, 3])
+        MeoulBottomTabBar(
+          items: bottomTabs(badgeCount: 1),
+          selectedIndex: index,
+          variant: MeoulTabBarVariant.tinted,
+          onChanged: (_) {},
+        ),
+      MeoulBottomTabBar(
+        items: tabs,
+        selectedIndex: 0,
+        variant: MeoulTabBarVariant.solid,
+        onChanged: (_) {},
+      ),
     ],
   );
 }
