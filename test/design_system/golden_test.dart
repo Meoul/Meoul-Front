@@ -306,47 +306,63 @@ Widget _inputs() {
   ]);
 }
 
+Widget _optionChips({required bool glass}) {
+  return Row(
+    spacing: 7,
+    children: [
+      for (final (icon, label, value, highlight) in const [
+        (MeoulIcons.optionText, '글씨', '손글씨', true),
+        (MeoulIcons.optionSpark, '효과', '반딧불', true),
+        (MeoulIcons.optionVinyl, '레코드판', '기본', false),
+      ])
+        Expanded(
+          child: glass
+              ? MeoulOptionChip.glass(
+                  icon: icon,
+                  label: label,
+                  value: value,
+                  highlightIcon: highlight,
+                  onPressed: noop,
+                )
+              : MeoulOptionChip(
+                  icon: icon,
+                  label: label,
+                  value: value,
+                  onPressed: noop,
+                ),
+        ),
+    ],
+  );
+}
+
 Widget _controls() {
-  return _inset([
-    const Row(
-      spacing: 7,
-      children: [
-        Expanded(
-          child: MeoulOptionChip(
-            icon: MeoulIcons.optionText,
-            label: '글씨',
-            value: '손글씨',
-            onPressed: noop,
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    spacing: 16,
+    children: [
+      _inset([_optionChips(glass: false)]),
+      Builder(
+        builder: (context) => ColoredBox(
+          color: context.colors.brandBlack,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            child: _optionChips(glass: true),
           ),
         ),
-        Expanded(
-          child: MeoulOptionChip(
-            icon: MeoulIcons.optionSpark,
-            label: '효과',
-            value: '반딧불',
-            onPressed: noop,
-          ),
+      ),
+      _inset([
+        const Row(
+          children: [
+            MeoulRadio(selected: true, label: '선택', onPressed: noop),
+            MeoulRadio(selected: false, label: '미선택', onPressed: noop),
+            MeoulBadge(),
+          ],
         ),
-        Expanded(
-          child: MeoulOptionChip(
-            icon: MeoulIcons.optionVinyl,
-            label: '레코드판',
-            value: '기본',
-            onPressed: noop,
-          ),
-        ),
-      ],
-    ),
-    const Row(
-      children: [
-        MeoulRadio(selected: true, label: '선택', onPressed: noop),
-        MeoulRadio(selected: false, label: '미선택', onPressed: noop),
-        MeoulBadge(),
-      ],
-    ),
-    const MeoulDatePlace(date: '오늘', place: '성수역 3번 출구'),
-    const MeoulDatePlace(date: '2026. 9. 29', place: '뚝섬한강공원'),
-  ]);
+        const MeoulDatePlace(date: '오늘', place: '성수역 3번 출구'),
+        const MeoulDatePlace(date: '2026. 9. 29', place: '뚝섬한강공원'),
+      ]),
+    ],
+  );
 }
 
 Widget _tracks() {
