@@ -21,6 +21,7 @@ void main() {
     'controls': _controls,
     'tracks': _tracks,
     'tabs': _tabs,
+    'nav_bar': _navBar,
   };
 
   setUpAll(_loadAssets);
@@ -94,6 +95,9 @@ void main() {
 }
 
 Future<void> _loadAssets() async {
+  for (final asset in ['meoul_symbol', 'meoul_wordmark']) {
+    await SvgAssetLoader('assets/images/$asset.svg').loadBytes(null);
+  }
   for (final family in [
     MeoulTypography.baseFamily,
     MeoulTypography.numericFamily,
@@ -379,6 +383,24 @@ Widget _tabs() {
         variant: MeoulTabBarVariant.solid,
         onChanged: (_) {},
       ),
+    ],
+  );
+}
+
+Widget _navBar() {
+  return const Column(
+    mainAxisSize: MainAxisSize.min,
+    spacing: 16,
+    children: [
+      MeoulNavBar(title: '남길 노래 고르기', onLeadingPressed: noop),
+      MeoulNavBar(title: '보관함'),
+      MeoulNavBar(onLeadingPressed: noop),
+      MeoulNavBar.wordmark(onLeadingPressed: noop),
+      MeoulNavBar.wordmark(
+        leadingIcon: MeoulIcons.close,
+        onLeadingPressed: noop,
+      ),
+      MeoulNavBar.wordmark(),
     ],
   );
 }

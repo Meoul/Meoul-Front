@@ -11,6 +11,7 @@ export 'package:meoul/design_system/component/input/meoul_search_field.dart';
 export 'package:meoul/design_system/component/input/meoul_select_field.dart';
 export 'package:meoul/design_system/component/input/meoul_text_field.dart';
 export 'package:meoul/design_system/component/meta/meoul_date_place.dart';
+export 'package:meoul/design_system/component/navigation/meoul_nav_bar.dart';
 export 'package:meoul/design_system/component/tab/meoul_bottom_tab_bar.dart';
 export 'package:meoul/design_system/component/tab/meoul_segment_tab.dart';
 export 'package:meoul/design_system/theme/extension/meoul_colors.dart';
