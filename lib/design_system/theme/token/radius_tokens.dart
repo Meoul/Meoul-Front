@@ -6,7 +6,9 @@ abstract final class MeoulRadius {
   static const double compactTrackRow = 14;
   static const double candyBalanceChip = 14;
   static const double lg = 16;
+  static const double outlinedSearchField = 18;
   static const double xl = 20;
+  static const double floatingSearchField = 24;
   static const double xxl = 28;
   static const double full = 999;
 }

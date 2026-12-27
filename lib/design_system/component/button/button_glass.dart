@@ -16,19 +16,23 @@ class ButtonGlass extends StatelessWidget {
     this.highlight,
     this.outlined = false,
     this.borderRadius,
+    this.blurRadius,
   });
 
   final Color tint;
   final Gradient? highlight;
   final bool outlined;
   final BorderRadius? borderRadius;
+  final double? blurRadius;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final blur = outlined
-        ? MeoulEffects.chipGlassRadius
-        : MeoulEffects.buttonGlassRadius;
+    final blur =
+        blurRadius ??
+        (outlined
+            ? MeoulEffects.chipGlassRadius
+            : MeoulEffects.buttonGlassRadius);
     final radius =
         borderRadius ??
         (outlined ? outlineRadius : BorderRadius.circular(MeoulRadius.full));

@@ -23,6 +23,7 @@ abstract final class MeoulLayout {
   static const double bottomSheetButtonSafeAreaGap = 2;
 
   static const double inputHeight = 56;
+  static const double floatingSearchHeight = 48;
   static const double minTouchTarget = 44;
   static const double iconButtonIconSize = 24;
   static const double glassIconButtonSize = 36;

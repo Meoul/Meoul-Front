@@ -31,7 +31,9 @@ void main() {
       final name = '${sample.key}_${brightness.name}';
       final compare = Platform.isMacOS || _preview || autoUpdateGoldenFiles;
       testWidgets('${compare ? '골든' : '렌더링'} · $name', (tester) async {
-        await tester.binding.setSurfaceSize(const Size(393, 1080));
+        await tester.binding.setSurfaceSize(
+          Size(393, sample.key == 'inputs' ? 1280 : 1080),
+        );
         addTearDown(() => tester.binding.setSurfaceSize(null));
 
         final theme = brightness == Brightness.light
@@ -284,7 +286,9 @@ TextEditingController _controller([String text = '']) {
 }
 
 Widget _inputs() {
-  return _inset([
+  const songHint = '노래나 아티스트 검색';
+  const placeHint = '장소 이름으로 찾기';
+  final fields = _inset([
     for (var i = 0; i < 4; i++)
       MeoulTextField(
         controller: _controller(['', '가은', '가은', '가'][i]),
@@ -303,9 +307,49 @@ Widget _inputs() {
         showCheck: i == 2,
         onTap: noop,
       ),
-    MeoulSearchField(controller: _controller(), hintText: '노래나 아티스트 검색'),
-    MeoulSearchField(controller: _controller('뚝섬'), hintText: '장소 검색'),
+    MeoulSearchField(controller: _controller(), hintText: songHint),
+    MeoulSearchField(
+      controller: _controller(),
+      hintText: songHint,
+      variant: MeoulSearchFieldVariant.outlined,
+    ),
+    MeoulSearchField(
+      controller: _controller('뚝섬'),
+      hintText: placeHint,
+      variant: MeoulSearchFieldVariant.outlined,
+    ),
   ]);
+  final floating = MeoulSearchField(
+    controller: _controller(),
+    hintText: placeHint,
+    variant: MeoulSearchFieldVariant.floating,
+  );
+  const padding = EdgeInsets.symmetric(horizontal: 20, vertical: 12);
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: 16,
+    children: [
+      fields,
+      ColoredBox(
+        color: MeoulTheme.dark.colorScheme.surface,
+        child: Padding(
+          padding: padding,
+          child: MeoulSearchField(
+            controller: _controller('뚝섬'),
+            hintText: placeHint,
+            variant: MeoulSearchFieldVariant.glass,
+          ),
+        ),
+      ),
+      Builder(
+        builder: (context) => ColoredBox(
+          color: context.colors.mapGround,
+          child: Padding(padding: padding, child: floating),
+        ),
+      ),
+    ],
+  );
 }
 
 Widget _optionChips({required bool glass}) {

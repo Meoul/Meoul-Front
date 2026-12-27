@@ -5,9 +5,16 @@ abstract final class MeoulEffects {
   static const double buttonGlassRadius = 2;
   static const double tabBarGlassRadius = 3;
   static const double chipGlassRadius = 4;
+  static const double searchGlassRadius = 3;
 
   static const searchField = [
     BoxShadow(color: Color(0x0A_0E0C13), offset: Offset(0, 2), blurRadius: 8),
+  ];
+
+  // Figma의 배경 블러 반경 20을 ImageFilter.blur의 표준편차로 환산한다.
+  static const double floatingSearchBlurSigma = 10;
+  static const floatingSearchField = [
+    BoxShadow(color: Color(0x1A_1A120D), offset: Offset(0, 6), blurRadius: 20),
   ];
 
   static const floatingTabBar = [

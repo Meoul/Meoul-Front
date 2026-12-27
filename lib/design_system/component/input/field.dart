@@ -39,11 +39,13 @@ class FieldClearButton extends StatelessWidget {
     required this.controller,
     required this.onChanged,
     this.icon = MeoulIcons.close,
+    this.color,
   });
 
   final TextEditingController controller;
   final ValueChanged<String>? onChanged;
   final MeoulIcons icon;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +53,7 @@ class FieldClearButton extends StatelessWidget {
       icon: icon,
       iconSize: 20,
       label: '입력 지우기',
-      color: context.colors.textDisabled,
+      color: color ?? context.colors.textDisabled,
       onPressed: () {
         controller.clear();
         // 컨트롤러를 직접 변경하면 TextField.onChanged는 호출되지 않는다.

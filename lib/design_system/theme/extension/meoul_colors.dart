@@ -28,6 +28,11 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     required this.tabBarInactive,
     required this.tabBarBorder,
     required this.radioBorder,
+    required this.searchFilledBackground,
+    required this.searchFloatingBackground,
+    required this.searchFloatingBorder,
+    required this.textPrimaryOnDark,
+    required this.textDisabledOnDark,
     required this.timerChipForeground,
     required this.candyChipBackground,
     required this.candyChipForeground,
@@ -91,6 +96,11 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
   final Color tabBarInactive;
   final Color tabBarBorder;
   final Color radioBorder;
+  final Color searchFilledBackground;
+  final Color searchFloatingBackground;
+  final Color searchFloatingBorder;
+  final Color textPrimaryOnDark;
+  final Color textDisabledOnDark;
   final Color timerChipForeground;
   final Color candyChipBackground;
   final Color candyChipForeground;
@@ -159,6 +169,11 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     Color? tabBarInactive,
     Color? tabBarBorder,
     Color? radioBorder,
+    Color? searchFilledBackground,
+    Color? searchFloatingBackground,
+    Color? searchFloatingBorder,
+    Color? textPrimaryOnDark,
+    Color? textDisabledOnDark,
     Color? timerChipForeground,
     Color? candyChipBackground,
     Color? candyChipForeground,
@@ -223,6 +238,13 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       tabBarInactive: tabBarInactive ?? this.tabBarInactive,
       tabBarBorder: tabBarBorder ?? this.tabBarBorder,
       radioBorder: radioBorder ?? this.radioBorder,
+      searchFilledBackground:
+          searchFilledBackground ?? this.searchFilledBackground,
+      searchFloatingBackground:
+          searchFloatingBackground ?? this.searchFloatingBackground,
+      searchFloatingBorder: searchFloatingBorder ?? this.searchFloatingBorder,
+      textPrimaryOnDark: textPrimaryOnDark ?? this.textPrimaryOnDark,
+      textDisabledOnDark: textDisabledOnDark ?? this.textDisabledOnDark,
       timerChipForeground: timerChipForeground ?? this.timerChipForeground,
       candyChipBackground: candyChipBackground ?? this.candyChipBackground,
       candyChipForeground: candyChipForeground ?? this.candyChipForeground,
@@ -309,6 +331,20 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       tabBarInactive: blend(tabBarInactive, other.tabBarInactive),
       tabBarBorder: blend(tabBarBorder, other.tabBarBorder),
       radioBorder: blend(radioBorder, other.radioBorder),
+      searchFilledBackground: blend(
+        searchFilledBackground,
+        other.searchFilledBackground,
+      ),
+      searchFloatingBackground: blend(
+        searchFloatingBackground,
+        other.searchFloatingBackground,
+      ),
+      searchFloatingBorder: blend(
+        searchFloatingBorder,
+        other.searchFloatingBorder,
+      ),
+      textPrimaryOnDark: blend(textPrimaryOnDark, other.textPrimaryOnDark),
+      textDisabledOnDark: blend(textDisabledOnDark, other.textDisabledOnDark),
       timerChipForeground: blend(
         timerChipForeground,
         other.timerChipForeground,
