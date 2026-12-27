@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
@@ -8,34 +10,37 @@ import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 
+enum MeoulTabBarRim { inner, outer }
+
 @immutable
 class MeoulBottomTabItem {
   const MeoulBottomTabItem({
     required this.icon,
     required this.label,
     this.badgeCount = 0,
-  }) : assert(badgeCount >= 0);
+    this.minLabelWidth = 0,
+    this.selectedRim = MeoulTabBarRim.inner,
+  }) : assert(badgeCount >= 0),
+       assert(minLabelWidth >= 0 && minLabelWidth < double.infinity);
 
   final MeoulIcons icon;
   final String label;
   final int badgeCount;
 
-  // 시안과 앱의 한글 서체가 달라도 선택 시 아이콘의 위치를 유지한다.
-  double get _minLabelWidth => switch (icon) {
-    MeoulIcons.home => 14,
-    MeoulIcons.pocket => 41,
-    MeoulIcons.journey || MeoulIcons.settings => 28,
-    _ => 0,
-  };
+  /// 서체가 달라도 일정한 폭을 확보해야 할 때만 지정한다.
+  final double minLabelWidth;
+
+  /// 이 항목이 선택됐을 때 탭 바 전체에 적용할 테두리.
+  final MeoulTabBarRim selectedRim;
 }
 
 enum MeoulTabBarVariant {
   glass,
 
-  /// E4와 G1에서 쓰는 테마 배경색 기반의 반투명 탭 바.
+  /// 테마 배경색 기반의 반투명 탭 바.
   tinted,
 
-  /// B1의 그림자 없는 불투명 탭 바.
+  /// 그림자 없는 불투명 탭 바.
   solid,
 }
 
@@ -68,8 +73,7 @@ class MeoulBottomTabBar extends StatelessWidget {
       MeoulTabBarVariant.solid => colors.bgSurface,
     };
 
-    // 홈은 테두리가 바깥쪽에 있고 나머지 탭은 안쪽 1을 차지한다.
-    final outerRim = items[selectedIndex].icon == MeoulIcons.home;
+    final outerRim = items[selectedIndex].selectedRim == MeoulTabBarRim.outer;
     return SafeArea(
       top: false,
       child: Padding(
@@ -97,9 +101,20 @@ class MeoulBottomTabBar extends StatelessWidget {
   }
 
   Widget _buildItems(BuildContext context, BoxConstraints constraints) {
-    const minWidth = MeoulLayout.minTouchTarget;
-    final compact = constraints.maxWidth < 52 * (items.length - 1) + 107;
-    final showLabel = constraints.maxWidth >= minWidth * items.length + 40;
+    const selectedInsets =
+        MeoulLayout.tabBarSelectedPadding * 2 +
+        MeoulLayout.iconButtonIconSize +
+        MeoulLayout.tabBarLabelGap;
+    final labelRoom =
+        constraints.maxWidth -
+        MeoulLayout.tabBarIconItemWidth * (items.length - 1) -
+        selectedInsets;
+    final compact =
+        labelRoom <
+        math.max(MeoulSpacing.space40, items[selectedIndex].minLabelWidth);
+    final showLabel =
+        constraints.maxWidth >=
+        MeoulLayout.minTouchTarget * items.length + MeoulSpacing.space40;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -125,6 +140,8 @@ class MeoulBottomTabBar extends StatelessWidget {
     final selected = selectedIndex == index;
     final foreground = selected ? colors.textInverse : colors.tabBarInactive;
     final hasBadge = item.badgeCount > 0;
+    const compactPadding =
+        (MeoulLayout.minTouchTarget - MeoulLayout.iconButtonIconSize) / 2;
     final icon = MeoulIcon(
       item.icon,
       size: MeoulLayout.iconButtonIconSize,
@@ -145,14 +162,20 @@ class MeoulBottomTabBar extends StatelessWidget {
               height: MeoulLayout.tabBarItemHeight,
               width: showLabel
                   ? null
-                  : (compact ? MeoulLayout.minTouchTarget : 52),
+                  : (compact
+                        ? MeoulLayout.minTouchTarget
+                        : MeoulLayout.tabBarIconItemWidth),
               padding: showLabel
-                  ? EdgeInsets.symmetric(horizontal: compact ? 10 : 18)
+                  ? EdgeInsets.symmetric(
+                      horizontal: compact
+                          ? compactPadding
+                          : MeoulLayout.tabBarSelectedPadding,
+                    )
                   : null,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
-                spacing: 6,
+                spacing: MeoulLayout.tabBarLabelGap,
                 children: [
                   if (hasBadge)
                     Stack(
@@ -175,7 +198,7 @@ class MeoulBottomTabBar extends StatelessWidget {
                     Flexible(
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
-                          minWidth: item._minLabelWidth,
+                          minWidth: item.minLabelWidth,
                         ),
                         child: Text(
                           item.label,

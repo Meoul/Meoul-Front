@@ -9,6 +9,13 @@ import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 
+enum MeoulNavBarTrailingPlacement {
+  center,
+
+  /// 크기가 다른 칩도 위쪽 기준선을 맞춘다.
+  chip,
+}
+
 /// Scaffold.appBar에서 상단 안전 영역을 포함한다. 화면이 이동 동작을 결정한다.
 /// onLeadingPressed를 생략하면 왼쪽 버튼을 숨긴다.
 class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
@@ -19,6 +26,7 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.leadingLabel,
     this.onLeadingPressed,
     this.trailing,
+    this.trailingPlacement = MeoulNavBarTrailingPlacement.center,
     this.foregroundColor,
   }) : _wordmark = false;
 
@@ -28,6 +36,7 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.leadingLabel,
     this.onLeadingPressed,
     this.trailing,
+    this.trailingPlacement = MeoulNavBarTrailingPlacement.center,
     this.foregroundColor,
   }) : title = null,
        _wordmark = true;
@@ -39,8 +48,9 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
   final String? leadingLabel;
   final VoidCallback? onLeadingPressed;
 
-  /// 타이머, 별사탕 등 화면에서 상태를 관리하는 위젯.
+  /// 오른쪽 위젯의 상태와 동작은 호출자가 관리한다.
   final Widget? trailing;
+  final MeoulNavBarTrailingPlacement trailingPlacement;
 
   /// 사진 위처럼 앱 테마와 화면 배경의 밝기가 다를 때 지정한다.
   final Color? foregroundColor;
@@ -71,7 +81,7 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
       child: SizedBox(
         height: preferredSize.height,
         child: CustomMultiChildLayout(
-          delegate: _NavBarLayout(),
+          delegate: _NavBarLayout(trailingPlacement),
           children: [
             if (onLeadingPressed != null)
               LayoutId(
@@ -115,6 +125,10 @@ enum _Slot { leading, title, trailing }
 
 /// 좌우 슬롯 중 넓은 쪽만큼 양쪽을 비워 긴 제목도 화면의 중앙을 유지한다.
 class _NavBarLayout extends MultiChildLayoutDelegate {
+  _NavBarLayout(this.trailingPlacement);
+
+  final MeoulNavBarTrailingPlacement trailingPlacement;
+
   @override
   void performLayout(Size size) {
     final loose = BoxConstraints.loose(size);
@@ -131,7 +145,7 @@ class _NavBarLayout extends MultiChildLayoutDelegate {
       inset = left + button.width + MeoulSpacing.space8;
     }
     if (hasChild(_Slot.trailing)) {
-      const right = 26.0;
+      const right = MeoulLayout.navBarTrailingInset;
       // 가용 폭을 모두 쓰는 위젯을 받아도 가운데 제목 자리는 남긴다.
       final available = hasChild(_Slot.title)
           ? (size.width - MeoulLayout.minTouchTarget) / 2 - MeoulSpacing.space8
@@ -140,10 +154,13 @@ class _NavBarLayout extends MultiChildLayoutDelegate {
         _Slot.trailing,
         loose.copyWith(maxWidth: math.max(0, available - right)),
       );
-      // C2 타이머(28)와 C3 별사탕(26)은 상단을 15에 맞춘다.
-      final top = switch (end.height) {
-        28 || MeoulLayout.candyChipHeight => 15.0,
-        _ => (size.height - end.height) / 2,
+      final freeHeight = size.height - end.height;
+      final top = switch (trailingPlacement) {
+        MeoulNavBarTrailingPlacement.center => freeHeight / 2,
+        MeoulNavBarTrailingPlacement.chip => math.min(
+          MeoulLayout.navBarChipTop,
+          freeHeight,
+        ),
       };
       positionChild(
         _Slot.trailing,
@@ -167,7 +184,8 @@ class _NavBarLayout extends MultiChildLayoutDelegate {
   }
 
   @override
-  bool shouldRelayout(_NavBarLayout oldDelegate) => false;
+  bool shouldRelayout(_NavBarLayout oldDelegate) =>
+      trailingPlacement != oldDelegate.trailingPlacement;
 }
 
 class _Wordmark extends StatelessWidget {

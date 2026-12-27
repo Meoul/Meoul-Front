@@ -3,9 +3,14 @@ abstract final class MeoulLayout {
   static const double screenPadding = 20;
 
   static const double navBarHeight = 56;
+  static const double navBarTrailingInset = 26;
+  static const double navBarChipTop = 15;
   static const double tabBarHeight = 64;
   static const double tabBarHorizontalMargin = 20;
   static const double tabBarItemHeight = 48;
+  static const double tabBarIconItemWidth = 52;
+  static const double tabBarSelectedPadding = 18;
+  static const double tabBarLabelGap = 6;
   static const double bottomButtonHeight = 56;
   static const double bottomSheetButtonHeight = 56;
 

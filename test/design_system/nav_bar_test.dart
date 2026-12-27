@@ -81,6 +81,7 @@ void main() {
             title: title,
             onLeadingPressed: noop,
             trailing: SizedBox.fromSize(key: end, size: size),
+            trailingPlacement: MeoulNavBarTrailingPlacement.chip,
           ),
           width: 393,
         ),
@@ -92,6 +93,46 @@ void main() {
       expect(chip.top - bounds.top, 15);
       expect(tester.getCenter(find.text(title)).dx, bounds.center.dx);
       expect(tester.widget<Text>(find.text(title)).style?.fontSize, 17);
+    }
+  });
+
+  testWidgets('오른쪽 위젯의 높이가 같아도 지정한 배치에 따라 다시 정렬한다', (tester) async {
+    const end = Key('trailing');
+    const trailing = SizedBox(key: end, width: 70, height: 28);
+    for (final placement in MeoulNavBarTrailingPlacement.values) {
+      await tester.pumpWidget(
+        testApp(
+          MeoulNavBar.wordmark(
+            trailing: trailing,
+            trailingPlacement: placement,
+          ),
+        ),
+      );
+      final bounds = tester.getRect(bar);
+      final child = tester.getRect(find.byKey(end));
+      final centered = placement == MeoulNavBarTrailingPlacement.center;
+      expect(child.top - bounds.top, centered ? 14 : 15);
+      expect(bounds.right - child.right, 26);
+    }
+  });
+
+  testWidgets('새 높이의 칩도 같은 기준선에 놓고 큰 위젯은 바 안에 유지한다', (tester) async {
+    const end = Key('trailing');
+    for (final height in [32.0, 48.0]) {
+      await tester.pumpWidget(
+        testApp(
+          MeoulNavBar(
+            title: '제목',
+            trailing: SizedBox(key: end, width: 64, height: height),
+            trailingPlacement: MeoulNavBarTrailingPlacement.chip,
+          ),
+        ),
+      );
+      final bounds = tester.getRect(bar);
+      final child = tester.getRect(find.byKey(end));
+      expect(child.top - bounds.top, height == 32 ? 15 : 8);
+      expect(child.bottom, lessThanOrEqualTo(bounds.bottom));
+      expect(tester.getCenter(find.text('제목')).dx, bounds.center.dx);
     }
   });
 

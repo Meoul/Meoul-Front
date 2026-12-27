@@ -171,6 +171,74 @@ void main() {
     }
   });
 
+  testWidgets('아이콘과 순서에 관계없이 항목별 라벨 너비와 바 테두리를 적용한다', (tester) async {
+    const items = [
+      MeoulBottomTabItem(icon: MeoulIcons.home, label: '탭'),
+      MeoulBottomTabItem(
+        icon: MeoulIcons.bell,
+        label: '알림',
+        minLabelWidth: 60,
+        selectedRim: MeoulTabBarRim.outer,
+      ),
+      MeoulBottomTabItem(icon: MeoulIcons.pocket, label: '탭'),
+    ];
+    final widths = <double>[];
+    for (var selected = 0; selected < items.length; selected++) {
+      await tester.pumpWidget(
+        testApp(
+          MeoulBottomTabBar(
+            items: items,
+            selectedIndex: selected,
+            onChanged: (_) {},
+          ),
+          width: 393,
+        ),
+      );
+      final surface = tester.getRect(find.byType(BackdropFilter));
+      final tabs = find.descendant(
+        of: find.byType(MeoulBottomTabBar),
+        matching: find.byType(Material),
+      );
+      final first = tester.getRect(tabs.first);
+      expect(first.left - surface.left, selected == 1 ? 8 : 9);
+      widths.add(tester.getSize(find.text(items[selected].label)).width);
+    }
+    expect(widths[0], lessThan(41));
+    expect(widths[1], 60);
+    expect(widths[2], widths[0]);
+  });
+
+  testWidgets('좁은 폭에서는 긴 라벨의 최소 폭보다 다른 탭의 터치 영역을 우선한다', (tester) async {
+    const label = '최근에 재생한 아주 긴 노래 목록';
+    final changes = <int>[];
+    await tester.pumpWidget(
+      testApp(
+        MeoulBottomTabBar(
+          items: const [
+            MeoulBottomTabItem(icon: MeoulIcons.bell, label: '알림'),
+            MeoulBottomTabItem(
+              icon: MeoulIcons.music,
+              label: label,
+              minLabelWidth: 200,
+            ),
+            MeoulBottomTabItem(icon: MeoulIcons.pin, label: '지도'),
+          ],
+          selectedIndex: 1,
+          onChanged: changes.add,
+        ),
+        width: 270,
+      ),
+    );
+    expect(tester.getSize(find.text(label)).width, lessThan(200));
+    for (final name in ['알림', label, '지도']) {
+      final tab = find.bySemanticsLabel(name);
+      expect(tester.getSize(tab).width, greaterThanOrEqualTo(44));
+      await tester.tap(tab);
+    }
+    expect(changes, [0, 1, 2]);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('선택과 무관하게 보관함 알림 수를 아이콘 우측 상단에 한 번만 읽어 준다', (tester) async {
     for (final selected in [1, 3]) {
       await tester.pumpWidget(
