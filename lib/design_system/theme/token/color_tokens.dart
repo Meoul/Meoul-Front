@@ -53,7 +53,7 @@ abstract final class ColorTokens {
   static const _buttonPrimaryPressed = Color(0xFF_3A3A3C);
   static const _buttonSecondaryPressed = Color(0x33_767680);
   static const _tabBarSelected = Color(0xB8_14141A);
-  static const _candyChipBackground = Color(0xFF_F3F2F7);
+  static const _coolGray = Color(0xFF_F3F2F7);
   static const _dateBackground = Color(0xFF_EAEAEA);
   static const _accentTeal = Color(0xFF_46D8C8);
 
@@ -89,8 +89,12 @@ abstract final class ColorTokens {
     tabBarBorder: white,
     radioBorder: neutral300,
     timerChipForeground: secondary400,
-    candyChipBackground: _candyChipBackground,
+    candyChipBackground: _coolGray,
     candyChipForeground: main600,
+    trackRowSelectedBackground: _coolGray,
+    trackRowSelectedBorder: main200,
+    trackRowHighlight: main50,
+    textSecondaryOnLight: neutral600,
     contentMuted: neutral500,
     datePlaceForeground: neutral500,
     dateBadgeBackground: _dateBackground,
@@ -147,8 +151,12 @@ abstract final class ColorTokens {
     tabBarBorder: white,
     radioBorder: neutral300,
     timerChipForeground: secondary400,
-    candyChipBackground: _candyChipBackground,
+    candyChipBackground: _coolGray,
     candyChipForeground: main600,
+    trackRowSelectedBackground: _coolGray,
+    trackRowSelectedBorder: main200,
+    trackRowHighlight: main50,
+    textSecondaryOnLight: neutral600,
     contentMuted: neutral500,
     datePlaceForeground: neutral400,
     dateBadgeBackground: neutral800,

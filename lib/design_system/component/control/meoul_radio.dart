@@ -37,24 +37,31 @@ class MeoulRadio extends StatelessWidget {
 
 /// 행 전체가 선택 영역인 경우에는 표시만 재사용한다.
 class RadioIndicator extends StatelessWidget {
-  const RadioIndicator({super.key, required this.selected});
+  const RadioIndicator({super.key, required this.selected, this.flat = false});
 
   final bool selected;
+
+  /// 그림자 없이 24 크기로 표시하는 형태.
+  final bool flat;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final size = flat ? 24.0 : 22.0;
     return Container(
-      width: 22,
-      height: 22,
+      width: size,
+      height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: selected ? colors.brandPrimary : null,
         border: selected
             ? null
-            : Border.all(color: colors.radioBorder, width: 1.5),
-        boxShadow: selected
+            : Border.all(
+                color: flat ? colors.borderStrong : colors.radioBorder,
+                width: flat ? 1.6 : 1.5,
+              ),
+        boxShadow: selected && !flat
             ? [
                 BoxShadow(
                   color: colors.brandPrimary.withValues(alpha: 0.22),
@@ -64,7 +71,10 @@ class RadioIndicator extends StatelessWidget {
             : null,
       ),
       child: selected
-          ? MeoulIcon(MeoulIcons.radioCheck, color: colors.brandOn)
+          ? MeoulIcon(
+              flat ? MeoulIcons.compactRadioCheck : MeoulIcons.radioCheck,
+              color: flat ? colors.textInverse : colors.brandOn,
+            )
           : null,
     );
   }

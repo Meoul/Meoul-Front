@@ -31,6 +31,10 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     required this.timerChipForeground,
     required this.candyChipBackground,
     required this.candyChipForeground,
+    required this.trackRowSelectedBackground,
+    required this.trackRowSelectedBorder,
+    required this.trackRowHighlight,
+    required this.textSecondaryOnLight,
     required this.contentMuted,
     required this.datePlaceForeground,
     required this.dateBadgeBackground,
@@ -88,6 +92,12 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
   final Color timerChipForeground;
   final Color candyChipBackground;
   final Color candyChipForeground;
+  final Color trackRowSelectedBackground;
+  final Color trackRowSelectedBorder;
+  final Color trackRowHighlight;
+
+  /// 다크 모드에서도 밝게 유지되는 배경 위의 보조 텍스트.
+  final Color textSecondaryOnLight;
 
   /// 곡 정보·입력 안내·아이콘처럼 두 테마에서 같은 neutral/500을 쓰는 요소.
   final Color contentMuted;
@@ -148,6 +158,10 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     Color? timerChipForeground,
     Color? candyChipBackground,
     Color? candyChipForeground,
+    Color? trackRowSelectedBackground,
+    Color? trackRowSelectedBorder,
+    Color? trackRowHighlight,
+    Color? textSecondaryOnLight,
     Color? contentMuted,
     Color? datePlaceForeground,
     Color? dateBadgeBackground,
@@ -206,6 +220,12 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       timerChipForeground: timerChipForeground ?? this.timerChipForeground,
       candyChipBackground: candyChipBackground ?? this.candyChipBackground,
       candyChipForeground: candyChipForeground ?? this.candyChipForeground,
+      trackRowSelectedBackground:
+          trackRowSelectedBackground ?? this.trackRowSelectedBackground,
+      trackRowSelectedBorder:
+          trackRowSelectedBorder ?? this.trackRowSelectedBorder,
+      trackRowHighlight: trackRowHighlight ?? this.trackRowHighlight,
+      textSecondaryOnLight: textSecondaryOnLight ?? this.textSecondaryOnLight,
       contentMuted: contentMuted ?? this.contentMuted,
       datePlaceForeground: datePlaceForeground ?? this.datePlaceForeground,
       dateBadgeBackground: dateBadgeBackground ?? this.dateBadgeBackground,
@@ -291,6 +311,19 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       candyChipForeground: blend(
         candyChipForeground,
         other.candyChipForeground,
+      ),
+      trackRowSelectedBackground: blend(
+        trackRowSelectedBackground,
+        other.trackRowSelectedBackground,
+      ),
+      trackRowSelectedBorder: blend(
+        trackRowSelectedBorder,
+        other.trackRowSelectedBorder,
+      ),
+      trackRowHighlight: blend(trackRowHighlight, other.trackRowHighlight),
+      textSecondaryOnLight: blend(
+        textSecondaryOnLight,
+        other.textSecondaryOnLight,
       ),
       contentMuted: blend(contentMuted, other.contentMuted),
       datePlaceForeground: blend(

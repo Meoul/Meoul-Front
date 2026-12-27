@@ -15,6 +15,7 @@ enum MeoulIcons {
   clock('clock'),
   close('close'),
   coin('coin'),
+  compactRadioCheck('compact_radio_check', defaultSize: 14),
   copy('copy'),
   disc('disc'),
   download('download'),
@@ -55,6 +56,12 @@ enum MeoulIcons {
   sparkle('sparkle'),
   swap('swap'),
   take('take'),
+  // 20 크기에서도 선 굵기가 1.8이라 탭 아이콘을 축소한 것과 다르다.
+  trackPocket._layered([
+    (asset: 'track_pocket_body', left: 2.1, top: 5.2667),
+    (asset: 'track_pocket_lid', left: 2.1, top: 1.9333),
+    (asset: 'track_pocket_handle', left: 6.7667, top: 8.4333),
+  ], defaultSize: 20),
   trash('trash'),
   video('video'),
   warning('warning');
@@ -65,10 +72,11 @@ enum MeoulIcons {
   }) : assetPath = 'assets/icons/$asset.svg',
        layers = const [];
 
-  // 보관함 두 종류는 Figma에서 각각 세 벡터로 내려와 원본 좌표를 함께 보관한다.
-  const MeoulIcons._layered(this.layers)
-    : assetPath = null,
-      defaultSize = MeoulLayout.iconButtonIconSize;
+  // 보관함 도안은 세 벡터로 내려와 원본 좌표를 함께 보관한다.
+  const MeoulIcons._layered(
+    this.layers, {
+    this.defaultSize = MeoulLayout.iconButtonIconSize,
+  }) : assetPath = null;
 
   final String? assetPath;
   final double defaultSize;

@@ -40,10 +40,14 @@ abstract final class MeoulLayout {
 
   static const double trackRowHeight = 76;
   static const double outlinedTrackRowHeight = 78;
+  static const double trackRowLeadingWidth = 28;
+  static const double trackRowLeadingGap = 14;
   static const double albumCoverSize = 52;
   static const double trackRowGap = 8;
 
   static const double compactTrackRowHeight = 64;
+  static const double compactTrackRankWidth = 22;
+  static const double compactTrackRowEndPadding = 10;
   static const double compactAlbumCoverSize = 48;
   static const double compactTrackRowGap = 4;
 }
