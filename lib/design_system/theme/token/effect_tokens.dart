@@ -1,12 +1,21 @@
 import 'package:flutter/painting.dart';
 
 abstract final class MeoulEffects {
+  // Figma GLASS 효과의 반경. 위젯의 모서리 반경과 별개다.
+  static const double buttonGlassRadius = 2;
+  static const double tabBarGlassRadius = 3;
+  static const double chipGlassRadius = 4;
+
   static const searchField = [
     BoxShadow(color: Color(0x0A_0E0C13), offset: Offset(0, 2), blurRadius: 8),
   ];
 
   static const floatingTabBar = [
-    BoxShadow(color: Color(0x0F_000000), offset: Offset(0, 4), blurRadius: 20),
+    BoxShadow(color: Color(0x1A_000000), offset: Offset(0, 10), blurRadius: 30),
+  ];
+
+  static const selectedSegment = [
+    BoxShadow(color: Color(0x24_0D0D14), offset: Offset(0, 2), blurRadius: 8),
   ];
 
   static const elevationSm = [

@@ -17,6 +17,9 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     required this.brandBlack,
     required this.brandSecondary,
     required this.brandSecondarySubtle,
+    required this.accentTeal,
+    required this.buttonTinted,
+    required this.tabBarSelected,
     required this.fillStrong,
     required this.fillOnStrong,
     required this.glassTint,
@@ -53,6 +56,9 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
   final Color brandBlack;
   final Color brandSecondary;
   final Color brandSecondarySubtle;
+  final Color accentTeal;
+  final Color buttonTinted;
+  final Color tabBarSelected;
   final Color fillStrong;
   final Color fillOnStrong;
   final Color glassTint;
@@ -90,6 +96,9 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     Color? brandBlack,
     Color? brandSecondary,
     Color? brandSecondarySubtle,
+    Color? accentTeal,
+    Color? buttonTinted,
+    Color? tabBarSelected,
     Color? fillStrong,
     Color? fillOnStrong,
     Color? glassTint,
@@ -126,6 +135,9 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       brandBlack: brandBlack ?? this.brandBlack,
       brandSecondary: brandSecondary ?? this.brandSecondary,
       brandSecondarySubtle: brandSecondarySubtle ?? this.brandSecondarySubtle,
+      accentTeal: accentTeal ?? this.accentTeal,
+      buttonTinted: buttonTinted ?? this.buttonTinted,
+      tabBarSelected: tabBarSelected ?? this.tabBarSelected,
       fillStrong: fillStrong ?? this.fillStrong,
       fillOnStrong: fillOnStrong ?? this.fillOnStrong,
       glassTint: glassTint ?? this.glassTint,
@@ -173,6 +185,9 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
         brandSecondarySubtle,
         other.brandSecondarySubtle,
       ),
+      accentTeal: blend(accentTeal, other.accentTeal),
+      buttonTinted: blend(buttonTinted, other.buttonTinted),
+      tabBarSelected: blend(tabBarSelected, other.tabBarSelected),
       fillStrong: blend(fillStrong, other.fillStrong),
       fillOnStrong: blend(fillOnStrong, other.fillOnStrong),
       glassTint: blend(glassTint, other.glassTint),

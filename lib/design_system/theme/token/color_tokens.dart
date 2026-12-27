@@ -49,6 +49,16 @@ abstract final class ColorTokens {
   static const paper = Color(0xFF_FCFAF7);
   static const darkSurface = Color(0xFF_0E0C13);
 
+  // 포롱의 Tinted 버튼 원본과 화면에 적용된 단색이다.
+  static const _buttonTinted = Color(0xFF_1C1C1E);
+  static const _tabBarSelected = Color(0xB8_14141A);
+  static const _accentTeal = Color(0xFF_46D8C8);
+
+  static const glassOnDark = Color(0x12_FFFFFF);
+  static const glassClear = Color(0x1A_FFFFFF);
+  static const glassSurface = Color(0x29_FFFFFF);
+  static const glassFrost = Color(0x1F_767680);
+
   static const light = MeoulColors(
     bgSurface: white,
     bgSunken: Color(0xFF_F7F6F9),
@@ -64,6 +74,9 @@ abstract final class ColorTokens {
     brandBlack: neutral900,
     brandSecondary: secondary300,
     brandSecondarySubtle: secondary50,
+    accentTeal: _accentTeal,
+    buttonTinted: _buttonTinted,
+    tabBarSelected: _tabBarSelected,
     fillStrong: neutral900,
     fillOnStrong: white,
     glassTint: white,
@@ -101,6 +114,9 @@ abstract final class ColorTokens {
     brandBlack: neutral900,
     brandSecondary: secondary200,
     brandSecondarySubtle: secondary900,
+    accentTeal: _accentTeal,
+    buttonTinted: _buttonTinted,
+    tabBarSelected: _tabBarSelected,
     fillStrong: neutral50,
     fillOnStrong: neutral900,
     glassTint: Color(0xFF_1A1A1F),
