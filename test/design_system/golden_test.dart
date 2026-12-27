@@ -265,15 +265,6 @@ Widget _tracks() {
     mainAxisSize: MainAxisSize.min,
     spacing: 8,
     children: [
-      const Padding(
-        padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
-        child: MeoulSelectedTrackCard(
-          label: '선택한 노래 · 내 보관함',
-          title: 'seasons',
-          artist: 'wave to earth',
-          cover: cover,
-        ),
-      ),
       for (final rank in [null, 1])
         for (final selected in [true, false])
           MeoulTrackRow(

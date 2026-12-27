@@ -35,18 +35,12 @@ void main() {
     expect(taps, 2);
   });
 
-  testWidgets('선택한 곡 카드, 배지, 날짜와 긴 장소명을 좁은 폭에 표시한다', (tester) async {
+  testWidgets('배지, 날짜와 긴 장소명을 좁은 폭에 표시한다', (tester) async {
     await tester.pumpWidget(
       testApp(
         const Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            MeoulSelectedTrackCard(
-              cover: Placeholder(),
-              title: '이름이 아주 긴 앨범의 타이틀 곡',
-              artist: '가수',
-              label: '선택한 노래 · 내 보관함',
-            ),
             MeoulBadge(),
             MeoulDatePlace(
               date: '2026. 9. 29',
@@ -57,12 +51,9 @@ void main() {
         width: 240,
       ),
     );
-    expect(tester.getSize(find.byType(Placeholder)), const Size.square(40));
-    expect(tester.getSize(find.byType(MeoulSelectedTrackCard)).height, 64);
     expect(tester.getSize(find.byType(MeoulBadge)).height, 18);
     expect(tester.getSize(find.byType(MeoulDatePlace)).height, 19);
     expect(find.text('NEW'), findsOneWidget);
-    expect(find.textContaining(' — 가수'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
