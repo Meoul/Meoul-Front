@@ -51,6 +51,8 @@ abstract final class ColorTokens {
 
   // 포롱의 Tinted 버튼 원본과 화면에 적용된 단색이다.
   static const _buttonTinted = Color(0xFF_1C1C1E);
+  static const buttonPrimaryPressed = Color(0xFF_3A3A3C);
+  static const buttonSecondaryPressed = Color(0x33_767680);
   static const _tabBarSelected = Color(0xB8_14141A);
   static const _accentTeal = Color(0xFF_46D8C8);
 

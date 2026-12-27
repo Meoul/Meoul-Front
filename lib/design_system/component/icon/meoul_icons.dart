@@ -19,6 +19,8 @@ enum MeoulIcons {
   disc('disc'),
   download('download'),
   external('external'),
+  glassClose('glass_close', defaultSize: 14),
+  glassShare('glass_share', defaultSize: 18),
   home('home'),
   inputAlert('input_alert', defaultSize: 20),
   inputSearch('input_search'),
