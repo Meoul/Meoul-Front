@@ -14,10 +14,14 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     required this.brandPressed,
     required this.brandSubtle,
     required this.brandOn,
+    required this.brandBlack,
     required this.brandSecondary,
     required this.brandSecondarySubtle,
     required this.fillStrong,
     required this.fillOnStrong,
+    required this.glassTint,
+    required this.glassEdge,
+    required this.glassActive,
     required this.mapGround,
     required this.mapRoad,
     required this.mapBlock,
@@ -46,10 +50,14 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
   final Color brandPressed;
   final Color brandSubtle;
   final Color brandOn;
+  final Color brandBlack;
   final Color brandSecondary;
   final Color brandSecondarySubtle;
   final Color fillStrong;
   final Color fillOnStrong;
+  final Color glassTint;
+  final Color glassEdge;
+  final Color glassActive;
   final Color mapGround;
   final Color mapRoad;
   final Color mapBlock;
@@ -79,10 +87,14 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     Color? brandPressed,
     Color? brandSubtle,
     Color? brandOn,
+    Color? brandBlack,
     Color? brandSecondary,
     Color? brandSecondarySubtle,
     Color? fillStrong,
     Color? fillOnStrong,
+    Color? glassTint,
+    Color? glassEdge,
+    Color? glassActive,
     Color? mapGround,
     Color? mapRoad,
     Color? mapBlock,
@@ -111,10 +123,14 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       brandPressed: brandPressed ?? this.brandPressed,
       brandSubtle: brandSubtle ?? this.brandSubtle,
       brandOn: brandOn ?? this.brandOn,
+      brandBlack: brandBlack ?? this.brandBlack,
       brandSecondary: brandSecondary ?? this.brandSecondary,
       brandSecondarySubtle: brandSecondarySubtle ?? this.brandSecondarySubtle,
       fillStrong: fillStrong ?? this.fillStrong,
       fillOnStrong: fillOnStrong ?? this.fillOnStrong,
+      glassTint: glassTint ?? this.glassTint,
+      glassEdge: glassEdge ?? this.glassEdge,
+      glassActive: glassActive ?? this.glassActive,
       mapGround: mapGround ?? this.mapGround,
       mapRoad: mapRoad ?? this.mapRoad,
       mapBlock: mapBlock ?? this.mapBlock,
@@ -151,6 +167,7 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       brandPressed: blend(brandPressed, other.brandPressed),
       brandSubtle: blend(brandSubtle, other.brandSubtle),
       brandOn: blend(brandOn, other.brandOn),
+      brandBlack: blend(brandBlack, other.brandBlack),
       brandSecondary: blend(brandSecondary, other.brandSecondary),
       brandSecondarySubtle: blend(
         brandSecondarySubtle,
@@ -158,6 +175,9 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       ),
       fillStrong: blend(fillStrong, other.fillStrong),
       fillOnStrong: blend(fillOnStrong, other.fillOnStrong),
+      glassTint: blend(glassTint, other.glassTint),
+      glassEdge: blend(glassEdge, other.glassEdge),
+      glassActive: blend(glassActive, other.glassActive),
       mapGround: blend(mapGround, other.mapGround),
       mapRoad: blend(mapRoad, other.mapRoad),
       mapBlock: blend(mapBlock, other.mapBlock),
