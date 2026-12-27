@@ -31,6 +31,8 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     required this.timerChipForeground,
     required this.candyChipBackground,
     required this.candyChipForeground,
+    required this.candyChargeBackground,
+    required this.candyChargeOnGlass,
     required this.trackRowSelectedBackground,
     required this.trackRowSelectedBorder,
     required this.trackRowHighlight,
@@ -92,6 +94,8 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
   final Color timerChipForeground;
   final Color candyChipBackground;
   final Color candyChipForeground;
+  final Color candyChargeBackground;
+  final Color candyChargeOnGlass;
   final Color trackRowSelectedBackground;
   final Color trackRowSelectedBorder;
   final Color trackRowHighlight;
@@ -158,6 +162,8 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     Color? timerChipForeground,
     Color? candyChipBackground,
     Color? candyChipForeground,
+    Color? candyChargeBackground,
+    Color? candyChargeOnGlass,
     Color? trackRowSelectedBackground,
     Color? trackRowSelectedBorder,
     Color? trackRowHighlight,
@@ -220,6 +226,9 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       timerChipForeground: timerChipForeground ?? this.timerChipForeground,
       candyChipBackground: candyChipBackground ?? this.candyChipBackground,
       candyChipForeground: candyChipForeground ?? this.candyChipForeground,
+      candyChargeBackground:
+          candyChargeBackground ?? this.candyChargeBackground,
+      candyChargeOnGlass: candyChargeOnGlass ?? this.candyChargeOnGlass,
       trackRowSelectedBackground:
           trackRowSelectedBackground ?? this.trackRowSelectedBackground,
       trackRowSelectedBorder:
@@ -312,6 +321,11 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
         candyChipForeground,
         other.candyChipForeground,
       ),
+      candyChargeBackground: blend(
+        candyChargeBackground,
+        other.candyChargeBackground,
+      ),
+      candyChargeOnGlass: blend(candyChargeOnGlass, other.candyChargeOnGlass),
       trackRowSelectedBackground: blend(
         trackRowSelectedBackground,
         other.trackRowSelectedBackground,

@@ -91,6 +91,9 @@ abstract final class ColorTokens {
     timerChipForeground: secondary400,
     candyChipBackground: _coolGray,
     candyChipForeground: main600,
+    candyChargeBackground: main500,
+    // D4 유리 배경의 충전 기호는 앱 테마와 관계없이 다크 모드의 text/primary를 쓴다.
+    candyChargeOnGlass: neutral50,
     trackRowSelectedBackground: _coolGray,
     trackRowSelectedBorder: main200,
     trackRowHighlight: main50,
@@ -153,6 +156,8 @@ abstract final class ColorTokens {
     timerChipForeground: secondary400,
     candyChipBackground: _coolGray,
     candyChipForeground: main600,
+    candyChargeBackground: main500,
+    candyChargeOnGlass: neutral50,
     trackRowSelectedBackground: _coolGray,
     trackRowSelectedBorder: main200,
     trackRowHighlight: main50,

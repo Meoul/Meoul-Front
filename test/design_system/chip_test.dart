@@ -142,10 +142,83 @@ void main() {
     }
   });
 
+  testWidgets('일반형과 유리형 잔액 칩은 같은 위치에 충전 버튼을 표시하고 칩 전체가 눌린다', (tester) async {
+    for (final glass in [false, true]) {
+      var taps = 0;
+      await tester.pumpWidget(
+        testApp(
+          Center(
+            child: MeoulCandyChip.balance(
+              count: 10,
+              glass: glass,
+              onCharge: () => taps++,
+            ),
+          ),
+        ),
+      );
+      final surface = glass ? find.byType(BackdropFilter) : candySurface;
+      final origin = tester.getTopLeft(surface);
+      expect(tester.getSize(surface), const Size(79, 30));
+      expect(
+        tester.getRect(candy).shift(-origin),
+        const Rect.fromLTWH(0, -7, 79, 44),
+      );
+      expect(
+        tester.getRect(find.byType(Image)).shift(-origin),
+        const Rect.fromLTWH(9, 6, 18, 18),
+      );
+      expect(tester.getCenter(find.text('+')) - origin, const Offset(64, 15));
+      final countStyle = tester.widget<Text>(find.text('10')).style!;
+      expect(countStyle.fontSize, 13);
+      expect(countStyle.color, glass ? Colors.white : const Color(0xFF_141414));
+      expect(
+        tester.widget<Text>(find.text('+')).style?.color,
+        glass ? const Color(0xFF_FAFAFA) : const Color(0xFF_141414),
+      );
+      expect(
+        tester.getSemantics(candy),
+        isSemantics(
+          label: '별사탕 충전',
+          value: '10개 보유',
+          isButton: true,
+          hasTapAction: true,
+        ),
+      );
+      await tester.tapAt(origin + const Offset(18, -4));
+      await tester.tap(find.text('+'));
+      expect(taps, 2);
+      expect(find.text('10'), findsOneWidget);
+    }
+  });
+
+  testWidgets('충전 콜백이 없는 잔액 칩은 잔액만 표시하고 버튼으로 안내하지 않는다', (tester) async {
+    await tester.pumpWidget(
+      testApp(const Center(child: MeoulCandyChip.balance(count: 10))),
+    );
+    expect(tester.getSize(candy), const Size(56, 30));
+    expect(find.text('10'), findsOneWidget);
+    expect(find.text('+'), findsNothing);
+    expect(
+      find.descendant(of: candy, matching: find.byType(InkWell)),
+      findsNothing,
+    );
+    expect(
+      tester.getSemantics(candy),
+      isSemantics(
+        label: '별사탕 잔액',
+        value: '10개 보유',
+        isButton: false,
+        hasTapAction: false,
+      ),
+    );
+  });
+
   testWidgets('좁은 상단 바에서도 긴 숫자가 제목과 겹치지 않는다', (tester) async {
     for (final chip in const [
       MeoulTimerChip(remaining: Duration(minutes: 125, seconds: 52)),
       MeoulCandyChip(count: 12345678, onCharge: noop),
+      MeoulCandyChip.balance(count: 12345678, onCharge: noop, glass: true),
+      MeoulCandyChip.balance(count: 12345678),
     ]) {
       await tester.pumpWidget(
         testApp(

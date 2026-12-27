@@ -37,6 +37,10 @@ abstract final class MeoulLayout {
   static const double candyChipGap = 5;
   static const double candyChipMinLabelWidth = 13;
   static const double candyBalanceChipHeight = 30;
+  static const double candyBalanceMinWidth = 56;
+  static const double candyBalanceGap = 6;
+  static const double candyBalanceMinLabelWidth = 15;
+  static const double candyChargeSize = 20;
 
   static const double trackRowHeight = 76;
   static const double outlinedTrackRowHeight = 78;

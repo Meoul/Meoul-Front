@@ -8,11 +8,13 @@ class ChipValue extends StatelessWidget {
     required this.text,
     required this.color,
     required this.minWidth,
+    this.style = MeoulTypography.microMedium,
   });
 
   final String text;
   final Color color;
   final double minWidth;
+  final TextStyle style;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +26,7 @@ class ChipValue extends StatelessWidget {
           text,
           maxLines: 1,
           softWrap: false,
-          style: MeoulTypography.microMedium.copyWith(color: color),
+          style: style.copyWith(color: color),
         ),
       ),
     );

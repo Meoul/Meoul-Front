@@ -15,11 +15,13 @@ class ButtonGlass extends StatelessWidget {
     required this.child,
     this.highlight,
     this.outlined = false,
+    this.borderRadius,
   });
 
   final Color tint;
   final Gradient? highlight;
   final bool outlined;
+  final BorderRadius? borderRadius;
   final Widget child;
 
   @override
@@ -27,9 +29,9 @@ class ButtonGlass extends StatelessWidget {
     final blur = outlined
         ? MeoulEffects.chipGlassRadius
         : MeoulEffects.buttonGlassRadius;
-    final radius = outlined
-        ? outlineRadius
-        : BorderRadius.circular(MeoulRadius.full);
+    final radius =
+        borderRadius ??
+        (outlined ? outlineRadius : BorderRadius.circular(MeoulRadius.full));
     return ClipRRect(
       borderRadius: radius,
       child: BackdropFilter(

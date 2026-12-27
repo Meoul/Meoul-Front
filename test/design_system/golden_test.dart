@@ -73,11 +73,13 @@ void main() {
           );
           await tester.pumpAndSettle();
           if (sample.key == 'chips') {
+            final chips = find.byType(MeoulCandyChip);
+            expect(chips, findsWidgets);
             final images = find.descendant(
-              of: find.byType(MeoulCandyChip),
+              of: chips,
               matching: find.byType(RawImage),
             );
-            expect(images, findsNWidgets(4));
+            expect(images, findsNWidgets(chips.evaluate().length));
             for (final image in tester.widgetList<RawImage>(images)) {
               expect(image.image, isNotNull);
             }
@@ -478,26 +480,26 @@ Widget _navBar() {
 }
 
 Widget _chips() {
-  return const Column(
+  return Column(
     mainAxisSize: MainAxisSize.min,
     spacing: 16,
     children: [
-      MeoulNavBar(
+      const MeoulNavBar(
         title: '교환할 노래 고르기',
         onLeadingPressed: noop,
         trailing: MeoulTimerChip(remaining: Duration(minutes: 4, seconds: 41)),
         trailingPlacement: MeoulNavBarTrailingPlacement.chip,
       ),
-      MeoulNavBar(
+      const MeoulNavBar(
         onLeadingPressed: noop,
         trailing: MeoulCandyChip(count: 10, onCharge: noop),
       ),
-      MeoulNavBar(
+      const MeoulNavBar(
         title: 'call this love',
         onLeadingPressed: noop,
         trailing: MeoulCandyChip(count: 10, onCharge: noop),
       ),
-      Row(
+      const Row(
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: 12,
         children: [
@@ -506,6 +508,36 @@ Widget _chips() {
           MeoulCandyChip(count: 0, onCharge: noop),
           MeoulCandyChip(count: 12345, onCharge: noop),
         ],
+      ),
+      const Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 12,
+        children: [
+          MeoulCandyChip.balance(count: 10, onCharge: noop),
+          MeoulCandyChip.balance(count: 10),
+          MeoulCandyChip.balance(count: 0),
+          MeoulCandyChip.balance(count: 12345, onCharge: noop),
+        ],
+      ),
+      Builder(
+        builder: (context) => ColoredBox(
+          color: context.colors.brandBlack,
+          child: const Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 12,
+              children: [
+                MeoulCandyChip.balance(count: 10, onCharge: noop, glass: true),
+                MeoulCandyChip.balance(
+                  count: 12345,
+                  onCharge: noop,
+                  glass: true,
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     ],
   );
