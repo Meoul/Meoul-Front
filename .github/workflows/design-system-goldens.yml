@@ -7,7 +7,7 @@ on:
       - 'lib/design_system/**'
       - 'test/design_system/**'
       - 'assets/icons/**'
-      - 'assets/images/meoul_*.svg'
+      - 'assets/images/meoul_*'
       - 'assets/fonts/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'

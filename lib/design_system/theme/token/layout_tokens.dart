@@ -27,7 +27,15 @@ abstract final class MeoulLayout {
   static const double iconButtonIconSize = 24;
   static const double glassIconButtonSize = 36;
   static const double optionChipHeight = 52;
+  static const double timerChipHeight = 28;
+  static const double timerChipIconSize = 14;
+  static const double timerChipGap = 6;
+  static const double timerChipMinLabelWidth = 22;
   static const double candyChipHeight = 26;
+  static const double candyChipIconSize = 18;
+  static const double candyChipPlusSize = 12;
+  static const double candyChipGap = 5;
+  static const double candyChipMinLabelWidth = 13;
   static const double candyBalanceChipHeight = 30;
 
   static const double trackRowHeight = 76;

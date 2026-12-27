@@ -28,6 +28,9 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     required this.tabBarInactive,
     required this.tabBarBorder,
     required this.radioBorder,
+    required this.timerChipForeground,
+    required this.candyChipBackground,
+    required this.candyChipForeground,
     required this.contentMuted,
     required this.datePlaceForeground,
     required this.dateBadgeBackground,
@@ -82,6 +85,9 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
   final Color tabBarInactive;
   final Color tabBarBorder;
   final Color radioBorder;
+  final Color timerChipForeground;
+  final Color candyChipBackground;
+  final Color candyChipForeground;
 
   /// 곡 정보·입력 안내·아이콘처럼 두 테마에서 같은 neutral/500을 쓰는 요소.
   final Color contentMuted;
@@ -139,6 +145,9 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     Color? tabBarInactive,
     Color? tabBarBorder,
     Color? radioBorder,
+    Color? timerChipForeground,
+    Color? candyChipBackground,
+    Color? candyChipForeground,
     Color? contentMuted,
     Color? datePlaceForeground,
     Color? dateBadgeBackground,
@@ -194,6 +203,9 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       tabBarInactive: tabBarInactive ?? this.tabBarInactive,
       tabBarBorder: tabBarBorder ?? this.tabBarBorder,
       radioBorder: radioBorder ?? this.radioBorder,
+      timerChipForeground: timerChipForeground ?? this.timerChipForeground,
+      candyChipBackground: candyChipBackground ?? this.candyChipBackground,
+      candyChipForeground: candyChipForeground ?? this.candyChipForeground,
       contentMuted: contentMuted ?? this.contentMuted,
       datePlaceForeground: datePlaceForeground ?? this.datePlaceForeground,
       dateBadgeBackground: dateBadgeBackground ?? this.dateBadgeBackground,
@@ -268,6 +280,18 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       tabBarInactive: blend(tabBarInactive, other.tabBarInactive),
       tabBarBorder: blend(tabBarBorder, other.tabBarBorder),
       radioBorder: blend(radioBorder, other.radioBorder),
+      timerChipForeground: blend(
+        timerChipForeground,
+        other.timerChipForeground,
+      ),
+      candyChipBackground: blend(
+        candyChipBackground,
+        other.candyChipBackground,
+      ),
+      candyChipForeground: blend(
+        candyChipForeground,
+        other.candyChipForeground,
+      ),
       contentMuted: blend(contentMuted, other.contentMuted),
       datePlaceForeground: blend(
         datePlaceForeground,
