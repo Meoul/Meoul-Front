@@ -1,3 +1,5 @@
+import 'dart:math' show pi;
+
 import 'package:flutter/painting.dart';
 import 'package:flutter/rendering.dart' show Matrix4;
 import 'package:meoul/design_system/theme/token/color_tokens.dart';
@@ -40,6 +42,37 @@ abstract final class MeoulGradients {
     end: Alignment.bottomCenter,
     colors: [Color(0xB2_FFFFFF), Color(0x1A_FFFFFF), Color(0x4D_FFFFFF)],
     stops: [0, 0.55, 1],
+  );
+
+  static const glassButtonBorder = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0x99_FFFFFF), Color(0x0D_FFFFFF), Color(0x99_FFFFFF)],
+  );
+
+  static const glassStrongHighlight = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0x0B_FFFFFF), Color(0x00_FFFFFF)],
+    stops: [0, 0.6],
+  );
+
+  static const glassClearHighlight = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0x0D_FFFFFF), Color(0x04_FFFFFF), Color(0x00_FFFFFF)],
+    stops: [0, 0.35, 0.75],
+  );
+
+  static const tabBarReflection = SweepGradient(
+    colors: [
+      Color(0x66_FFFFFF),
+      Color(0x00_FFFFFF),
+      Color(0x66_FFFFFF),
+      Color(0x00_FFFFFF),
+      Color(0x66_FFFFFF),
+    ],
+    transform: GradientRotation(0.1194 * 2 * pi),
   );
 }
 

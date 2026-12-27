@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:meoul/design_system/component/tab/tab_count_badge.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
-import 'package:meoul/design_system/theme/token/color_tokens.dart';
 import 'package:meoul/design_system/theme/token/effect_tokens.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
@@ -39,7 +38,7 @@ class MeoulSegmentTab extends StatelessWidget {
     final colors = context.colors;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.borderSubtle,
+        color: colors.bgControl,
         borderRadius: BorderRadius.circular(flat ? 14 : 10),
         border: flat ? null : Border.all(color: colors.borderDefault),
       ),
@@ -66,7 +65,7 @@ class MeoulSegmentTab extends StatelessWidget {
     final style = selected
         ? MeoulTypography.captionMedium
         : MeoulTypography.captionRegular;
-    final inactive = flat ? ColorTokens.neutral500 : colors.textSecondary;
+    final inactive = flat ? colors.contentMuted : colors.textSecondary;
     return Semantics(
       button: true,
       selected: selected,

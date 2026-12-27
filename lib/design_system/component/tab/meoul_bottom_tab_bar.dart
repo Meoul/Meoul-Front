@@ -4,7 +4,6 @@ import 'package:meoul/design_system/component/icon/meoul_icons.dart';
 import 'package:meoul/design_system/component/surface/glass_surface.dart';
 import 'package:meoul/design_system/component/tab/tab_count_badge.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
-import 'package:meoul/design_system/theme/token/color_tokens.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
@@ -62,7 +61,7 @@ class MeoulBottomTabBar extends StatelessWidget {
     );
     final colors = context.colors;
     final tint = switch (variant) {
-      MeoulTabBarVariant.glass => ColorTokens.glassSurface,
+      MeoulTabBarVariant.glass => colors.glassSurface,
       MeoulTabBarVariant.tinted => colors.bgSurface.withValues(
         alpha: Theme.of(context).brightness == Brightness.dark ? 0.2 : 0.1,
       ),
@@ -124,7 +123,7 @@ class MeoulBottomTabBar extends StatelessWidget {
     final item = items[index];
     final colors = context.colors;
     final selected = selectedIndex == index;
-    final foreground = selected ? colors.textInverse : ColorTokens.neutral600;
+    final foreground = selected ? colors.textInverse : colors.tabBarInactive;
     final hasBadge = item.badgeCount > 0;
     final icon = MeoulIcon(
       item.icon,

@@ -62,15 +62,7 @@ class _GlassRim extends CustomPainter {
     final rect = Offset.zero & size;
     final gradient = outlined
         ? MeoulGradients.glassChipBorder
-        : const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color(0x99_FFFFFF),
-              Color(0x0D_FFFFFF),
-              Color(0x99_FFFFFF),
-            ],
-          );
+        : MeoulGradients.glassButtonBorder;
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1

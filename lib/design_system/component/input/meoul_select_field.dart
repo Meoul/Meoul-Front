@@ -3,7 +3,6 @@ import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
 import 'package:meoul/design_system/component/input/field.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
-import 'package:meoul/design_system/theme/token/color_tokens.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
@@ -78,12 +77,12 @@ class MeoulSelectField extends StatelessWidget {
                       color: colors.feedbackSuccess,
                     )
                   else
-                    const RotatedBox(
+                    RotatedBox(
                       quarterTurns: 1,
                       child: MeoulIcon(
                         MeoulIcons.chevronRight,
                         size: 20,
-                        color: ColorTokens.neutral500,
+                        color: colors.contentMuted,
                       ),
                     ),
                 ],

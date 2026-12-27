@@ -3,7 +3,6 @@ import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
 import 'package:meoul/design_system/component/input/field.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
-import 'package:meoul/design_system/theme/token/color_tokens.dart';
 import 'package:meoul/design_system/theme/token/effect_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
@@ -30,7 +29,7 @@ class MeoulSearchField extends StatelessWidget {
     final colors = context.colors;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.borderSubtle,
+        color: colors.bgControl,
         borderRadius: BorderRadius.circular(MeoulRadius.lg),
         boxShadow: MeoulEffects.searchField,
       ),
@@ -52,8 +51,8 @@ class MeoulSearchField extends StatelessWidget {
             color: colors.textDisabled,
           ),
           prefixIconConstraints: fieldIconConstraints,
-          prefixIcon: const Padding(
-            padding: EdgeInsets.only(
+          prefixIcon: Padding(
+            padding: const EdgeInsets.only(
               left: MeoulSpacing.space16,
               // Material 3이 아이콘과 텍스트 사이에 4를 더한다.
               right: 6,
@@ -64,7 +63,7 @@ class MeoulSearchField extends StatelessWidget {
               heightFactor: 1,
               child: MeoulIcon(
                 MeoulIcons.inputSearch,
-                color: ColorTokens.neutral500,
+                color: colors.contentMuted,
               ),
             ),
           ),

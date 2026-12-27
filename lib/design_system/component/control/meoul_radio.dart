@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
-import 'package:meoul/design_system/theme/token/color_tokens.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 
 class MeoulRadio extends StatelessWidget {
@@ -54,7 +53,7 @@ class RadioIndicator extends StatelessWidget {
         color: selected ? colors.brandPrimary : null,
         border: selected
             ? null
-            : Border.all(color: ColorTokens.neutral300, width: 1.5),
+            : Border.all(color: colors.radioBorder, width: 1.5),
         boxShadow: selected
             ? [
                 BoxShadow(

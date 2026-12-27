@@ -3,7 +3,6 @@ import 'package:meoul/design_system/component/button/button_glass.dart';
 import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
-import 'package:meoul/design_system/theme/token/color_tokens.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 
 class MeoulIconButton extends StatelessWidget {
@@ -48,13 +47,13 @@ class MeoulIconButton extends StatelessWidget {
         padding: EdgeInsets.zero,
         iconSize: _glass ? MeoulLayout.glassIconButtonSize : iconSize,
         icon: _glass
-            ? _glassIcon(iconColor)
+            ? _glassIcon(iconColor, colors.glassClear)
             : MeoulIcon(icon, size: iconSize, color: iconColor),
       ),
     );
   }
 
-  Widget _glassIcon(Color? iconColor) {
+  Widget _glassIcon(Color? iconColor, Color tint) {
     final glyph = switch (icon) {
       MeoulIcons.close => MeoulIcon(MeoulIcons.glassClose, color: iconColor),
       // 공유 도안은 16×18이고 원의 중심보다 1 위에 놓인다.
@@ -70,7 +69,7 @@ class MeoulIconButton extends StatelessWidget {
     return SizedBox.square(
       dimension: MeoulLayout.glassIconButtonSize,
       child: ButtonGlass(
-        tint: ColorTokens.glassClear,
+        tint: tint,
         child: Center(child: glyph),
       ),
     );

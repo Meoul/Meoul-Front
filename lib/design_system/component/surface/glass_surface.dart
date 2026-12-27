@@ -1,9 +1,9 @@
-import 'dart:math' show pi;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
-import 'package:meoul/design_system/theme/token/color_tokens.dart';
+import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/effect_tokens.dart';
+import 'package:meoul/design_system/theme/token/gradient_tokens.dart';
 
 /// 플로팅 탭 바의 유리 굴절은 배경 블러와 테두리 반사광으로 근사한다.
 class GlassSurface extends StatelessWidget {
@@ -25,7 +25,11 @@ class GlassSurface extends StatelessWidget {
     const blur = MeoulEffects.tabBarGlassRadius;
     final surface = ColoredBox(color: tint, child: child);
     return CustomPaint(
-      foregroundPainter: _TabBarRim(outerRim, shadow: !solid),
+      foregroundPainter: _TabBarRim(
+        outerRim,
+        shadow: !solid,
+        borderColor: context.colors.tabBarBorder,
+      ),
       child: ClipPath(
         clipper: const ShapeBorderClipper(shape: StadiumBorder()),
         // 불투명한 배경에서는 뒤쪽의 블러가 보이지 않는다.
@@ -41,21 +45,15 @@ class GlassSurface extends StatelessWidget {
 }
 
 class _TabBarRim extends CustomPainter {
-  const _TabBarRim(this.outside, {required this.shadow});
+  const _TabBarRim(
+    this.outside, {
+    required this.shadow,
+    required this.borderColor,
+  });
 
   final bool outside;
   final bool shadow;
-
-  static const _reflection = SweepGradient(
-    colors: [
-      Color(0x66_FFFFFF),
-      Color(0x00_FFFFFF),
-      Color(0x66_FFFFFF),
-      Color(0x00_FFFFFF),
-      Color(0x66_FFFFFF),
-    ],
-    transform: GradientRotation(0.1194 * 2 * pi),
-  );
+  final Color borderColor;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -80,12 +78,16 @@ class _TabBarRim extends CustomPainter {
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
-      ..color = ColorTokens.white;
-    if (outside) paint.shader = _reflection.createShader(bounds);
+      ..color = borderColor;
+    if (outside) {
+      paint.shader = MeoulGradients.tabBarReflection.createShader(bounds);
+    }
     canvas.drawPath(path, paint);
   }
 
   @override
   bool shouldRepaint(_TabBarRim oldDelegate) =>
-      outside != oldDelegate.outside || shadow != oldDelegate.shadow;
+      outside != oldDelegate.outside ||
+      shadow != oldDelegate.shadow ||
+      borderColor != oldDelegate.borderColor;
 }

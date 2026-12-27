@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:meoul/design_system/theme/extension/meoul_colors.dart';
 
-// 기본 팔레트는 디자인 시스템 내부에서만 쓰고 화면에는 역할별 색상을 공개한다.
+// 컴포넌트와 화면에서는 context.colors를 통해 역할별 색상을 사용한다.
 abstract final class ColorTokens {
   static const main900 = Color(0xFF_56190C);
   static const main800 = Color(0xFF_6E200F);
@@ -34,7 +34,6 @@ abstract final class ColorTokens {
   static const neutral400 = Color(0xFF_B2B2B2);
   static const neutral300 = Color(0xFF_D1D1D1);
   static const neutral200 = Color(0xFF_E5E5E5);
-  static const dateBackground = Color(0xFF_EAEAEA);
   static const neutral100 = Color(0xFF_F2F2F2);
   static const neutral50 = Color(0xFF_FAFAFA);
 
@@ -51,20 +50,22 @@ abstract final class ColorTokens {
 
   // 포롱의 Tinted 버튼 원본과 화면에 적용된 단색이다.
   static const _buttonTinted = Color(0xFF_1C1C1E);
-  static const buttonPrimaryPressed = Color(0xFF_3A3A3C);
-  static const buttonSecondaryPressed = Color(0x33_767680);
+  static const _buttonPrimaryPressed = Color(0xFF_3A3A3C);
+  static const _buttonSecondaryPressed = Color(0x33_767680);
   static const _tabBarSelected = Color(0xB8_14141A);
+  static const _dateBackground = Color(0xFF_EAEAEA);
   static const _accentTeal = Color(0xFF_46D8C8);
 
-  static const glassOnDark = Color(0x12_FFFFFF);
-  static const glassClear = Color(0x1A_FFFFFF);
-  static const glassSurface = Color(0x29_FFFFFF);
-  static const glassFrost = Color(0x1F_767680);
+  static const _glassOnDark = Color(0x12_FFFFFF);
+  static const _glassClear = Color(0x1A_FFFFFF);
+  static const _glassSurface = Color(0x29_FFFFFF);
+  static const _glassFrost = Color(0x1F_767680);
 
   static const light = MeoulColors(
     bgSurface: white,
     bgSunken: Color(0xFF_F7F6F9),
     bgInverse: darkSurface,
+    bgControl: neutral100,
     borderSubtle: neutral100,
     borderDefault: neutral200,
     borderStrong: neutral400,
@@ -78,12 +79,26 @@ abstract final class ColorTokens {
     brandSecondarySubtle: secondary50,
     accentTeal: _accentTeal,
     buttonTinted: _buttonTinted,
+    buttonPrimaryPressed: _buttonPrimaryPressed,
+    buttonSecondaryPressed: _buttonSecondaryPressed,
+    buttonGhostPressed: neutral50,
+    buttonDisabledLabel: neutral400,
     tabBarSelected: _tabBarSelected,
+    tabBarInactive: neutral600,
+    tabBarBorder: white,
+    radioBorder: neutral300,
+    contentMuted: neutral500,
+    datePlaceForeground: neutral500,
+    dateBadgeBackground: _dateBackground,
     fillStrong: neutral900,
     fillOnStrong: white,
     glassTint: white,
     glassEdge: white,
     glassActive: Color(0xFF_000000),
+    glassOnDark: _glassOnDark,
+    glassClear: _glassClear,
+    glassSurface: _glassSurface,
+    glassFrost: _glassFrost,
     mapGround: Color(0xFF_F4F2EE),
     mapRoad: Color(0xFF_EAE7E1),
     mapBlock: Color(0xCC_FFFFFF),
@@ -105,6 +120,7 @@ abstract final class ColorTokens {
     bgSurface: darkSurface,
     bgSunken: Color(0xFF_1A1722),
     bgInverse: white,
+    bgControl: neutral800,
     borderSubtle: neutral800,
     borderDefault: neutral700,
     borderStrong: neutral600,
@@ -118,12 +134,26 @@ abstract final class ColorTokens {
     brandSecondarySubtle: secondary900,
     accentTeal: _accentTeal,
     buttonTinted: _buttonTinted,
+    buttonPrimaryPressed: _buttonPrimaryPressed,
+    buttonSecondaryPressed: _buttonSecondaryPressed,
+    buttonGhostPressed: neutral800,
+    buttonDisabledLabel: neutral400,
     tabBarSelected: _tabBarSelected,
+    tabBarInactive: neutral600,
+    tabBarBorder: white,
+    radioBorder: neutral300,
+    contentMuted: neutral500,
+    datePlaceForeground: neutral400,
+    dateBadgeBackground: neutral800,
     fillStrong: neutral50,
     fillOnStrong: neutral900,
     glassTint: Color(0xFF_1A1A1F),
     glassEdge: Color(0xFF_6B6B73),
     glassActive: white,
+    glassOnDark: _glassOnDark,
+    glassClear: _glassClear,
+    glassSurface: _glassSurface,
+    glassFrost: _glassFrost,
     mapGround: Color(0xFF_16141C),
     mapRoad: Color(0xFF_221F2A),
     mapBlock: Color(0xFF_1D1A25),

@@ -3,7 +3,6 @@ import 'package:meoul/design_system/component/control/meoul_radio.dart';
 import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
-import 'package:meoul/design_system/theme/token/color_tokens.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
@@ -37,7 +36,7 @@ class MeoulTrackRow extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       enabled: onTap != null,
       child: Material(
-        color: selected ? colors.borderSubtle : Colors.transparent,
+        color: selected ? colors.bgControl : Colors.transparent,
         child: InkWell(
           onTap: onTap,
           child: Container(
@@ -62,7 +61,7 @@ class MeoulTrackRow extends StatelessWidget {
                             size: 20,
                             color: selected
                                 ? colors.brandPrimary
-                                : ColorTokens.neutral500,
+                                : colors.contentMuted,
                             semanticsLabel: '보관함',
                           )
                         : FittedBox(
@@ -70,7 +69,7 @@ class MeoulTrackRow extends StatelessWidget {
                             child: Text(
                               '$rank',
                               style: MeoulTypography.subtitle.copyWith(
-                                color: ColorTokens.neutral500,
+                                color: colors.contentMuted,
                               ),
                             ),
                           ),
@@ -102,7 +101,7 @@ class MeoulTrackRow extends StatelessWidget {
                       Text(
                         artist,
                         style: MeoulTypography.microMedium.copyWith(
-                          color: ColorTokens.neutral500,
+                          color: colors.contentMuted,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

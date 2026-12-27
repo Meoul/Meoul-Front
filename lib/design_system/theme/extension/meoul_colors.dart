@@ -6,6 +6,7 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     required this.bgSurface,
     required this.bgSunken,
     required this.bgInverse,
+    required this.bgControl,
     required this.borderSubtle,
     required this.borderDefault,
     required this.borderStrong,
@@ -19,12 +20,26 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     required this.brandSecondarySubtle,
     required this.accentTeal,
     required this.buttonTinted,
+    required this.buttonPrimaryPressed,
+    required this.buttonSecondaryPressed,
+    required this.buttonGhostPressed,
+    required this.buttonDisabledLabel,
     required this.tabBarSelected,
+    required this.tabBarInactive,
+    required this.tabBarBorder,
+    required this.radioBorder,
+    required this.contentMuted,
+    required this.datePlaceForeground,
+    required this.dateBadgeBackground,
     required this.fillStrong,
     required this.fillOnStrong,
     required this.glassTint,
     required this.glassEdge,
     required this.glassActive,
+    required this.glassOnDark,
+    required this.glassClear,
+    required this.glassSurface,
+    required this.glassFrost,
     required this.mapGround,
     required this.mapRoad,
     required this.mapBlock,
@@ -45,6 +60,7 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
   final Color bgSurface;
   final Color bgSunken;
   final Color bgInverse;
+  final Color bgControl;
   final Color borderSubtle;
   final Color borderDefault;
   final Color borderStrong;
@@ -58,12 +74,28 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
   final Color brandSecondarySubtle;
   final Color accentTeal;
   final Color buttonTinted;
+  final Color buttonPrimaryPressed;
+  final Color buttonSecondaryPressed;
+  final Color buttonGhostPressed;
+  final Color buttonDisabledLabel;
   final Color tabBarSelected;
+  final Color tabBarInactive;
+  final Color tabBarBorder;
+  final Color radioBorder;
+
+  /// 곡 정보·입력 안내·아이콘처럼 두 테마에서 같은 neutral/500을 쓰는 요소.
+  final Color contentMuted;
+  final Color datePlaceForeground;
+  final Color dateBadgeBackground;
   final Color fillStrong;
   final Color fillOnStrong;
   final Color glassTint;
   final Color glassEdge;
   final Color glassActive;
+  final Color glassOnDark;
+  final Color glassClear;
+  final Color glassSurface;
+  final Color glassFrost;
   final Color mapGround;
   final Color mapRoad;
   final Color mapBlock;
@@ -85,6 +117,7 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     Color? bgSurface,
     Color? bgSunken,
     Color? bgInverse,
+    Color? bgControl,
     Color? borderSubtle,
     Color? borderDefault,
     Color? borderStrong,
@@ -98,12 +131,26 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     Color? brandSecondarySubtle,
     Color? accentTeal,
     Color? buttonTinted,
+    Color? buttonPrimaryPressed,
+    Color? buttonSecondaryPressed,
+    Color? buttonGhostPressed,
+    Color? buttonDisabledLabel,
     Color? tabBarSelected,
+    Color? tabBarInactive,
+    Color? tabBarBorder,
+    Color? radioBorder,
+    Color? contentMuted,
+    Color? datePlaceForeground,
+    Color? dateBadgeBackground,
     Color? fillStrong,
     Color? fillOnStrong,
     Color? glassTint,
     Color? glassEdge,
     Color? glassActive,
+    Color? glassOnDark,
+    Color? glassClear,
+    Color? glassSurface,
+    Color? glassFrost,
     Color? mapGround,
     Color? mapRoad,
     Color? mapBlock,
@@ -124,6 +171,7 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       bgSurface: bgSurface ?? this.bgSurface,
       bgSunken: bgSunken ?? this.bgSunken,
       bgInverse: bgInverse ?? this.bgInverse,
+      bgControl: bgControl ?? this.bgControl,
       borderSubtle: borderSubtle ?? this.borderSubtle,
       borderDefault: borderDefault ?? this.borderDefault,
       borderStrong: borderStrong ?? this.borderStrong,
@@ -137,12 +185,27 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       brandSecondarySubtle: brandSecondarySubtle ?? this.brandSecondarySubtle,
       accentTeal: accentTeal ?? this.accentTeal,
       buttonTinted: buttonTinted ?? this.buttonTinted,
+      buttonPrimaryPressed: buttonPrimaryPressed ?? this.buttonPrimaryPressed,
+      buttonSecondaryPressed:
+          buttonSecondaryPressed ?? this.buttonSecondaryPressed,
+      buttonGhostPressed: buttonGhostPressed ?? this.buttonGhostPressed,
+      buttonDisabledLabel: buttonDisabledLabel ?? this.buttonDisabledLabel,
       tabBarSelected: tabBarSelected ?? this.tabBarSelected,
+      tabBarInactive: tabBarInactive ?? this.tabBarInactive,
+      tabBarBorder: tabBarBorder ?? this.tabBarBorder,
+      radioBorder: radioBorder ?? this.radioBorder,
+      contentMuted: contentMuted ?? this.contentMuted,
+      datePlaceForeground: datePlaceForeground ?? this.datePlaceForeground,
+      dateBadgeBackground: dateBadgeBackground ?? this.dateBadgeBackground,
       fillStrong: fillStrong ?? this.fillStrong,
       fillOnStrong: fillOnStrong ?? this.fillOnStrong,
       glassTint: glassTint ?? this.glassTint,
       glassEdge: glassEdge ?? this.glassEdge,
       glassActive: glassActive ?? this.glassActive,
+      glassOnDark: glassOnDark ?? this.glassOnDark,
+      glassClear: glassClear ?? this.glassClear,
+      glassSurface: glassSurface ?? this.glassSurface,
+      glassFrost: glassFrost ?? this.glassFrost,
       mapGround: mapGround ?? this.mapGround,
       mapRoad: mapRoad ?? this.mapRoad,
       mapBlock: mapBlock ?? this.mapBlock,
@@ -171,6 +234,7 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       bgSurface: blend(bgSurface, other.bgSurface),
       bgSunken: blend(bgSunken, other.bgSunken),
       bgInverse: blend(bgInverse, other.bgInverse),
+      bgControl: blend(bgControl, other.bgControl),
       borderSubtle: blend(borderSubtle, other.borderSubtle),
       borderDefault: blend(borderDefault, other.borderDefault),
       borderStrong: blend(borderStrong, other.borderStrong),
@@ -187,12 +251,41 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       ),
       accentTeal: blend(accentTeal, other.accentTeal),
       buttonTinted: blend(buttonTinted, other.buttonTinted),
+      buttonPrimaryPressed: blend(
+        buttonPrimaryPressed,
+        other.buttonPrimaryPressed,
+      ),
+      buttonSecondaryPressed: blend(
+        buttonSecondaryPressed,
+        other.buttonSecondaryPressed,
+      ),
+      buttonGhostPressed: blend(buttonGhostPressed, other.buttonGhostPressed),
+      buttonDisabledLabel: blend(
+        buttonDisabledLabel,
+        other.buttonDisabledLabel,
+      ),
       tabBarSelected: blend(tabBarSelected, other.tabBarSelected),
+      tabBarInactive: blend(tabBarInactive, other.tabBarInactive),
+      tabBarBorder: blend(tabBarBorder, other.tabBarBorder),
+      radioBorder: blend(radioBorder, other.radioBorder),
+      contentMuted: blend(contentMuted, other.contentMuted),
+      datePlaceForeground: blend(
+        datePlaceForeground,
+        other.datePlaceForeground,
+      ),
+      dateBadgeBackground: blend(
+        dateBadgeBackground,
+        other.dateBadgeBackground,
+      ),
       fillStrong: blend(fillStrong, other.fillStrong),
       fillOnStrong: blend(fillOnStrong, other.fillOnStrong),
       glassTint: blend(glassTint, other.glassTint),
       glassEdge: blend(glassEdge, other.glassEdge),
       glassActive: blend(glassActive, other.glassActive),
+      glassOnDark: blend(glassOnDark, other.glassOnDark),
+      glassClear: blend(glassClear, other.glassClear),
+      glassSurface: blend(glassSurface, other.glassSurface),
+      glassFrost: blend(glassFrost, other.glassFrost),
       mapGround: blend(mapGround, other.mapGround),
       mapRoad: blend(mapRoad, other.mapRoad),
       mapBlock: blend(mapBlock, other.mapBlock),

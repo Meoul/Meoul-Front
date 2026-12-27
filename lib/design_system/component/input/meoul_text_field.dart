@@ -3,7 +3,6 @@ import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
 import 'package:meoul/design_system/component/input/field.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
-import 'package:meoul/design_system/theme/token/color_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
@@ -49,7 +48,7 @@ class MeoulTextField extends StatelessWidget {
         ? colors.feedbackDanger
         : successText != null
         ? colors.feedbackSuccess
-        : ColorTokens.neutral500;
+        : colors.contentMuted;
     final border = OutlineInputBorder(
       gapPadding: 0,
       borderRadius: BorderRadius.circular(MeoulRadius.lg),
@@ -159,7 +158,7 @@ class MeoulTextField extends StatelessWidget {
             Text(
               '${text.characters.length}/$maxLength',
               style: MeoulTypography.captionRegular.copyWith(
-                color: ColorTokens.neutral500,
+                color: context.colors.contentMuted,
               ),
             ),
           if (text.isNotEmpty)

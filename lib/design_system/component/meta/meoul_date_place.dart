@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
-import 'package:meoul/design_system/theme/token/color_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
@@ -14,19 +13,15 @@ class MeoulDatePlace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    final foreground = dark
-        ? context.colors.textSecondary
-        : ColorTokens.neutral500;
+    final colors = context.colors;
+    final foreground = colors.datePlaceForeground;
     return Row(
       mainAxisSize: MainAxisSize.min,
       spacing: 6,
       children: [
         DecoratedBox(
           decoration: BoxDecoration(
-            color: dark
-                ? context.colors.borderSubtle
-                : ColorTokens.dateBackground,
+            color: colors.dateBadgeBackground,
             borderRadius: BorderRadius.circular(MeoulRadius.full),
           ),
           child: Padding(

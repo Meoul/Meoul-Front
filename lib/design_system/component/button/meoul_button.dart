@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:meoul/design_system/component/button/button_glass.dart';
 import 'package:meoul/design_system/theme/extension/meoul_colors.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
-import 'package:meoul/design_system/theme/token/color_tokens.dart';
 import 'package:meoul/design_system/theme/token/gradient_tokens.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
@@ -103,7 +102,7 @@ class MeoulButton extends StatelessWidget {
           shape: shape,
           textStyle: textStyle,
           foregroundColor: foreground,
-          disabledForegroundColor: ColorTokens.neutral400,
+          disabledForegroundColor: colors.buttonDisabledLabel,
           minimumSize: Size(MeoulLayout.minTouchTarget, size.height),
           padding: EdgeInsets.symmetric(
             horizontal: emphasis ? 26 : size.horizontalPadding,
@@ -117,7 +116,7 @@ class MeoulButton extends StatelessWidget {
           backgroundBuilder: _surface,
         ).copyWith(
           backgroundColor: WidgetStateProperty.resolveWith(
-            (states) => _background(colors, states, dark: dark),
+            (states) => _background(colors, states),
           ),
           overlayColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.pressed)) {
@@ -137,28 +136,23 @@ class MeoulButton extends StatelessWidget {
     );
   }
 
-  Color _background(
-    MeoulColors colors,
-    Set<WidgetState> states, {
-    required bool dark,
-  }) {
+  Color _background(MeoulColors colors, Set<WidgetState> states) {
     if (states.contains(WidgetState.disabled)) {
       return variant == MeoulButtonVariant.ghost
           ? Colors.transparent
-          : ColorTokens.glassFrost;
+          : colors.glassFrost;
     }
     final pressed = states.contains(WidgetState.pressed);
     return switch (variant) {
       MeoulButtonVariant.primary =>
-        pressed ? ColorTokens.buttonPrimaryPressed : colors.buttonTinted,
+        pressed ? colors.buttonPrimaryPressed : colors.buttonTinted,
       MeoulButtonVariant.secondary =>
-        pressed ? ColorTokens.buttonSecondaryPressed : ColorTokens.glassFrost,
-      MeoulButtonVariant.ghost when pressed =>
-        dark ? colors.borderSubtle : ColorTokens.neutral50,
+        pressed ? colors.buttonSecondaryPressed : colors.glassFrost,
+      MeoulButtonVariant.ghost when pressed => colors.buttonGhostPressed,
       MeoulButtonVariant.ghost => Colors.transparent,
       MeoulButtonVariant.outlined =>
-        pressed ? colors.borderSubtle : colors.bgSurface,
-      _ => pressed ? ColorTokens.glassClear : Colors.transparent,
+        pressed ? colors.bgControl : colors.bgSurface,
+      _ => pressed ? colors.glassClear : Colors.transparent,
     };
   }
 
@@ -169,34 +163,25 @@ class MeoulButton extends StatelessWidget {
   ) {
     final content = child!;
     if (states.contains(WidgetState.disabled)) return content;
+    final colors = context.colors;
     return switch (variant) {
       MeoulButtonVariant.glass => ButtonGlass(
-        tint: ColorTokens.glassOnDark,
+        tint: colors.glassOnDark,
         child: content,
       ),
       MeoulButtonVariant.glassStrong => ButtonGlass(
-        tint: ColorTokens.glassSurface,
-        highlight: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0x0B_FFFFFF), Color(0x00_FFFFFF)],
-          stops: [0, 0.6],
-        ),
+        tint: colors.glassSurface,
+        highlight: MeoulGradients.glassStrongHighlight,
         child: content,
       ),
       MeoulButtonVariant.glassOutlined => ButtonGlass(
-        tint: ColorTokens.glassSurface,
+        tint: colors.glassSurface,
         outlined: true,
         child: content,
       ),
       MeoulButtonVariant.clear => ButtonGlass(
-        tint: ColorTokens.glassClear,
-        highlight: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0x0D_FFFFFF), Color(0x04_FFFFFF), Color(0x00_FFFFFF)],
-          stops: [0, 0.35, 0.75],
-        ),
+        tint: colors.glassClear,
+        highlight: MeoulGradients.glassClearHighlight,
         child: content,
       ),
       MeoulButtonVariant.emphasis => DecoratedBox(
