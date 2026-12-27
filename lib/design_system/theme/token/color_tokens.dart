@@ -34,6 +34,7 @@ abstract final class ColorTokens {
   static const neutral400 = Color(0xFF_B2B2B2);
   static const neutral300 = Color(0xFF_D1D1D1);
   static const neutral200 = Color(0xFF_E5E5E5);
+  static const dateBackground = Color(0xFF_EAEAEA);
   static const neutral100 = Color(0xFF_F2F2F2);
   static const neutral50 = Color(0xFF_FAFAFA);
 
