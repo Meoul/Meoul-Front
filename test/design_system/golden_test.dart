@@ -1,0 +1,310 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:meoul/design_system/design_system.dart';
+
+import 'fixture.dart';
+
+const _boundary = Key('golden');
+const _preview = bool.fromEnvironment('MEOUL_GOLDEN_PREVIEW');
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final samples = {
+    'icons': _icons,
+    'buttons': _buttons,
+    'inputs': _inputs,
+    'controls': _controls,
+    'tracks': _tracks,
+    'tabs': _tabs,
+  };
+
+  setUpAll(_loadAssets);
+  for (final brightness in Brightness.values) {
+    for (final sample in samples.entries) {
+      final name = '${sample.key}_${brightness.name}';
+      final compare = Platform.isMacOS || _preview || autoUpdateGoldenFiles;
+      testWidgets('${compare ? '골든' : '렌더링'} · $name', (tester) async {
+        await tester.binding.setSurfaceSize(const Size(393, 1080));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+
+        final theme = brightness == Brightness.light
+            ? MeoulTheme.light
+            : MeoulTheme.dark;
+        final disableShadows = debugDisableShadows;
+        debugDisableShadows = false;
+        try {
+          await tester.pumpWidget(
+            MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: theme.copyWith(platform: TargetPlatform.iOS),
+              home: Scaffold(
+                body: Align(
+                  alignment: Alignment.topCenter,
+                  child: RepaintBoundary(
+                    key: _boundary,
+                    child: ColoredBox(
+                      color: theme.colorScheme.surface,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 20),
+                        child: SizedBox(width: 393, child: sample.value()),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          if (sample.key == 'buttons') {
+            final label = tester.renderObject<RenderParagraph>(
+              find.text('미리보기'),
+            );
+            expect(label.didExceedMaxLines, isFalse);
+          }
+          if (sample.key == 'inputs') {
+            await tester.showKeyboard(find.byType(TextField).at(1));
+            await tester.pump();
+            // 커서가 처음 깜빡이기 전, 포커스 테두리 애니메이션이 끝난 시점에 캡처한다.
+            await tester.pump(const Duration(milliseconds: 250));
+            expect(find.text('2/10'), findsOneWidget);
+          }
+          expect(tester.takeException(), isNull);
+          if (compare) {
+            // macOS 외에는 --update-goldens로도 저장소의 기준 이미지를 바꾸지 않는다.
+            final directory = Platform.isMacOS
+                ? 'goldens'
+                : '../../build/golden_preview';
+            await expectLater(
+              find.byKey(_boundary),
+              matchesGoldenFile('$directory/$name.png'),
+            );
+          }
+        } finally {
+          debugDisableShadows = disableShadows;
+        }
+      });
+    }
+  }
+}
+
+Future<void> _loadAssets() async {
+  for (final family in [
+    MeoulTypography.baseFamily,
+    MeoulTypography.numericFamily,
+  ]) {
+    final loader = FontLoader(family)
+      ..addFont(rootBundle.load('assets/fonts/${family}Variable.ttf'));
+    await loader.load();
+  }
+  for (final icon in MeoulIcons.values) {
+    final paths = [
+      if (icon.assetPath != null) icon.assetPath!,
+      for (final layer in icon.layers) 'assets/icons/${layer.asset}.svg',
+    ];
+    for (final path in paths) {
+      await SvgAssetLoader(path).loadBytes(null);
+    }
+  }
+}
+
+Widget _icons() {
+  return Wrap(
+    alignment: WrapAlignment.center,
+    children: [
+      for (final icon in MeoulIcons.values)
+        SizedBox.square(dimension: 52, child: Center(child: MeoulIcon(icon))),
+    ],
+  );
+}
+
+Widget _inset(List<Widget> children) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 20),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 16,
+      children: children,
+    ),
+  );
+}
+
+Widget _buttons() {
+  return _inset([
+    for (final variant in MeoulButtonVariant.values)
+      for (final disabled in [
+        false,
+        if (variant == MeoulButtonVariant.primary ||
+            variant == MeoulButtonVariant.secondary)
+          true,
+      ])
+        Row(
+          spacing: 12,
+          children: [
+            for (final size in MeoulButtonSize.values)
+              Expanded(
+                child: MeoulButton(
+                  label: '가져가기',
+                  onPressed: disabled ? null : noop,
+                  variant: variant,
+                  size: size,
+                ),
+              ),
+          ],
+        ),
+    const Row(
+      spacing: 8,
+      children: [
+        SizedBox(
+          width: 108,
+          child: MeoulButton(
+            label: '미리보기',
+            variant: MeoulButtonVariant.secondary,
+            transparent: true,
+            onPressed: noop,
+          ),
+        ),
+        Expanded(
+          child: MeoulButton(label: '여기에 남기기', onPressed: noop),
+        ),
+      ],
+    ),
+    const Row(
+      children: [
+        MeoulIconButton(icon: MeoulIcons.home, label: '홈', onPressed: noop),
+        MeoulIconButton(icon: MeoulIcons.home, label: '홈', onPressed: null),
+      ],
+    ),
+  ]);
+}
+
+TextEditingController _controller([String text = '']) {
+  final controller = TextEditingController(text: text);
+  addTearDown(controller.dispose);
+  return controller;
+}
+
+Widget _inputs() {
+  return _inset([
+    for (var i = 0; i < 4; i++)
+      MeoulTextField(
+        controller: _controller(['', '가은', '가은', '가'][i]),
+        label: '닉네임',
+        hintText: '닉네임을 입력해 주세요',
+        helperText: '2~10자 · 한글, 영문, 숫자만 쓸 수 있어요',
+        maxLength: 10,
+        successText: i == 2 ? '사용할 수 있는 닉네임이에요' : null,
+        errorText: i == 3 ? '2자 이상 작성해주세요' : null,
+      ),
+    for (var i = 0; i < 3; i++)
+      MeoulSelectField(
+        label: '태어난 해',
+        hintText: '태어난 해를 선택해 주세요',
+        value: i == 0 ? null : '2001년',
+        showCheck: i == 2,
+        onTap: noop,
+      ),
+    MeoulSearchField(controller: _controller(), hintText: '노래나 아티스트 검색'),
+    MeoulSearchField(controller: _controller('뚝섬'), hintText: '장소 검색'),
+  ]);
+}
+
+Widget _controls() {
+  return _inset([
+    const Row(
+      spacing: 7,
+      children: [
+        Expanded(
+          child: MeoulOptionChip(
+            icon: MeoulIcons.optionText,
+            label: '글씨',
+            value: '손글씨',
+            onPressed: noop,
+          ),
+        ),
+        Expanded(
+          child: MeoulOptionChip(
+            icon: MeoulIcons.optionSpark,
+            label: '효과',
+            value: '반딧불',
+            onPressed: noop,
+          ),
+        ),
+        Expanded(
+          child: MeoulOptionChip(
+            icon: MeoulIcons.optionVinyl,
+            label: '레코드판',
+            value: '기본',
+            onPressed: noop,
+          ),
+        ),
+      ],
+    ),
+    const Row(
+      children: [
+        MeoulRadio(selected: true, label: '선택', onPressed: noop),
+        MeoulRadio(selected: false, label: '미선택', onPressed: noop),
+        MeoulBadge(),
+      ],
+    ),
+    const MeoulDatePlace(date: '오늘', place: '성수역 3번 출구'),
+    const MeoulDatePlace(date: '2026. 9. 29', place: '뚝섬한강공원'),
+  ]);
+}
+
+Widget _tracks() {
+  const cover = DecoratedBox(
+    decoration: BoxDecoration(gradient: MeoulGradients.emphasis),
+  );
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    spacing: 8,
+    children: [
+      const Padding(
+        padding: EdgeInsets.fromLTRB(20, 0, 20, 24),
+        child: MeoulSelectedTrackCard(
+          label: '선택한 노래 · 내 보관함',
+          title: 'seasons',
+          artist: 'wave to earth',
+          cover: cover,
+        ),
+      ),
+      for (final rank in [null, 1])
+        for (final selected in [true, false])
+          MeoulTrackRow(
+            title: rank == null ? 'seasons' : '이름이 긴 노래의 제목과 부가 설명을 한 줄로 표시',
+            artist: 'wave to earth',
+            cover: cover,
+            selected: selected,
+            rank: rank,
+            onTap: noop,
+          ),
+    ],
+  );
+}
+
+Widget _tabs() {
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    spacing: 16,
+    children: [
+      for (final index in [0, 1])
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: MeoulSegmentTab(
+            labels: const ['노래 4', '쪽지 24'],
+            selectedIndex: index,
+            badgeIndex: index == 0 ? 1 : null,
+            onChanged: (_) {},
+          ),
+        ),
+      for (var index = 0; index < tabs.length; index++)
+        MeoulBottomTabBar(items: tabs, selectedIndex: index, onChanged: (_) {}),
+    ],
+  );
+}
