@@ -22,7 +22,13 @@ void main() {
       expect(tester.getSize(control), const Size.square(44));
       await tester.tap(control);
       expect(calls, 1);
-      expect(tester.getSemantics(control), isSemantics(isChecked: false));
+
+      await tester.pump();
+      expect(
+        tester.getSemantics(control),
+        isSemantics(hasCheckedState: true, isChecked: false),
+      );
+
       await tester.pumpWidget(radio(true));
       expect(
         tester.getSemantics(control),

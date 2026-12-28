@@ -62,8 +62,10 @@ void main() {
         );
         await tester.tapAt(origin + const Offset(320, 8));
         await tester.tap(plus);
-        expect(find.text('$count'), findsOneWidget);
         expect(taps, 2);
+
+        await tester.pump();
+        expect(find.text('$count'), findsOneWidget);
       });
     }
 
@@ -139,6 +141,8 @@ void main() {
         await tester.tapAt(origin + const Offset(18, -4));
         await tester.tap(find.text('+'));
         expect(taps, 2);
+
+        await tester.pump();
         expect(find.text('10'), findsOneWidget);
       });
     }
