@@ -86,6 +86,8 @@ abstract final class ColorTokens {
     buttonDisabledLabel: neutral400,
     stepButtonDisabledBackground: _stepButtonDisabled,
     compactSegmentBackground: neutral50,
+    // 8비트 알파로 반올림하지 않고 불투명도 10%를 유지한다.
+    tabBarTintedBackground: Color.fromRGBO(0xFF, 0xFF, 0xFF, 0.1),
     tabBarSelected: _tabBarSelected,
     tabBarInactive: neutral600,
     tabBarBorder: white,
@@ -156,6 +158,7 @@ abstract final class ColorTokens {
     buttonDisabledLabel: neutral400,
     stepButtonDisabledBackground: _stepButtonDisabled,
     compactSegmentBackground: neutral800,
+    tabBarTintedBackground: Color(0x33_0E0C13),
     tabBarSelected: _tabBarSelected,
     tabBarInactive: neutral600,
     tabBarBorder: white,

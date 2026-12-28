@@ -26,6 +26,7 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     required this.buttonDisabledLabel,
     required this.stepButtonDisabledBackground,
     required this.compactSegmentBackground,
+    required this.tabBarTintedBackground,
     required this.tabBarSelected,
     required this.tabBarInactive,
     required this.tabBarBorder,
@@ -95,6 +96,7 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
   final Color buttonDisabledLabel;
   final Color stepButtonDisabledBackground;
   final Color compactSegmentBackground;
+  final Color tabBarTintedBackground;
   final Color tabBarSelected;
   final Color tabBarInactive;
   final Color tabBarBorder;
@@ -165,6 +167,7 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     Color? buttonDisabledLabel,
     Color? stepButtonDisabledBackground,
     Color? compactSegmentBackground,
+    Color? tabBarTintedBackground,
     Color? tabBarSelected,
     Color? tabBarInactive,
     Color? tabBarBorder,
@@ -237,6 +240,8 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
           stepButtonDisabledBackground ?? this.stepButtonDisabledBackground,
       compactSegmentBackground:
           compactSegmentBackground ?? this.compactSegmentBackground,
+      tabBarTintedBackground:
+          tabBarTintedBackground ?? this.tabBarTintedBackground,
       tabBarSelected: tabBarSelected ?? this.tabBarSelected,
       tabBarInactive: tabBarInactive ?? this.tabBarInactive,
       tabBarBorder: tabBarBorder ?? this.tabBarBorder,
@@ -336,6 +341,10 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       compactSegmentBackground: blend(
         compactSegmentBackground,
         other.compactSegmentBackground,
+      ),
+      tabBarTintedBackground: blend(
+        tabBarTintedBackground,
+        other.tabBarTintedBackground,
       ),
       tabBarSelected: blend(tabBarSelected, other.tabBarSelected),
       tabBarInactive: blend(tabBarInactive, other.tabBarInactive),

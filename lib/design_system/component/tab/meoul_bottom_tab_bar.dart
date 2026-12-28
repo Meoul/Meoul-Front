@@ -37,9 +37,6 @@ class MeoulBottomTabItem {
 enum MeoulTabBarVariant { glass, tinted, solid }
 
 class MeoulBottomTabBar extends StatelessWidget {
-  static const _lightTintOpacity = 0.1;
-  static const _darkTintOpacity = 0.2;
-
   const MeoulBottomTabBar({
     super.key,
     required this.items,
@@ -61,11 +58,7 @@ class MeoulBottomTabBar extends StatelessWidget {
     final colors = context.colors;
     final tint = switch (variant) {
       MeoulTabBarVariant.glass => colors.glassSurface,
-      MeoulTabBarVariant.tinted => colors.bgSurface.withValues(
-        alpha: Theme.of(context).brightness == Brightness.dark
-            ? _darkTintOpacity
-            : _lightTintOpacity,
-      ),
+      MeoulTabBarVariant.tinted => colors.tabBarTintedBackground,
       MeoulTabBarVariant.solid => colors.bgSurface,
     };
 
