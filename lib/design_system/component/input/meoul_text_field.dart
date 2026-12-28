@@ -41,20 +41,32 @@ class MeoulTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final invalid = errorText != null;
-    final helper = errorText ?? successText ?? helperText;
-    final helperColor = invalid
-        ? colors.feedbackDanger
-        : successText != null
-        ? colors.feedbackSuccess
-        : colors.contentMuted;
-    final border = OutlineInputBorder(
-      gapPadding: 0,
-      borderRadius: BorderRadius.circular(MeoulRadius.lg),
-      borderSide: invalid
-          ? BorderSide(color: colors.feedbackDanger, width: 1.5)
-          : BorderSide(color: colors.borderDefault),
-    );
+    final (message, messageColor, icon) = switch ((errorText, successText)) {
+      (final String error, _) => (
+        error,
+        colors.feedbackDanger,
+        MeoulIcons.inputAlert,
+      ),
+      (_, final String success) => (
+        success,
+        colors.feedbackSuccess,
+        MeoulIcons.check,
+      ),
+      _ => (helperText, colors.contentMuted, null),
+    };
+    final suffix = icon == null
+        ? _EditingSuffix(
+            controller: controller,
+            enabled: enabled,
+            maxLength: maxLength,
+            onChanged: onChanged,
+          )
+        : Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: MeoulSpacing.space16,
+            ),
+            child: MeoulIcon(icon, size: 20, color: messageColor),
+          );
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -63,108 +75,116 @@ class MeoulTextField extends StatelessWidget {
       children: [
         FieldLabel(
           label: label,
-          child: Focus(
-            canRequestFocus: false,
-            child: ValueListenableBuilder(
-              valueListenable: controller,
-              builder: (context, value, _) {
-                final focused = Focus.of(context).hasFocus;
-                return TextField(
-                  controller: controller,
-                  focusNode: focusNode,
-                  enabled: enabled,
-                  maxLength: maxLength,
-                  onChanged: onChanged,
-                  onSubmitted: onSubmitted,
-                  textInputAction: textInputAction,
-                  textAlignVertical: TextAlignVertical.center,
-                  style: MeoulTypography.bodyMedium.copyWith(
-                    color: enabled ? colors.textPrimary : colors.textDisabled,
-                  ),
-                  cursorColor: colors.brandPrimary,
-                  cursorHeight: 20,
-                  cursorWidth: 1.5,
-                  decoration: InputDecoration(
-                    isDense: true,
-                    filled: true,
-                    fillColor: colors.bgSurface,
-                    contentPadding: const EdgeInsets.only(
-                      left: MeoulSpacing.space20,
-                    ),
-                    hintText: hintText,
-                    hintStyle: MeoulTypography.bodyRegular.copyWith(
-                      color: colors.textDisabled,
-                    ),
-                    counterText: '',
-                    border: border,
-                    enabledBorder: border,
-                    disabledBorder: border,
-                    focusedBorder: invalid
-                        ? border
-                        : border.copyWith(
-                            borderSide: BorderSide(
-                              color: colors.textPrimary,
-                              width: 2,
-                            ),
-                          ),
-                    suffixIconConstraints: fieldIconConstraints,
-                    suffixIcon: Center(
-                      widthFactor: 1,
-                      heightFactor: 1,
-                      child: _suffix(context, focused, value.text),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
+          child: Focus(canRequestFocus: false, child: _input(context, suffix)),
         ),
-        if (helper != null)
+        if (message != null)
           Semantics(
             liveRegion: true,
             child: Text(
-              helper,
-              style: MeoulTypography.microMedium.copyWith(color: helperColor),
+              message,
+              style: MeoulTypography.microMedium.copyWith(color: messageColor),
             ),
           ),
       ],
     );
   }
 
-  Widget _suffix(BuildContext context, bool focused, String text) {
-    if (errorText != null || successText != null) {
-      final error = errorText != null;
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: MeoulSpacing.space16),
-        child: MeoulIcon(
-          error ? MeoulIcons.inputAlert : MeoulIcons.check,
-          size: 20,
-          color: error
-              ? context.colors.feedbackDanger
-              : context.colors.feedbackSuccess,
-        ),
-      );
-    }
-    if (!focused || !enabled) {
+  TextField _input(BuildContext context, Widget suffix) {
+    final colors = context.colors;
+    return TextField(
+      controller: controller,
+      focusNode: focusNode,
+      enabled: enabled,
+      maxLength: maxLength,
+      onChanged: onChanged,
+      onSubmitted: onSubmitted,
+      textInputAction: textInputAction,
+      textAlignVertical: TextAlignVertical.center,
+      style: MeoulTypography.bodyMedium.copyWith(
+        color: enabled ? colors.textPrimary : colors.textDisabled,
+      ),
+      cursorColor: colors.brandPrimary,
+      cursorHeight: 20,
+      cursorWidth: 1.5,
+      decoration: _decoration(context, suffix),
+    );
+  }
+
+  InputDecoration _decoration(BuildContext context, Widget suffix) {
+    final colors = context.colors;
+    final invalid = errorText != null;
+    final border = OutlineInputBorder(
+      gapPadding: 0,
+      borderRadius: BorderRadius.circular(MeoulRadius.lg),
+      borderSide: invalid
+          ? BorderSide(color: colors.feedbackDanger, width: 1.5)
+          : BorderSide(color: colors.borderDefault),
+    );
+    return InputDecoration(
+      isDense: true,
+      filled: true,
+      fillColor: colors.bgSurface,
+      contentPadding: const EdgeInsets.only(left: MeoulSpacing.space20),
+      hintText: hintText,
+      hintStyle: MeoulTypography.bodyRegular.copyWith(
+        color: colors.textDisabled,
+      ),
+      counterText: '',
+      border: border,
+      enabledBorder: border,
+      disabledBorder: border,
+      focusedBorder: invalid
+          ? border
+          : border.copyWith(
+              borderSide: BorderSide(color: colors.textPrimary, width: 2),
+            ),
+      suffixIconConstraints: fieldIconConstraints,
+      suffixIcon: Center(widthFactor: 1, heightFactor: 1, child: suffix),
+    );
+  }
+}
+
+class _EditingSuffix extends StatelessWidget {
+  const _EditingSuffix({
+    required this.controller,
+    required this.enabled,
+    required this.maxLength,
+    required this.onChanged,
+  });
+
+  final TextEditingController controller;
+  final bool enabled;
+  final int? maxLength;
+  final ValueChanged<String>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!enabled || !Focus.of(context).hasFocus) {
       return const SizedBox(width: MeoulSpacing.space16);
     }
     return Padding(
       padding: const EdgeInsets.only(right: MeoulSpacing.space4),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (maxLength != null)
-            Text(
-              '${text.characters.length}/$maxLength',
-              style: MeoulTypography.captionRegular.copyWith(
-                color: context.colors.contentMuted,
-              ),
-            ),
-          if (text.isNotEmpty)
-            FieldClearButton(controller: controller, onChanged: onChanged)
-          else
-            const SizedBox(width: MeoulSpacing.space12),
-        ],
+      child: ValueListenableBuilder(
+        valueListenable: controller,
+        builder: (context, value, _) {
+          final text = value.text;
+          return Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (maxLength != null)
+                Text(
+                  '${text.characters.length}/$maxLength',
+                  style: MeoulTypography.captionRegular.copyWith(
+                    color: context.colors.contentMuted,
+                  ),
+                ),
+              if (text.isNotEmpty)
+                FieldClearButton(controller: controller, onChanged: onChanged)
+              else
+                const SizedBox(width: MeoulSpacing.space12),
+            ],
+          );
+        },
       ),
     );
   }

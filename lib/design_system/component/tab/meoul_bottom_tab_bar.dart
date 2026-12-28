@@ -30,6 +30,8 @@ class MeoulBottomTabItem {
 
   /// 이 항목이 선택됐을 때 탭 바 전체에 적용할 테두리.
   final MeoulTabBarRim selectedRim;
+
+  bool get _hasBadge => badgeCount > 0;
 }
 
 enum MeoulTabBarVariant { glass, tinted, solid }
@@ -128,17 +130,38 @@ class MeoulBottomTabBar extends StatelessWidget {
     final colors = context.colors;
     final selected = selectedIndex == index;
     final foreground = selected ? colors.textInverse : colors.tabBarInactive;
-    final hasBadge = item.badgeCount > 0;
+    final iconWidth = compact
+        ? MeoulLayout.minTouchTarget
+        : MeoulLayout.tabBarIconItemWidth;
     const compactPadding =
         (MeoulLayout.minTouchTarget - MeoulLayout.iconButtonIconSize) / 2;
-    final icon = MeoulIcon(
-      item.icon,
-      size: MeoulLayout.iconButtonIconSize,
-      color: foreground,
+    final labelPadding = compact
+        ? compactPadding
+        : MeoulLayout.tabBarSelectedPadding;
+    final content = Container(
+      height: MeoulLayout.tabBarItemHeight,
+      width: showLabel ? null : iconWidth,
+      padding: showLabel
+          ? EdgeInsets.symmetric(horizontal: labelPadding)
+          : null,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: MeoulLayout.tabBarLabelGap,
+        children: [
+          _TabIcon(item: item, color: foreground),
+          if (showLabel)
+            Flexible(
+              child: _TabLabel(item: item, color: foreground),
+            ),
+        ],
+      ),
     );
     return Semantics(
       button: true,
-      label: hasBadge ? '${item.label}, 새 알림 ${item.badgeCount}개' : item.label,
+      label: item._hasBadge
+          ? '${item.label}, 새 알림 ${item.badgeCount}개'
+          : item.label,
       selected: selected,
       child: Material(
         color: selected ? colors.tabBarSelected : Colors.transparent,
@@ -146,65 +169,58 @@ class MeoulBottomTabBar extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () => onChanged(index),
-          child: ExcludeSemantics(
-            child: Container(
-              height: MeoulLayout.tabBarItemHeight,
-              width: showLabel
-                  ? null
-                  : (compact
-                        ? MeoulLayout.minTouchTarget
-                        : MeoulLayout.tabBarIconItemWidth),
-              padding: showLabel
-                  ? EdgeInsets.symmetric(
-                      horizontal: compact
-                          ? compactPadding
-                          : MeoulLayout.tabBarSelectedPadding,
-                    )
-                  : null,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: MeoulLayout.tabBarLabelGap,
-                children: [
-                  if (hasBadge)
-                    Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        icon,
-                        Positioned(
-                          right: -4,
-                          top: -3,
-                          child: TabCountBadge(
-                            count: item.badgeCount,
-                            onIcon: true,
-                          ),
-                        ),
-                      ],
-                    )
-                  else
-                    icon,
-                  if (showLabel)
-                    Flexible(
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minWidth: item.minLabelWidth,
-                        ),
-                        child: Text(
-                          item.label,
-                          style: MeoulTypography.bodyMedium.copyWith(
-                            color: foreground,
-                          ),
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
+          child: ExcludeSemantics(child: content),
         ),
+      ),
+    );
+  }
+}
+
+class _TabIcon extends StatelessWidget {
+  const _TabIcon({required this.item, required this.color});
+
+  final MeoulBottomTabItem item;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = MeoulIcon(
+      item.icon,
+      size: MeoulLayout.iconButtonIconSize,
+      color: color,
+    );
+    if (!item._hasBadge) return icon;
+
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        icon,
+        Positioned(
+          right: -4,
+          top: -3,
+          child: TabCountBadge(count: item.badgeCount, onIcon: true),
+        ),
+      ],
+    );
+  }
+}
+
+class _TabLabel extends StatelessWidget {
+  const _TabLabel({required this.item, required this.color});
+
+  final MeoulBottomTabItem item;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(minWidth: item.minLabelWidth),
+      child: Text(
+        item.label,
+        style: MeoulTypography.bodyMedium.copyWith(color: color),
+        textAlign: TextAlign.center,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
     );
   }

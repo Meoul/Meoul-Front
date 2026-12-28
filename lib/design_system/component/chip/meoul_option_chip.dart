@@ -40,60 +40,10 @@ class MeoulOptionChip extends StatelessWidget {
     final radius = _glass
         ? GlassPanel.outlineRadius
         : BorderRadius.circular(MeoulRadius.lg);
-    final foreground = _glass ? colors.textInverse : colors.textPrimary;
-    final caption = Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 1,
-      children: [
-        Text(
-          label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: MeoulTypography.captionMedium.copyWith(color: foreground),
-        ),
-        Text(
-          value,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: MeoulTypography.microMedium.copyWith(
-            color: _glass ? colors.textInverse : colors.textSecondary,
-          ),
-        ),
-      ],
-    );
     final content = InkWell(
       borderRadius: radius,
       onTap: onPressed,
-      child: ExcludeSemantics(
-        child: Container(
-          constraints: const BoxConstraints(
-            minHeight: MeoulLayout.optionChipHeight,
-          ),
-          padding: const EdgeInsets.only(
-            left: MeoulSpacing.space12,
-            right: MeoulSpacing.space8,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: MeoulSpacing.space8,
-            children: [
-              MeoulIcon(
-                icon,
-                size: 20,
-                color: highlightIcon ? colors.brandPrimary : foreground,
-              ),
-              Flexible(
-                // 시안에 맞춰 두 줄 텍스트의 중심을 아이콘보다 1px 낮춘다.
-                child: Padding(
-                  padding: const EdgeInsets.only(top: MeoulSpacing.space2),
-                  child: caption,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+      child: ExcludeSemantics(child: _content(context)),
     );
 
     return Semantics(
@@ -115,6 +65,80 @@ class MeoulOptionChip extends StatelessWidget {
               ),
               child: content,
             ),
+    );
+  }
+
+  Widget _content(BuildContext context) {
+    final colors = context.colors;
+    final foreground = _glass ? colors.textInverse : colors.textPrimary;
+    return Container(
+      constraints: const BoxConstraints(
+        minHeight: MeoulLayout.optionChipHeight,
+      ),
+      padding: const EdgeInsets.only(
+        left: MeoulSpacing.space12,
+        right: MeoulSpacing.space8,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: MeoulSpacing.space8,
+        children: [
+          MeoulIcon(
+            icon,
+            size: 20,
+            color: highlightIcon ? colors.brandPrimary : foreground,
+          ),
+          Flexible(
+            child: _OptionCaption(
+              label: label,
+              value: value,
+              labelColor: foreground,
+              valueColor: _glass ? colors.textInverse : colors.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OptionCaption extends StatelessWidget {
+  const _OptionCaption({
+    required this.label,
+    required this.value,
+    required this.labelColor,
+    required this.valueColor,
+  });
+
+  final String label;
+  final String value;
+  final Color labelColor;
+  final Color valueColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      // 시안에 맞춰 두 줄 텍스트의 중심을 아이콘보다 1px 낮춘다.
+      padding: const EdgeInsets.only(top: MeoulSpacing.space2),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 1,
+        children: [
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: MeoulTypography.captionMedium.copyWith(color: labelColor),
+          ),
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: MeoulTypography.microMedium.copyWith(color: valueColor),
+          ),
+        ],
+      ),
     );
   }
 }
