@@ -1,10 +1,10 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
-import 'package:meoul/design_system/component/button/button_glass.dart';
 import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
 import 'package:meoul/design_system/component/input/field.dart';
+import 'package:meoul/design_system/component/surface/glass_panel.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/effect_tokens.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
@@ -52,7 +52,7 @@ class MeoulSearchField extends StatelessWidget {
           child: field,
         );
       case MeoulSearchFieldVariant.glass:
-        return ButtonGlass(
+        return GlassPanel(
           tint: colors.glassOnDark,
           blurRadius: MeoulEffects.searchGlassRadius,
           borderRadius: BorderRadius.circular(MeoulRadius.xxl),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:meoul/design_system/component/button/button_glass.dart';
 import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
+import 'package:meoul/design_system/component/surface/glass_panel.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
@@ -38,7 +38,7 @@ class MeoulOptionChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final radius = _glass
-        ? ButtonGlass.outlineRadius
+        ? GlassPanel.outlineRadius
         : BorderRadius.circular(MeoulRadius.lg);
     final foreground = _glass ? colors.textInverse : colors.textPrimary;
     final caption = Column(
@@ -102,7 +102,7 @@ class MeoulOptionChip extends StatelessWidget {
       label: label,
       value: value,
       child: _glass
-          ? ButtonGlass(
+          ? GlassPanel(
               tint: colors.glassSurface,
               outlined: true,
               child: Material(type: MaterialType.transparency, child: content),

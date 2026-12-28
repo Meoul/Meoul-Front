@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:meoul/design_system/component/button/button_glass.dart';
+import 'package:meoul/design_system/component/surface/glass_panel.dart';
 import 'package:meoul/design_system/theme/extension/meoul_colors.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/gradient_tokens.dart';
@@ -88,7 +88,7 @@ class MeoulButton extends StatelessWidget {
         side: BorderSide(color: colors.borderDefault),
       ),
       MeoulButtonVariant.glassOutlined => const RoundedRectangleBorder(
-        borderRadius: ButtonGlass.outlineRadius,
+        borderRadius: GlassPanel.outlineRadius,
       ),
       MeoulButtonVariant.emphasis => RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(26),
@@ -165,21 +165,21 @@ class MeoulButton extends StatelessWidget {
     if (states.contains(WidgetState.disabled)) return content;
     final colors = context.colors;
     return switch (variant) {
-      MeoulButtonVariant.glass => ButtonGlass(
+      MeoulButtonVariant.glass => GlassPanel(
         tint: colors.glassOnDark,
         child: content,
       ),
-      MeoulButtonVariant.glassStrong => ButtonGlass(
+      MeoulButtonVariant.glassStrong => GlassPanel(
         tint: colors.glassSurface,
         highlight: MeoulGradients.glassStrongHighlight,
         child: content,
       ),
-      MeoulButtonVariant.glassOutlined => ButtonGlass(
+      MeoulButtonVariant.glassOutlined => GlassPanel(
         tint: colors.glassSurface,
         outlined: true,
         child: content,
       ),
-      MeoulButtonVariant.clear => ButtonGlass(
+      MeoulButtonVariant.clear => GlassPanel(
         tint: colors.glassClear,
         highlight: MeoulGradients.glassClearHighlight,
         child: content,

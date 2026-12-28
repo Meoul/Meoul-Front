@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:meoul/design_system/component/button/button_glass.dart';
 import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
+import 'package:meoul/design_system/component/surface/glass_panel.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 
@@ -67,7 +67,7 @@ class MeoulIconButton extends StatelessWidget {
     };
     return SizedBox.square(
       dimension: MeoulLayout.glassIconButtonSize,
-      child: ButtonGlass(
+      child: GlassPanel(
         tint: tint,
         child: Center(child: glyph),
       ),

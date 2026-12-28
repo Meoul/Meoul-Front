@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:meoul/design_system/component/button/button_glass.dart';
 import 'package:meoul/design_system/component/chip/chip_value.dart';
 import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
+import 'package:meoul/design_system/component/surface/glass_panel.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
@@ -86,7 +86,7 @@ class MeoulCandyChip extends StatelessWidget {
         minWidth: MeoulLayout.candyBalanceMinWidth,
       ),
       child: _style == _CandyStyle.glass
-          ? ButtonGlass(
+          ? GlassPanel(
               tint: colors.glassSurface,
               outlined: true,
               borderRadius: radius,

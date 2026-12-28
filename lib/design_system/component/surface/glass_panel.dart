@@ -5,10 +5,10 @@ import 'package:meoul/design_system/theme/token/effect_tokens.dart';
 import 'package:meoul/design_system/theme/token/gradient_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 
-class ButtonGlass extends StatelessWidget {
+class GlassPanel extends StatelessWidget {
   static const outlineRadius = BorderRadius.all(Radius.circular(18));
 
-  const ButtonGlass({
+  const GlassPanel({
     super.key,
     required this.tint,
     required this.child,
