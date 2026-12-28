@@ -1,6 +1,6 @@
 # 디자인 시스템 골든 테스트
 
-공용 컴포넌트의 크기, 간격, 색상과 상태별 모양은 [포롱](https://www.figma.com/design/0l1Tckx1vBoVaEr6M0bJSd/머울?node-id=2476-7142&m=dev)의 실제 화면과 대조한다.
+공용 컴포넌트의 크기, 간격, 색상과 상태별 모양은 [Figma 화면 시안](https://www.figma.com/design/0l1Tckx1vBoVaEr6M0bJSd/머울?node-id=2476-7142&m=dev)과 대조한다.
 토큰 정의는 [디자인 시스템 Re](https://www.figma.com/design/0l1Tckx1vBoVaEr6M0bJSd/머울?node-id=1966-14839&m=dev)를 참고한다.
 
 ## 검증 범위
@@ -35,7 +35,7 @@ macOS에서는 `test/design_system/goldens/`의 기준 이미지와 픽셀도 �
 flutter test --update-goldens test/design_system/golden_test.dart
 ```
 
-변경된 PNG를 포롱 시안과 대조하고 아래 명령으로 다시 비교한다.
+변경된 PNG를 시안과 대조한 뒤 골든 테스트를 다시 실행한다.
 검토한 기준 이미지는 컴포넌트와 같은 PR에 포함한다.
 
 ```sh
@@ -48,7 +48,7 @@ flutter test test/design_system/golden_test.dart
 후보 이미지를 생성해도 해당 실행의 실패 상태는 유지된다.
 
 1. 후보 이미지 생성이 끝나면 실행 결과에서 `meoul-goldens-macos` 아티팩트를 내려받는다.
-2. 압축을 풀고 `goldens/`의 후보 이미지를 포롱 시안과 대조한다. `failures/`가 있으면 차이 이미지도 확인한다.
+2. 압축을 풀고 `goldens/`의 후보 이미지를 시안과 대조한다. `failures/`가 있으면 차이 이미지도 확인한다.
 3. 검토한 PNG만 `test/design_system/goldens/`에 반영하고 같은 PR에서 다음 비교가 통과하는지 확인한다.
 
 ## Windows와 Linux에서 미리보기

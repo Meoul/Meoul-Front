@@ -56,7 +56,7 @@ enum MeoulIcons {
   sparkle('sparkle'),
   swap('swap'),
   take('take'),
-  // 20 크기에서도 선 굵기가 1.8이라 탭 아이콘을 축소한 것과 다르다.
+  // 탭 아이콘을 줄이면 선이 가늘어져 곡 목록에는 선 두께가 1.8인 별도 도안을 쓴다.
   trackPocket._layered([
     (asset: 'track_pocket_body', left: 2.1, top: 5.2667),
     (asset: 'track_pocket_lid', left: 2.1, top: 1.9333),
@@ -72,7 +72,6 @@ enum MeoulIcons {
   }) : assetPath = 'assets/icons/$asset.svg',
        layers = const [];
 
-  // 보관함 도안은 세 벡터로 내려와 원본 좌표를 함께 보관한다.
   const MeoulIcons._layered(
     this.layers, {
     this.defaultSize = MeoulLayout.iconButtonIconSize,

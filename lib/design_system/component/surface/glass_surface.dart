@@ -5,7 +5,6 @@ import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/effect_tokens.dart';
 import 'package:meoul/design_system/theme/token/gradient_tokens.dart';
 
-/// 플로팅 탭 바의 유리 굴절은 배경 블러와 테두리 반사광으로 근사한다.
 class GlassSurface extends StatelessWidget {
   const GlassSurface({
     super.key,
@@ -32,7 +31,6 @@ class GlassSurface extends StatelessWidget {
       ),
       child: ClipPath(
         clipper: const ShapeBorderClipper(shape: StadiumBorder()),
-        // 불투명한 배경에서는 뒤쪽의 블러가 보이지 않는다.
         child: solid
             ? surface
             : BackdropFilter(

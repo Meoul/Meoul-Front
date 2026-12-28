@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:meoul/design_system/theme/extension/meoul_colors.dart';
 
-// 컴포넌트와 화면에서는 context.colors를 통해 역할별 색상을 사용한다.
 abstract final class ColorTokens {
   static const main900 = Color(0xFF_56190C);
   static const main800 = Color(0xFF_6E200F);
@@ -48,7 +47,6 @@ abstract final class ColorTokens {
   static const paper = Color(0xFF_FCFAF7);
   static const darkSurface = Color(0xFF_0E0C13);
 
-  // 포롱의 Tinted 버튼 원본과 화면에 적용된 단색이다.
   static const _buttonTinted = Color(0xFF_1C1C1E);
   static const _buttonPrimaryPressed = Color(0xFF_3A3A3C);
   static const _buttonSecondaryPressed = Color(0x33_767680);
@@ -101,7 +99,6 @@ abstract final class ColorTokens {
     candyChipBackground: _coolGray,
     candyChipForeground: main600,
     candyChargeBackground: main500,
-    // D4 유리 배경의 충전 기호는 앱 테마와 관계없이 다크 모드의 text/primary를 쓴다.
     candyChargeOnGlass: neutral50,
     trackRowSelectedBackground: _coolGray,
     trackRowSelectedBorder: main200,

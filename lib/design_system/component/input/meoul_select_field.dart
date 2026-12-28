@@ -8,7 +8,6 @@ import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 
-/// 선택 목록과 시트의 표시 방법은 onTap에서 결정한다.
 class MeoulSelectField extends StatelessWidget {
   const MeoulSelectField({
     super.key,

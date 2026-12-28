@@ -35,13 +35,11 @@ class MeoulRadio extends StatelessWidget {
   }
 }
 
-/// 행 전체가 선택 영역인 경우에는 표시만 재사용한다.
+/// 행 전체가 터치를 처리할 때 선택 영역이 겹치지 않도록 표시만 분리한다.
 class RadioIndicator extends StatelessWidget {
   const RadioIndicator({super.key, required this.selected, this.flat = false});
 
   final bool selected;
-
-  /// 그림자 없이 24 크기로 표시하는 형태.
   final bool flat;
 
   @override

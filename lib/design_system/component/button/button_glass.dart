@@ -5,7 +5,6 @@ import 'package:meoul/design_system/theme/token/effect_tokens.dart';
 import 'package:meoul/design_system/theme/token/gradient_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 
-/// 포롱의 버튼 유리 효과를 배경 블러와 가장자리 반사광으로 표현한다.
 class ButtonGlass extends StatelessWidget {
   static const outlineRadius = BorderRadius.all(Radius.circular(18));
 

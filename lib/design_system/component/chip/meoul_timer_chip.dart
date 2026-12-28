@@ -7,7 +7,6 @@ import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 
-/// 호출자가 남은 시간을 갱신한다. 상단 바에서는 칩 배치를 사용한다.
 class MeoulTimerChip extends StatelessWidget {
   const MeoulTimerChip({super.key, required this.remaining});
 

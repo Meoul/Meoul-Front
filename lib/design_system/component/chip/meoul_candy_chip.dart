@@ -12,7 +12,6 @@ import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 enum _CandyStyle { compact, balance, glass }
 
 class MeoulCandyChip extends StatelessWidget {
-  /// 상단 바 기본 중앙 정렬에 맞춘 높이 26의 충전 칩.
   const MeoulCandyChip({
     super.key,
     required this.count,
@@ -20,7 +19,6 @@ class MeoulCandyChip extends StatelessWidget {
   }) : _style = _CandyStyle.compact,
        assert(count >= 0);
 
-  /// 높이 30의 잔액 칩. onCharge를 생략하면 잔액만 표시한다.
   const MeoulCandyChip.balance({
     super.key,
     required this.count,
@@ -94,7 +92,7 @@ class MeoulCandyChip extends StatelessWidget {
               borderRadius: radius,
               child: Container(
                 height: MeoulLayout.candyBalanceChipHeight,
-                // 유리 테두리는 직접 그리므로 일반형과 같은 1만큼 여백을 확보한다.
+                // 직접 그린 테두리는 레이아웃에 포함되지 않아 두께만큼 여백을 더한다.
                 padding: padding.add(const EdgeInsets.all(1)),
                 child: content,
               ),

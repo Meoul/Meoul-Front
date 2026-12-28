@@ -20,7 +20,6 @@ abstract final class MeoulGradients {
     transform: _FitEllipse(),
   );
 
-  // 노을 팔레트의 sunset/tinted. 버튼에는 단색 토큰 buttonTinted를 쓴다.
   static const sunsetTinted = LinearGradient(
     colors: [Color(0xFF_FF8C55), Color(0xFF_FF6448), Color(0xFF_E44E74)],
   );
@@ -76,7 +75,7 @@ abstract final class MeoulGradients {
   );
 }
 
-// Figma의 방사형 노을은 가로와 세로가 각각 영역의 양 끝까지 닿는다.
+// 직사각형에서도 그라데이션이 네 변에 닿도록 긴 축을 늘린다.
 class _FitEllipse extends GradientTransform {
   const _FitEllipse();
 

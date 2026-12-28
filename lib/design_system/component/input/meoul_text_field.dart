@@ -7,7 +7,6 @@ import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 
-/// 검증 결과는 화면에서 전달한다. 컨트롤러와 포커스 노드는 호출자가 관리한다.
 class MeoulTextField extends StatelessWidget {
   const MeoulTextField({
     super.key,

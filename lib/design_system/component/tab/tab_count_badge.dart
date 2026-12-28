@@ -3,7 +3,7 @@ import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 
-/// 탭의 접근성 라벨은 부모가 개수를 포함해 한 번만 읽어 준다.
+/// 개수가 중복 낭독되지 않도록 상위 탭의 접근성 라벨에만 포함한다.
 class TabCountBadge extends StatelessWidget {
   const TabCountBadge({super.key, required this.count, this.onIcon = false})
     : assert(count > 0);

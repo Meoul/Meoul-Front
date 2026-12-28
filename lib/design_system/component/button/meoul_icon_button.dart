@@ -16,7 +16,6 @@ class MeoulIconButton extends StatelessWidget {
   }) : _glass = false,
        assert(iconSize > 0 && iconSize <= MeoulLayout.minTouchTarget);
 
-  /// 사진이나 어두운 배경 위의 닫기·공유 버튼. 터치 영역은 44로 유지한다.
   const MeoulIconButton.glass({
     super.key,
     required this.icon,
@@ -56,7 +55,7 @@ class MeoulIconButton extends StatelessWidget {
   Widget _glassIcon(Color? iconColor, Color tint) {
     final glyph = switch (icon) {
       MeoulIcons.close => MeoulIcon(MeoulIcons.glassClose, color: iconColor),
-      // 공유 도안은 16×18이고 원의 중심보다 1 위에 놓인다.
+      // 중앙 정렬에서 아이콘을 1px 올리려면 아래 여백이 2px 필요하다.
       MeoulIcons.share => Padding(
         padding: const EdgeInsets.only(bottom: 2),
         child: SizedBox(

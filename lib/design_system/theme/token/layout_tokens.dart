@@ -15,12 +15,12 @@ abstract final class MeoulLayout {
   static const double bottomButtonHeight = 56;
   static const double bottomSheetButtonHeight = 56;
 
-  // 포롱의 하단 여백에서 SafeArea가 처리하는 홈 인디케이터 34를 뺀 값이다.
+  // SafeArea와 중복되지 않도록 시안의 홈 인디케이터 높이(34)를 제외한다.
   static const double tabBarSafeAreaGap = 8;
   static const double bottomButtonSafeAreaGap = 4;
   static const double raisedBottomButtonSafeAreaGap = 24;
 
-  // A2-d-b의 단일 확인 버튼 기준. 꾸미기 시트는 내용에 따라 여백이 다르다.
+  // 꾸미기 시트는 내용에 따라 여백이 달라 단일 확인 버튼에만 이 값을 쓴다.
   static const double bottomSheetButtonSafeAreaGap = 2;
 
   static const double inputHeight = 56;

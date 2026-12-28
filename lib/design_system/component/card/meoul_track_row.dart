@@ -8,18 +8,8 @@ import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 
-enum MeoulTrackRowVariant {
-  /// 선택해도 행 높이를 유지하는 전체 너비 목록.
-  plain,
+enum MeoulTrackRowVariant { plain, outlined, compact }
 
-  /// 선택한 행에만 테두리를 추가한다.
-  outlined,
-
-  /// 보관함 아이콘을 생략하고 작은 커버와 평면 선택 표시를 사용한다.
-  compact,
-}
-
-/// rank를 생략하면 보관함 곡이다. 선택 상태는 부모가 관리한다.
 class MeoulTrackRow extends StatelessWidget {
   const MeoulTrackRow({
     super.key,
@@ -38,10 +28,12 @@ class MeoulTrackRow extends StatelessWidget {
   final String artist;
   final bool selected;
   final VoidCallback? onTap;
+
+  /// 순위가 없으면 보관함 곡으로 표시한다.
   final int? rank;
   final MeoulTrackRowVariant variant;
 
-  /// 선택하지 않은 곡의 배경만 강조한다. 체크 여부는 selected로만 결정한다.
+  /// 선택 상태를 바꾸지 않고 미선택 곡의 배경만 강조한다.
   final bool highlighted;
 
   bool get _compact => variant == MeoulTrackRowVariant.compact;

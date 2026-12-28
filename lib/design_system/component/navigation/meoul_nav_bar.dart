@@ -16,8 +16,6 @@ enum MeoulNavBarTrailingPlacement {
   chip,
 }
 
-/// Scaffold.appBar에서 상단 안전 영역을 포함한다. 화면이 이동 동작을 결정한다.
-/// onLeadingPressed를 생략하면 왼쪽 버튼을 숨긴다.
 class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
   const MeoulNavBar({
     super.key,
@@ -43,16 +41,13 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
 
   final String? title;
 
-  /// 뒤로가기·닫기 외의 아이콘은 leadingLabel을 함께 지정한다.
   final MeoulIcons leadingIcon;
+
+  /// 뒤로가기와 닫기 외에는 기본 접근성 라벨이 없어 직접 지정해야 한다.
   final String? leadingLabel;
   final VoidCallback? onLeadingPressed;
-
-  /// 오른쪽 위젯의 상태와 동작은 호출자가 관리한다.
   final Widget? trailing;
   final MeoulNavBarTrailingPlacement trailingPlacement;
-
-  /// 사진 위처럼 앱 테마와 화면 배경의 밝기가 다를 때 지정한다.
   final Color? foregroundColor;
   final bool _wordmark;
 
@@ -123,7 +118,7 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
 
 enum _Slot { leading, title, trailing }
 
-/// 좌우 슬롯 중 넓은 쪽만큼 양쪽을 비워 긴 제목도 화면의 중앙을 유지한다.
+/// 제목이 화면 중앙에 오도록 좌우 여백을 더 넓은 쪽에 맞춘다.
 class _NavBarLayout extends MultiChildLayoutDelegate {
   _NavBarLayout(this.trailingPlacement);
 

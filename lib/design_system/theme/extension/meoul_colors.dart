@@ -112,11 +112,7 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
   final Color trackRowSelectedBackground;
   final Color trackRowSelectedBorder;
   final Color trackRowHighlight;
-
-  /// 다크 모드에서도 밝게 유지되는 배경 위의 보조 텍스트.
   final Color textSecondaryOnLight;
-
-  /// 곡 정보·입력 안내·아이콘처럼 두 테마에서 같은 neutral/500을 쓰는 요소.
   final Color contentMuted;
   final Color datePlaceForeground;
   final Color fillStrong;

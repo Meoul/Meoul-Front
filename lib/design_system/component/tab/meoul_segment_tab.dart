@@ -19,7 +19,6 @@ class MeoulSegmentTab extends StatelessWidget {
        assert(badgeCount >= 0),
        assert(badgeCount == 0 || badgeIndex != null);
 
-  /// E1처럼 배지 없이 높이 40으로 표시하는 탭.
   const MeoulSegmentTab.compact({
     super.key,
     required this.labels,
@@ -36,8 +35,6 @@ class MeoulSegmentTab extends StatelessWidget {
   final int? badgeIndex;
   final int badgeCount;
   final bool _compact;
-
-  /// E4의 테두리와 선택 그림자가 없는 형태.
   final bool flat;
 
   List<BoxShadow>? get _selectedShadow {

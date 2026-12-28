@@ -12,19 +12,7 @@ import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 
-enum MeoulSearchFieldVariant {
-  /// 밝은 회색 배경을 유지하는 기본형.
-  filled,
-
-  /// 현재 테마의 표면과 테두리를 사용한다.
-  outlined,
-
-  /// 어두운 배경 위에 놓는 유리형.
-  glass,
-
-  /// 지도 위에 띄우는 높이 48의 반투명 검색창.
-  floating,
-}
+enum MeoulSearchFieldVariant { filled, outlined, glass, floating }
 
 class MeoulSearchField extends StatelessWidget {
   const MeoulSearchField({
@@ -136,7 +124,7 @@ class MeoulSearchField extends StatelessWidget {
         prefixIcon: Padding(
           padding: EdgeInsets.only(
             left: MeoulSpacing.space16,
-            // Material 3이 아이콘과 텍스트 사이에 4를 더한다.
+            // 아이콘과 입력 글자 사이 10px 중 4px은 Material 3이 추가한다.
             right: 6,
             bottom: floating ? 0 : MeoulSpacing.space4,
           ),
@@ -155,7 +143,7 @@ class MeoulSearchField extends StatelessWidget {
           builder: (context, value, _) => value.text.isEmpty
               ? const SizedBox(width: MeoulSpacing.space16)
               : Padding(
-                  // 지우기 아이콘은 두 높이에서 모두 위쪽 16에 놓인다.
+                  // 검색창 높이가 달라도 지우기 아이콘의 상단 위치를 맞춘다.
                   padding: EdgeInsets.only(
                     top: floating ? MeoulSpacing.space4 : 0,
                     right: 7,

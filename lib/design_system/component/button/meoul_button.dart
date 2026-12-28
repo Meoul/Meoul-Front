@@ -9,30 +9,19 @@ import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 
 enum MeoulButtonVariant {
-  /// 포롱의 Tinted와 Glass on Light 모두 같은 단색을 쓴다.
+  /// 시안의 Tinted와 Glass on Light는 같은 단색이라 하나로 묶었다.
   primary,
-
-  /// 회색으로 채운 보조 버튼(Frost).
   secondary,
   ghost,
-
-  /// 밝은 화면에서 사용하는 미리보기 버튼.
   outlined,
-
-  /// 어두운 바탕 위의 Glass on Dark.
   glass,
-
-  /// 어두운 화면과 시트에서 흰색을 16%로 올린 버튼.
   glassStrong,
   glassOutlined,
   clear,
-
-  /// 배경이 비치는 강조 그라데이션.
   emphasis,
 }
 
 enum MeoulButtonSize {
-  /// 화면 하단의 주요 동작.
   action(MeoulLayout.bottomButtonHeight, MeoulSpacing.space16),
   sheet(MeoulLayout.bottomSheetButtonHeight, MeoulSpacing.space16),
   large(52, 26),
@@ -45,7 +34,6 @@ enum MeoulButtonSize {
   final double horizontalPadding;
 }
 
-/// 가로 폭은 부모가 결정한다. onPressed가 null이면 비활성화한다.
 class MeoulButton extends StatelessWidget {
   const MeoulButton({
     super.key,
@@ -55,7 +43,6 @@ class MeoulButton extends StatelessWidget {
     this.size = MeoulButtonSize.action,
   }) : _step = false;
 
-  /// 다음 단계로 이동하는 버튼. 비활성일 때는 높이 52의 연한 배경을 쓴다.
   const MeoulButton.step({
     super.key,
     required this.label,
@@ -120,7 +107,7 @@ class MeoulButton extends StatelessWidget {
             horizontal: emphasis ? 26 : size.horizontalPadding,
           ),
           visualDensity: VisualDensity.standard,
-          // 작은 버튼의 외형은 36으로 두고 터치 영역만 넓힌다.
+          // 작은 버튼은 표시 높이를 유지하면서 터치 영역만 넓힌다.
           tapTargetSize: size == MeoulButtonSize.small
               ? MaterialTapTargetSize.padded
               : MaterialTapTargetSize.shrinkWrap,

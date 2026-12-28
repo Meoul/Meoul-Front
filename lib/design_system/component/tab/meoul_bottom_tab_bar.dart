@@ -26,25 +26,14 @@ class MeoulBottomTabItem {
   final MeoulIcons icon;
   final String label;
   final int badgeCount;
-
-  /// 서체가 달라도 일정한 폭을 확보해야 할 때만 지정한다.
   final double minLabelWidth;
 
   /// 이 항목이 선택됐을 때 탭 바 전체에 적용할 테두리.
   final MeoulTabBarRim selectedRim;
 }
 
-enum MeoulTabBarVariant {
-  glass,
+enum MeoulTabBarVariant { glass, tinted, solid }
 
-  /// 테마 배경색 기반의 반투명 탭 바.
-  tinted,
-
-  /// 그림자 없는 불투명 탭 바.
-  solid,
-}
-
-/// 하단 안전 영역과 좌우 여백을 포함한다. 화면 전환은 onChanged에서 처리한다.
 class MeoulBottomTabBar extends StatelessWidget {
   const MeoulBottomTabBar({
     super.key,

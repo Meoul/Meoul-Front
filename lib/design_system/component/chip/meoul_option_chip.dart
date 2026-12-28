@@ -8,7 +8,6 @@ import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 
-/// 현재 값을 표시하고 탭하면 호출자가 옵션 선택 UI를 연다.
 class MeoulOptionChip extends StatelessWidget {
   const MeoulOptionChip({
     super.key,
@@ -19,7 +18,6 @@ class MeoulOptionChip extends StatelessWidget {
   }) : _glass = false,
        highlightIcon = false;
 
-  /// 어두운 이미지 위의 꾸미기 옵션. 강조할 아이콘은 호출자가 지정한다.
   const MeoulOptionChip.glass({
     super.key,
     required this.icon,
@@ -86,7 +84,7 @@ class MeoulOptionChip extends StatelessWidget {
                 color: highlightIcon ? colors.brandPrimary : foreground,
               ),
               Flexible(
-                // 두 줄의 중심은 아이콘 중심보다 1 아래에 있다.
+                // 시안에 맞춰 두 줄 텍스트의 중심을 아이콘보다 1px 낮춘다.
                 child: Padding(
                   padding: const EdgeInsets.only(top: MeoulSpacing.space2),
                   child: caption,
