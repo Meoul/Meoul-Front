@@ -87,6 +87,11 @@ void main() {
             }
           }
           if (sample.key == 'buttons') {
+            _expectHorizontalInset(
+              tester,
+              find.widgetWithText(MeoulButton, '다음'),
+              24,
+            );
             for (final label in tester.renderObjectList<RenderParagraph>(
               find.text('미리보기'),
             )) {
@@ -94,6 +99,9 @@ void main() {
             }
           }
           if (sample.key == 'inputs') {
+            _expectHorizontalInset(tester, find.byType(MeoulTextField), 24);
+            _expectHorizontalInset(tester, find.byType(MeoulSelectField), 24);
+            _expectHorizontalInset(tester, find.byType(MeoulSearchField), 20);
             await tester.showKeyboard(find.byType(TextField).at(1));
             await tester.pump();
             // 커서가 처음 깜빡이기 전, 포커스 테두리 애니메이션이 끝난 시점에 캡처한다.
@@ -116,6 +124,16 @@ void main() {
         }
       });
     }
+  }
+}
+
+void _expectHorizontalInset(WidgetTester tester, Finder finder, double inset) {
+  expect(finder, findsWidgets);
+  final bounds = tester.getRect(find.byKey(_boundary));
+  for (final box in tester.renderObjectList<RenderBox>(finder)) {
+    final left = box.localToGlobal(Offset.zero).dx;
+    expect(left - bounds.left, inset);
+    expect(bounds.right - left - box.size.width, inset);
   }
 }
 
@@ -152,9 +170,13 @@ Widget _icons() {
   );
 }
 
-Widget _inset(List<Widget> children, {double spacing = 16}) {
+Widget _inset(
+  List<Widget> children, {
+  double spacing = 16,
+  double horizontal = MeoulLayout.screenPadding,
+}) {
   return Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 20),
+    padding: EdgeInsets.symmetric(horizontal: horizontal),
     child: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -188,8 +210,14 @@ Widget _buttons() {
               ),
           ],
         ),
-    const MeoulButton(label: '다음', onPressed: noop),
-    const MeoulButton(label: '다음', onPressed: null),
+    _inset(
+      const [
+        MeoulButton.step(label: '다음', onPressed: noop),
+        MeoulButton.step(label: '다음', onPressed: null),
+      ],
+      spacing: 12,
+      horizontal: MeoulSpacing.space24 - MeoulLayout.screenPadding,
+    ),
     const Row(
       spacing: 8,
       children: [
@@ -307,6 +335,8 @@ Widget _inputs() {
         showCheck: i == 2,
         onTap: noop,
       ),
+  ], horizontal: MeoulSpacing.space24);
+  final searchFields = _inset([
     MeoulSearchField(controller: _controller(), hintText: songHint),
     MeoulSearchField(
       controller: _controller(),
@@ -331,6 +361,7 @@ Widget _inputs() {
     spacing: 16,
     children: [
       fields,
+      searchFields,
       ColoredBox(
         color: MeoulTheme.dark.colorScheme.surface,
         child: Padding(
@@ -404,7 +435,7 @@ Widget _controls() {
             MeoulBadge(),
           ],
         ),
-        const MeoulDatePlace(date: '오늘', place: '성수역 3번 출구'),
+        const MeoulDatePlace(date: '2026. 9. 18', place: '성수역 3번 출구'),
         const MeoulDatePlace(date: '2026. 9. 29', place: '뚝섬한강공원'),
       ]),
     ],
@@ -474,10 +505,14 @@ Widget _tabs() {
     mainAxisSize: MainAxisSize.min,
     spacing: 16,
     children: [
-      for (final (index, flat) in [(0, false), (1, false), (1, true)])
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: MeoulSegmentTab(
+      _inset([
+        MeoulSegmentTab.compact(
+          labels: const ['노래 0', '쪽지 0'],
+          selectedIndex: 0,
+          onChanged: (_) {},
+        ),
+        for (final (index, flat) in [(0, false), (1, false), (1, true)])
+          MeoulSegmentTab(
             labels: const ['노래 4', '쪽지 24'],
             selectedIndex: index,
             badgeIndex: 1,
@@ -485,7 +520,7 @@ Widget _tabs() {
             flat: flat,
             onChanged: (_) {},
           ),
-        ),
+      ]),
       for (var index = 0; index < tabs.length; index++)
         MeoulBottomTabBar(items: tabs, selectedIndex: index, onChanged: (_) {}),
       for (final index in [1, 3])
