@@ -52,6 +52,7 @@ abstract final class ColorTokens {
   static const _buttonTinted = Color(0xFF_1C1C1E);
   static const _buttonPrimaryPressed = Color(0xFF_3A3A3C);
   static const _buttonSecondaryPressed = Color(0x33_767680);
+  static const _stepButtonDisabled = Color(0x33_F2F2F2);
   static const _tabBarSelected = Color(0xB8_14141A);
   static const _searchFloatingBackground = Color(0xD1_FFFFFF);
   static const _searchFloatingBorder = Color(0xE6_FFFFFF);
@@ -85,6 +86,7 @@ abstract final class ColorTokens {
     buttonSecondaryPressed: _buttonSecondaryPressed,
     buttonGhostPressed: neutral50,
     buttonDisabledLabel: neutral400,
+    stepButtonDisabledBackground: _stepButtonDisabled,
     tabBarSelected: _tabBarSelected,
     tabBarInactive: neutral600,
     tabBarBorder: white,
@@ -154,6 +156,7 @@ abstract final class ColorTokens {
     buttonSecondaryPressed: _buttonSecondaryPressed,
     buttonGhostPressed: neutral800,
     buttonDisabledLabel: neutral400,
+    stepButtonDisabledBackground: _stepButtonDisabled,
     tabBarSelected: _tabBarSelected,
     tabBarInactive: neutral600,
     tabBarBorder: white,

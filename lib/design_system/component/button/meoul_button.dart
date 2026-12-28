@@ -53,12 +53,24 @@ class MeoulButton extends StatelessWidget {
     required this.onPressed,
     this.variant = MeoulButtonVariant.primary,
     this.size = MeoulButtonSize.action,
-  });
+  }) : _step = false;
+
+  /// 다음 단계로 이동하는 버튼. 비활성일 때는 높이 52의 연한 배경을 쓴다.
+  const MeoulButton.step({
+    super.key,
+    required this.label,
+    required this.onPressed,
+  }) : variant = MeoulButtonVariant.primary,
+       size = onPressed == null
+           ? MeoulButtonSize.large
+           : MeoulButtonSize.action,
+       _step = true;
 
   final String label;
   final VoidCallback? onPressed;
   final MeoulButtonVariant variant;
   final MeoulButtonSize size;
+  final bool _step;
 
   @override
   Widget build(BuildContext context) {
@@ -138,6 +150,7 @@ class MeoulButton extends StatelessWidget {
 
   Color _background(MeoulColors colors, Set<WidgetState> states) {
     if (states.contains(WidgetState.disabled)) {
+      if (_step) return colors.stepButtonDisabledBackground;
       return variant == MeoulButtonVariant.ghost
           ? Colors.transparent
           : colors.glassFrost;

@@ -71,6 +71,50 @@ void main() {
     }
   });
 
+  testWidgets('단계 이동 버튼만 비활성일 때 높이 52와 연한 배경을 쓴다', (tester) async {
+    var taps = 0;
+    for (final width in [345.0, 353.0]) {
+      for (final enabled in [false, true]) {
+        await tester.pumpWidget(
+          testApp(
+            MeoulButton.step(
+              label: '다음',
+              onPressed: enabled ? () => taps++ : null,
+            ),
+            width: width,
+          ),
+        );
+        await tester.pumpAndSettle();
+        final material = tester.widget<Material>(surface);
+        expect(tester.getSize(surface), Size(width, enabled ? 56 : 52));
+        expect(material.shape, isA<StadiumBorder>());
+        expect(
+          material.color,
+          enabled ? const Color(0xFF_1C1C1E) : const Color(0x33_F2F2F2),
+        );
+        expect(material.textStyle?.fontSize, enabled ? 17 : 15);
+        expect(
+          material.textStyle?.fontWeight,
+          enabled ? FontWeight.w700 : FontWeight.w500,
+        );
+        expect(
+          material.textStyle?.color,
+          enabled ? Colors.white : const Color(0xFF_B2B2B2),
+        );
+        final before = taps;
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(taps, before + (enabled ? 1 : 0));
+      }
+    }
+    await tester.pumpWidget(
+      testApp(const MeoulButton(label: '다음', onPressed: null)),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.getSize(surface), const Size(353, 56));
+    expect(tester.widget<Material>(surface).color, const Color(0x1F_767680));
+  });
+
   testWidgets('일반 버튼은 누르는 동안만 눌림 색으로 바뀌며 비활성 색을 구분한다', (tester) async {
     const frost = Color(0x1F_767680);
     for (final (variant, normal, pressed, disabled) in const [
