@@ -15,17 +15,37 @@ class MeoulSegmentTab extends StatelessWidget {
     this.badgeIndex,
     this.badgeCount = 0,
     this.flat = false,
-  }) : assert(badgeCount >= 0),
+  }) : _compact = false,
+       assert(badgeCount >= 0),
        assert(badgeCount == 0 || badgeIndex != null);
+
+  /// E1처럼 배지 없이 높이 40으로 표시하는 탭.
+  const MeoulSegmentTab.compact({
+    super.key,
+    required this.labels,
+    required this.selectedIndex,
+    required this.onChanged,
+  }) : _compact = true,
+       flat = false,
+       badgeIndex = null,
+       badgeCount = 0;
 
   final List<String> labels;
   final int selectedIndex;
   final ValueChanged<int> onChanged;
   final int? badgeIndex;
   final int badgeCount;
+  final bool _compact;
 
   /// E4의 테두리와 선택 그림자가 없는 형태.
   final bool flat;
+
+  List<BoxShadow>? get _selectedShadow {
+    if (flat) return null;
+    return _compact
+        ? MeoulEffects.selectedCompactSegment
+        : MeoulEffects.selectedSegment;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +58,11 @@ class MeoulSegmentTab extends StatelessWidget {
     final colors = context.colors;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.bgControl,
+        color: _compact ? colors.compactSegmentBackground : colors.bgControl,
         borderRadius: BorderRadius.circular(flat ? 14 : 10),
-        border: flat ? null : Border.all(color: colors.borderDefault),
+        border: flat || _compact
+            ? null
+            : Border.all(color: colors.borderDefault),
       ),
       child: Material(
         type: MaterialType.transparency,
@@ -75,18 +97,18 @@ class MeoulSegmentTab extends StatelessWidget {
         onTap: () => onChanged(index),
         child: ExcludeSemantics(
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
+            padding: EdgeInsets.symmetric(
+              vertical: _compact ? MeoulSpacing.space4 : 6,
+            ),
             child: Ink(
               decoration: BoxDecoration(
                 color: selected ? colors.bgSurface : null,
                 borderRadius: radius,
-                boxShadow: selected && !flat
-                    ? MeoulEffects.selectedSegment
-                    : null,
+                boxShadow: selected ? _selectedShadow : null,
               ),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(
-                  minHeight: MeoulLayout.minTouchTarget - 12,
+                  minHeight: MeoulLayout.segmentItemHeight,
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,

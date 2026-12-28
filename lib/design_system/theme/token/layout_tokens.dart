@@ -11,6 +11,7 @@ abstract final class MeoulLayout {
   static const double tabBarIconItemWidth = 52;
   static const double tabBarSelectedPadding = 18;
   static const double tabBarLabelGap = 6;
+  static const double segmentItemHeight = 32;
   static const double bottomButtonHeight = 56;
   static const double bottomSheetButtonHeight = 56;
 

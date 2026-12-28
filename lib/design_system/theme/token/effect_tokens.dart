@@ -25,6 +25,10 @@ abstract final class MeoulEffects {
     BoxShadow(color: Color(0x24_0D0D14), offset: Offset(0, 2), blurRadius: 8),
   ];
 
+  static const selectedCompactSegment = [
+    BoxShadow(color: Color(0x0F_0E0C13), offset: Offset(0, 2), blurRadius: 6),
+  ];
+
   static const elevationSm = [
     BoxShadow(color: Color(0x0D_0E0C13), offset: Offset(0, 1), blurRadius: 5),
     BoxShadow(color: Color(0x0A_0E0C13), offset: Offset(0, 1), blurRadius: 2),
