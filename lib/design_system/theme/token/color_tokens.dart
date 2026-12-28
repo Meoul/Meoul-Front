@@ -56,7 +56,6 @@ abstract final class ColorTokens {
   static const _searchFloatingBackground = Color(0xD1_FFFFFF);
   static const _searchFloatingBorder = Color(0xE6_FFFFFF);
   static const _coolGray = Color(0xFF_F3F2F7);
-  static const _dateBackground = Color(0xFF_EAEAEA);
   static const _accentTeal = Color(0xFF_46D8C8);
 
   static const _glassOnDark = Color(0x12_FFFFFF);
@@ -107,7 +106,6 @@ abstract final class ColorTokens {
     textSecondaryOnLight: neutral600,
     contentMuted: neutral500,
     datePlaceForeground: neutral500,
-    dateBadgeBackground: _dateBackground,
     fillStrong: neutral900,
     fillOnStrong: white,
     glassTint: white,
@@ -175,8 +173,7 @@ abstract final class ColorTokens {
     trackRowHighlight: main50,
     textSecondaryOnLight: neutral600,
     contentMuted: neutral500,
-    datePlaceForeground: neutral400,
-    dateBadgeBackground: neutral800,
+    datePlaceForeground: white,
     fillStrong: neutral50,
     fillOnStrong: neutral900,
     glassTint: Color(0xFF_1A1A1F),

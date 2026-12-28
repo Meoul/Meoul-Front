@@ -44,7 +44,6 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     required this.textSecondaryOnLight,
     required this.contentMuted,
     required this.datePlaceForeground,
-    required this.dateBadgeBackground,
     required this.fillStrong,
     required this.fillOnStrong,
     required this.glassTint,
@@ -116,7 +115,6 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
   /// 곡 정보·입력 안내·아이콘처럼 두 테마에서 같은 neutral/500을 쓰는 요소.
   final Color contentMuted;
   final Color datePlaceForeground;
-  final Color dateBadgeBackground;
   final Color fillStrong;
   final Color fillOnStrong;
   final Color glassTint;
@@ -185,7 +183,6 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
     Color? textSecondaryOnLight,
     Color? contentMuted,
     Color? datePlaceForeground,
-    Color? dateBadgeBackground,
     Color? fillStrong,
     Color? fillOnStrong,
     Color? glassTint,
@@ -259,7 +256,6 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       textSecondaryOnLight: textSecondaryOnLight ?? this.textSecondaryOnLight,
       contentMuted: contentMuted ?? this.contentMuted,
       datePlaceForeground: datePlaceForeground ?? this.datePlaceForeground,
-      dateBadgeBackground: dateBadgeBackground ?? this.dateBadgeBackground,
       fillStrong: fillStrong ?? this.fillStrong,
       fillOnStrong: fillOnStrong ?? this.fillOnStrong,
       glassTint: glassTint ?? this.glassTint,
@@ -379,10 +375,6 @@ class MeoulColors extends ThemeExtension<MeoulColors> {
       datePlaceForeground: blend(
         datePlaceForeground,
         other.datePlaceForeground,
-      ),
-      dateBadgeBackground: blend(
-        dateBadgeBackground,
-        other.dateBadgeBackground,
       ),
       fillStrong: blend(fillStrong, other.fillStrong),
       fillOnStrong: blend(fillOnStrong, other.fillOnStrong),
