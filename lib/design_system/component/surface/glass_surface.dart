@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/effect_tokens.dart';
 import 'package:meoul/design_system/theme/token/gradient_tokens.dart';
+import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 
 class GlassSurface extends StatelessWidget {
   const GlassSurface({
@@ -72,10 +73,13 @@ class _TabBarRim extends CustomPainter {
       }
       canvas.restore();
     }
-    final path = shape.getOuterPath(bounds.inflate(outside ? 0.5 : -0.5));
+    const halfStroke = MeoulLayout.glassBorderWidth / 2;
+    final path = shape.getOuterPath(
+      bounds.inflate(outside ? halfStroke : -halfStroke),
+    );
     final paint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
+      ..strokeWidth = MeoulLayout.glassBorderWidth
       ..color = borderColor;
     if (outside) {
       paint.shader = MeoulGradients.tabBarReflection.createShader(bounds);

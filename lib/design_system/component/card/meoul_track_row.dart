@@ -54,7 +54,7 @@ class MeoulTrackRow extends StatelessWidget {
       ),
       _ => (
         MeoulLayout.trackRowHeight,
-        selected ? 0.0 : MeoulRadius.xl,
+        selected ? MeoulRadius.none : MeoulRadius.xl,
         BorderSide.none,
       ),
     };

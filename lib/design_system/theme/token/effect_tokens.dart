@@ -7,6 +7,10 @@ abstract final class MeoulEffects {
   static const double chipGlassRadius = 4;
   static const double searchGlassRadius = 3;
 
+  static List<BoxShadow> selectedRadio(Color primary) => [
+    BoxShadow(color: primary.withValues(alpha: 0.22), spreadRadius: 3),
+  ];
+
   static const searchField = [
     BoxShadow(color: Color(0x0A_0E0C13), offset: Offset(0, 2), blurRadius: 8),
   ];

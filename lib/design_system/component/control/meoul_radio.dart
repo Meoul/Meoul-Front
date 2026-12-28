@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
+import 'package:meoul/design_system/theme/token/effect_tokens.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 
 class MeoulRadio extends StatelessWidget {
@@ -45,7 +46,7 @@ class RadioIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final size = flat ? 24.0 : 22.0;
+    final size = flat ? MeoulLayout.flatRadioSize : MeoulLayout.radioSize;
     return Container(
       width: size,
       height: size,
@@ -57,15 +58,12 @@ class RadioIndicator extends StatelessWidget {
             ? null
             : Border.all(
                 color: flat ? colors.borderStrong : colors.radioBorder,
-                width: flat ? 1.6 : 1.5,
+                width: flat
+                    ? MeoulLayout.flatRadioBorderWidth
+                    : MeoulLayout.radioBorderWidth,
               ),
         boxShadow: selected && !flat
-            ? [
-                BoxShadow(
-                  color: colors.brandPrimary.withValues(alpha: 0.22),
-                  spreadRadius: 3,
-                ),
-              ]
+            ? MeoulEffects.selectedRadio(colors.brandPrimary)
             : null,
       ),
       child: selected

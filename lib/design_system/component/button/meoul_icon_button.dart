@@ -4,6 +4,7 @@ import 'package:meoul/design_system/component/icon/meoul_icons.dart';
 import 'package:meoul/design_system/component/surface/glass_panel.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
+import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 
 class MeoulIconButton extends StatelessWidget {
   const MeoulIconButton({
@@ -23,7 +24,9 @@ class MeoulIconButton extends StatelessWidget {
     required this.onPressed,
   }) : _glass = true,
        color = null,
-       iconSize = icon == MeoulIcons.close ? 14 : 18,
+       iconSize = icon == MeoulIcons.close
+           ? MeoulLayout.glassCloseIconSize
+           : MeoulLayout.glassShareIconSize,
        assert(icon == MeoulIcons.close || icon == MeoulIcons.share);
 
   final MeoulIcons icon;
@@ -57,9 +60,9 @@ class MeoulIconButton extends StatelessWidget {
       MeoulIcons.close => MeoulIcon(MeoulIcons.glassClose, color: iconColor),
       // 중앙 정렬에서 아이콘을 1px 올리려면 아래 여백이 2px 필요하다.
       MeoulIcons.share => Padding(
-        padding: const EdgeInsets.only(bottom: 2),
+        padding: const EdgeInsets.only(bottom: MeoulSpacing.space2),
         child: SizedBox(
-          width: 16,
+          width: MeoulLayout.glassShareIconWidth,
           child: MeoulIcon(MeoulIcons.glassShare, color: iconColor),
         ),
       ),

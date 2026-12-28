@@ -15,6 +15,10 @@ import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 enum MeoulSearchFieldVariant { filled, outlined, glass, floating }
 
 class MeoulSearchField extends StatelessWidget {
+  // 아이콘과 입력 글자 사이 10px 중 4px은 Material 3이 추가한다.
+  static const _searchIconRightPadding = 6.0;
+  static const _clearButtonRightPadding = 7.0;
+
   const MeoulSearchField({
     super.key,
     required this.controller,
@@ -75,7 +79,7 @@ class MeoulSearchField extends StatelessWidget {
                   color: colors.searchFloatingBackground,
                   border: Border.all(
                     color: colors.searchFloatingBorder,
-                    width: 0.5,
+                    width: MeoulLayout.floatingSearchBorderWidth,
                   ),
                   borderRadius: radius,
                 ),
@@ -90,6 +94,9 @@ class MeoulSearchField extends StatelessWidget {
   TextField _input(BuildContext context) {
     final colors = context.colors;
     final floating = variant == MeoulSearchFieldVariant.floating;
+    final iconBottomPadding = floating
+        ? MeoulSpacing.space0
+        : MeoulSpacing.space4;
     final constraints = floating
         ? const BoxConstraints(minHeight: MeoulLayout.floatingSearchHeight)
         : fieldIconConstraints;
@@ -124,9 +131,8 @@ class MeoulSearchField extends StatelessWidget {
         prefixIcon: Padding(
           padding: EdgeInsets.only(
             left: MeoulSpacing.space16,
-            // 아이콘과 입력 글자 사이 10px 중 4px은 Material 3이 추가한다.
-            right: 6,
-            bottom: floating ? 0 : MeoulSpacing.space4,
+            right: _searchIconRightPadding,
+            bottom: iconBottomPadding,
           ),
           child: Center(
             widthFactor: 1,
@@ -145,9 +151,9 @@ class MeoulSearchField extends StatelessWidget {
               : Padding(
                   // 검색창 높이가 달라도 지우기 아이콘의 상단 위치를 맞춘다.
                   padding: EdgeInsets.only(
-                    top: floating ? MeoulSpacing.space4 : 0,
-                    right: 7,
-                    bottom: floating ? 0 : MeoulSpacing.space4,
+                    top: floating ? MeoulSpacing.space4 : MeoulSpacing.space0,
+                    right: _clearButtonRightPadding,
+                    bottom: iconBottomPadding,
                   ),
                   child: Center(
                     widthFactor: 1,

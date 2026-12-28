@@ -72,7 +72,7 @@ class MeoulSelectField extends StatelessWidget {
                   if (filled && showCheck)
                     MeoulIcon(
                       MeoulIcons.check,
-                      size: 20,
+                      size: MeoulLayout.fieldIconSize,
                       color: colors.feedbackSuccess,
                     )
                   else
@@ -80,7 +80,7 @@ class MeoulSelectField extends StatelessWidget {
                       quarterTurns: 1,
                       child: MeoulIcon(
                         MeoulIcons.chevronRight,
-                        size: 20,
+                        size: MeoulLayout.fieldIconSize,
                         color: colors.contentMuted,
                       ),
                     ),

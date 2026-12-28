@@ -184,6 +184,8 @@ class _NavBarLayout extends MultiChildLayoutDelegate {
 }
 
 class _Wordmark extends StatelessWidget {
+  static const _symbolGap = 5.6;
+
   const _Wordmark({required this.color});
 
   final Color color;
@@ -195,7 +197,7 @@ class _Wordmark extends StatelessWidget {
       fit: BoxFit.scaleDown,
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: 5.6,
+        spacing: _symbolGap,
         children: [
           SvgPicture.asset(
             'assets/images/meoul_symbol.svg',

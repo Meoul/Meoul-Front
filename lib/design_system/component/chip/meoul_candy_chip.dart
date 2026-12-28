@@ -93,7 +93,9 @@ class MeoulCandyChip extends StatelessWidget {
               child: Container(
                 height: MeoulLayout.candyBalanceChipHeight,
                 // 직접 그린 테두리는 레이아웃에 포함되지 않아 두께만큼 여백을 더한다.
-                padding: padding.add(const EdgeInsets.all(1)),
+                padding: padding.add(
+                  const EdgeInsets.all(MeoulLayout.glassBorderWidth),
+                ),
                 child: content,
               ),
             )

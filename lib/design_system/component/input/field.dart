@@ -51,7 +51,7 @@ class FieldClearButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return MeoulIconButton(
       icon: icon,
-      iconSize: 20,
+      iconSize: MeoulLayout.fieldIconSize,
       label: '입력 지우기',
       color: color ?? context.colors.textDisabled,
       onPressed: () {

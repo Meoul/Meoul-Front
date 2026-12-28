@@ -3,10 +3,13 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:meoul/design_system/theme/token/effect_tokens.dart';
 import 'package:meoul/design_system/theme/token/gradient_tokens.dart';
+import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 
 class GlassPanel extends StatelessWidget {
-  static const outlineRadius = BorderRadius.all(Radius.circular(18));
+  static const outlineRadius = BorderRadius.all(
+    Radius.circular(MeoulRadius.outlinedGlass),
+  );
 
   const GlassPanel({
     super.key,
@@ -70,9 +73,15 @@ class _GlassRim extends CustomPainter {
         : MeoulGradients.glassButtonBorder;
     final paint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
+      ..strokeWidth = MeoulLayout.glassBorderWidth
       ..shader = gradient.createShader(rect);
-    canvas.drawRRect(radius.toRRect(rect).scaleRadii().deflate(0.5), paint);
+    canvas.drawRRect(
+      radius
+          .toRRect(rect)
+          .scaleRadii()
+          .deflate(MeoulLayout.glassBorderWidth / 2),
+      paint,
+    );
   }
 
   @override

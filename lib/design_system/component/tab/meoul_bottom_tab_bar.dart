@@ -37,6 +37,9 @@ class MeoulBottomTabItem {
 enum MeoulTabBarVariant { glass, tinted, solid }
 
 class MeoulBottomTabBar extends StatelessWidget {
+  static const _lightTintOpacity = 0.1;
+  static const _darkTintOpacity = 0.2;
+
   const MeoulBottomTabBar({
     super.key,
     required this.items,
@@ -59,12 +62,17 @@ class MeoulBottomTabBar extends StatelessWidget {
     final tint = switch (variant) {
       MeoulTabBarVariant.glass => colors.glassSurface,
       MeoulTabBarVariant.tinted => colors.bgSurface.withValues(
-        alpha: Theme.of(context).brightness == Brightness.dark ? 0.2 : 0.1,
+        alpha: Theme.of(context).brightness == Brightness.dark
+            ? _darkTintOpacity
+            : _lightTintOpacity,
       ),
       MeoulTabBarVariant.solid => colors.bgSurface,
     };
 
     final outerRim = items[selectedIndex].selectedRim == MeoulTabBarRim.outer;
+    final rimInset = outerRim
+        ? MeoulSpacing.space0
+        : MeoulLayout.glassBorderWidth;
     return SafeArea(
       top: false,
       child: Padding(
@@ -81,7 +89,7 @@ class MeoulBottomTabBar extends StatelessWidget {
             height: MeoulLayout.tabBarHeight,
             child: Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: MeoulSpacing.space8 + (outerRim ? 0 : 1),
+                horizontal: MeoulSpacing.space8 + rimInset,
               ),
               child: LayoutBuilder(builder: _buildItems),
             ),
@@ -196,8 +204,8 @@ class _TabIcon extends StatelessWidget {
       children: [
         icon,
         Positioned(
-          right: -4,
-          top: -3,
+          right: MeoulLayout.tabBarBadgeRight,
+          top: MeoulLayout.tabBarBadgeTop,
           child: TabCountBadge(count: item.badgeCount, onIcon: true),
         ),
       ],

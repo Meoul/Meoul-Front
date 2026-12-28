@@ -85,7 +85,7 @@ class MeoulOptionChip extends StatelessWidget {
         children: [
           MeoulIcon(
             icon,
-            size: 20,
+            size: MeoulLayout.optionChipIconSize,
             color: highlightIcon ? colors.brandPrimary : foreground,
           ),
           Flexible(
@@ -123,7 +123,7 @@ class _OptionCaption extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 1,
+        spacing: MeoulLayout.optionChipTextGap,
         children: [
           Text(
             label,

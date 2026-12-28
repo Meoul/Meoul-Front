@@ -24,9 +24,9 @@ enum MeoulButtonVariant {
 enum MeoulButtonSize {
   action(MeoulLayout.bottomButtonHeight, MeoulSpacing.space16),
   sheet(MeoulLayout.bottomSheetButtonHeight, MeoulSpacing.space16),
-  large(52, 26),
-  medium(44, MeoulSpacing.space20),
-  small(36, MeoulSpacing.space16);
+  large(MeoulLayout.largeButtonHeight, MeoulLayout.wideButtonHorizontalPadding),
+  medium(MeoulLayout.mediumButtonHeight, MeoulSpacing.space20),
+  small(MeoulLayout.smallButtonHeight, MeoulSpacing.space16);
 
   const MeoulButtonSize(this.height, this.horizontalPadding);
 
@@ -35,6 +35,9 @@ enum MeoulButtonSize {
 }
 
 class MeoulButton extends StatelessWidget {
+  static const _hoverAndFocusOpacity = 0.12;
+  static const _emphasisGradientOpacity = 0.2;
+
   const MeoulButton({
     super.key,
     required this.label,
@@ -91,7 +94,7 @@ class MeoulButton extends StatelessWidget {
         borderRadius: GlassPanel.outlineRadius,
       ),
       MeoulButtonVariant.emphasis => RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(MeoulRadius.emphasisButton),
       ),
       _ => const StadiumBorder(),
     };
@@ -104,7 +107,9 @@ class MeoulButton extends StatelessWidget {
           disabledForegroundColor: colors.buttonDisabledLabel,
           minimumSize: Size(MeoulLayout.minTouchTarget, size.height),
           padding: EdgeInsets.symmetric(
-            horizontal: emphasis ? 26 : size.horizontalPadding,
+            horizontal: emphasis
+                ? MeoulLayout.wideButtonHorizontalPadding
+                : size.horizontalPadding,
           ),
           visualDensity: VisualDensity.standard,
           // 작은 버튼은 표시 높이를 유지하면서 터치 영역만 넓힌다.
@@ -123,7 +128,7 @@ class MeoulButton extends StatelessWidget {
             }
             if (states.contains(WidgetState.focused) ||
                 states.contains(WidgetState.hovered)) {
-              return foreground.withValues(alpha: 0.12);
+              return foreground.withValues(alpha: _hoverAndFocusOpacity);
             }
             return null;
           }),
@@ -185,7 +190,9 @@ class MeoulButton extends StatelessWidget {
         child: content,
       ),
       MeoulButtonVariant.emphasis => DecoratedBox(
-        decoration: BoxDecoration(gradient: MeoulGradients.emphasis.scale(0.2)),
+        decoration: BoxDecoration(
+          gradient: MeoulGradients.emphasis.scale(_emphasisGradientOpacity),
+        ),
         child: content,
       ),
       _ => content,

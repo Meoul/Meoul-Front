@@ -3,6 +3,7 @@ import 'package:meoul/design_system/component/icon/meoul_icon.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
 import 'package:meoul/design_system/component/input/field.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
+import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
@@ -65,7 +66,11 @@ class MeoulTextField extends StatelessWidget {
             padding: const EdgeInsets.symmetric(
               horizontal: MeoulSpacing.space16,
             ),
-            child: MeoulIcon(icon, size: 20, color: messageColor),
+            child: MeoulIcon(
+              icon,
+              size: MeoulLayout.fieldIconSize,
+              color: messageColor,
+            ),
           );
 
     return Column(
@@ -104,8 +109,8 @@ class MeoulTextField extends StatelessWidget {
         color: enabled ? colors.textPrimary : colors.textDisabled,
       ),
       cursorColor: colors.brandPrimary,
-      cursorHeight: 20,
-      cursorWidth: 1.5,
+      cursorHeight: MeoulLayout.inputCursorHeight,
+      cursorWidth: MeoulLayout.inputCursorWidth,
       decoration: _decoration(context, suffix),
     );
   }
@@ -114,10 +119,13 @@ class MeoulTextField extends StatelessWidget {
     final colors = context.colors;
     final invalid = errorText != null;
     final border = OutlineInputBorder(
-      gapPadding: 0,
+      gapPadding: MeoulSpacing.space0,
       borderRadius: BorderRadius.circular(MeoulRadius.lg),
       borderSide: invalid
-          ? BorderSide(color: colors.feedbackDanger, width: 1.5)
+          ? BorderSide(
+              color: colors.feedbackDanger,
+              width: MeoulLayout.inputErrorBorderWidth,
+            )
           : BorderSide(color: colors.borderDefault),
     );
     return InputDecoration(
@@ -136,7 +144,10 @@ class MeoulTextField extends StatelessWidget {
       focusedBorder: invalid
           ? border
           : border.copyWith(
-              borderSide: BorderSide(color: colors.textPrimary, width: 2),
+              borderSide: BorderSide(
+                color: colors.textPrimary,
+                width: MeoulLayout.inputFocusedBorderWidth,
+              ),
             ),
       suffixIconConstraints: fieldIconConstraints,
       suffixIcon: Center(widthFactor: 1, heightFactor: 1, child: suffix),

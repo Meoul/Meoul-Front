@@ -3,6 +3,7 @@ import 'package:meoul/design_system/component/tab/tab_count_badge.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/effect_tokens.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
+import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
 import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 
@@ -56,7 +57,9 @@ class MeoulSegmentTab extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: _compact ? colors.compactSegmentBackground : colors.bgControl,
-        borderRadius: BorderRadius.circular(flat ? 14 : 10),
+        borderRadius: BorderRadius.circular(
+          flat ? MeoulRadius.flatSegment : MeoulRadius.segment,
+        ),
         border: flat || _compact
             ? null
             : Border.all(color: colors.borderDefault),
@@ -80,7 +83,7 @@ class MeoulSegmentTab extends StatelessWidget {
     final colors = context.colors;
     final selected = selectedIndex == index;
     final hasBadge = badgeIndex == index && badgeCount > 0;
-    final radius = BorderRadius.circular(10);
+    final radius = BorderRadius.circular(MeoulRadius.segment);
     final style = selected
         ? MeoulTypography.captionMedium
         : MeoulTypography.captionRegular;
@@ -95,7 +98,9 @@ class MeoulSegmentTab extends StatelessWidget {
         child: ExcludeSemantics(
           child: Padding(
             padding: EdgeInsets.symmetric(
-              vertical: _compact ? MeoulSpacing.space4 : 6,
+              vertical: _compact
+                  ? MeoulSpacing.space4
+                  : MeoulLayout.segmentVerticalPadding,
             ),
             child: Ink(
               decoration: BoxDecoration(
@@ -109,7 +114,7 @@ class MeoulSegmentTab extends StatelessWidget {
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: 6,
+                  spacing: MeoulLayout.segmentBadgeGap,
                   children: [
                     Flexible(
                       child: Text(
