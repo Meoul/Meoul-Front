@@ -6,8 +6,13 @@ import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/radius_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
+import 'package:meoul/design_system/theme/token/typography_tokens.dart';
 
 class MeoulTimerChip extends StatelessWidget {
+  static final _timeStyle = MeoulTypography.microMedium.copyWith(
+    fontFeatures: const [FontFeature.tabularFigures()],
+  );
+
   const MeoulTimerChip({super.key, required this.remaining});
 
   final Duration remaining;
@@ -18,6 +23,10 @@ class MeoulTimerChip extends StatelessWidget {
     final time = remaining.isNegative ? Duration.zero : remaining;
     final minutes = time.inMinutes;
     final seconds = time.inSeconds % Duration.secondsPerMinute;
+    final fontSize = _timeStyle.fontSize!;
+    final enlarged =
+        MediaQuery.textScalerOf(context).scale(fontSize) > fontSize;
+    const labelWidth = MeoulLayout.timerChipMinLabelWidth;
     return Semantics(
       container: true,
       excludeSemantics: true,
@@ -40,10 +49,14 @@ class MeoulTimerChip extends StatelessWidget {
               color: colors.timerChipForeground,
             ),
             Flexible(
-              child: ChipValue(
-                text: '$minutes:${seconds.toString().padLeft(2, '0')}',
-                color: colors.timerChipForeground,
-                minWidth: MeoulLayout.timerChipMinLabelWidth,
+              child: SizedBox(
+                width: minutes < 10 && !enlarged ? labelWidth : null,
+                child: ChipValue(
+                  text: '$minutes:${seconds.toString().padLeft(2, '0')}',
+                  color: colors.timerChipForeground,
+                  minWidth: labelWidth,
+                  style: _timeStyle,
+                ),
               ),
             ),
           ],
