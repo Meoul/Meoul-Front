@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meoul/design_system/design_system.dart';
 
-import 'fixture.dart';
+import '../../fixture.dart';
 
 void main() {
   const cover = Key('cover');
@@ -38,6 +38,35 @@ void main() {
     artist: 'wave to earth',
     onTap: onTap,
   );
+
+  testWidgets('곡 행은 순위와 보관함을 구분하고 전체를 한 번의 선택으로 처리한다', (tester) async {
+    var taps = 0;
+    for (final selected in [false, true]) {
+      await tester.pumpWidget(
+        testApp(
+          MeoulTrackRow(
+            title: 'seasons',
+            artist: 'wave to earth',
+            cover: const Placeholder(),
+            selected: selected,
+            rank: selected ? null : 1,
+            onTap: () => taps++,
+          ),
+          width: 393,
+        ),
+      );
+      expect(tester.getSize(row), const Size(393, 76));
+      expect(tester.getSize(find.byType(Placeholder)), const Size.square(52));
+      expect(find.text('1'), selected ? findsNothing : findsOneWidget);
+      expect(
+        tester.getSemantics(row),
+        isSemantics(isChecked: selected, hasTapAction: true),
+      );
+      await tester.tapAt(tester.getCenter(row) + const Offset(170, 0));
+      await tester.pumpAndSettle();
+    }
+    expect(taps, 2);
+  });
 
   testWidgets('C2 테두리형은 선택할 때만 테두리만큼 여백과 높이가 늘어난다', (tester) async {
     for (final selected in [false, true]) {

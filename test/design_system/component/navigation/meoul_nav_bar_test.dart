@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meoul/design_system/design_system.dart';
 
-import 'fixture.dart';
+import '../../fixture.dart';
 
 void main() {
   final bar = find.byType(MeoulNavBar);
