@@ -8,8 +8,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:meoul/design_system/design_system.dart';
 
 const _boundary = Key('golden');
+const _baseline = bool.fromEnvironment('MEOUL_GOLDEN_BASELINE');
 const _preview = bool.fromEnvironment('MEOUL_GOLDEN_PREVIEW');
 const _width = 393.0;
+
+String? _goldenDirectory() {
+  if (_baseline) {
+    if (_preview) {
+      throw ArgumentError('기준 이미지와 미리보기 모드는 함께 사용할 수 없습니다.');
+    }
+    if (!Platform.isLinux) {
+      throw UnsupportedError('기준 이미지 생성과 비교는 Linux에서만 지원합니다.');
+    }
+    return 'goldens';
+  }
+
+  // 기본 CI도 Linux에서 실행하므로 기준 이미지 비교는 명시적으로 요청할 때만 한다.
+  if (_preview || autoUpdateGoldenFiles) return '../../build/golden_preview';
+  return null;
+}
 
 class GoldenSample {
   const GoldenSample(
@@ -29,8 +46,8 @@ class GoldenSample {
 
 void testGoldenSample(GoldenSample sample, Brightness brightness) {
   final name = '${sample.name}_${brightness.name}';
-  final compare = Platform.isMacOS || _preview || autoUpdateGoldenFiles;
-  testWidgets('${compare ? '골든' : '렌더링'} · $name', (tester) async {
+  final directory = _goldenDirectory();
+  testWidgets('${directory == null ? '렌더링' : '골든'} · $name', (tester) async {
     await tester.binding.setSurfaceSize(Size(_width, sample.surfaceHeight));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
@@ -43,11 +60,7 @@ void testGoldenSample(GoldenSample sample, Brightness brightness) {
       await sample.afterPump?.call(tester);
       expect(tester.takeException(), isNull);
 
-      if (!compare) return;
-      // macOS 외에는 --update-goldens로도 저장소의 기준 이미지를 바꾸지 않는다.
-      final directory = Platform.isMacOS
-          ? 'goldens'
-          : '../../build/golden_preview';
+      if (directory == null) return;
       await expectLater(
         find.byKey(_boundary),
         matchesGoldenFile('$directory/$name.png'),
