@@ -6,6 +6,9 @@ final class SharedPreferencesAdapter implements LocalStorage {
   SharedPreferencesAdapter({SharedPreferencesAsync? preferences})
     : _preferences = preferences;
 
+  // Android 플러그인이 예약 접두사로 시작하는 문자열을 다른 타입으로 해석하지 않도록 한다.
+  static const _stringPrefix = 'meoul:string:';
+
   SharedPreferencesAsync? _preferences;
 
   // 플러그인 초기화 실패도 첫 저장소 작업의 예외로 처리한다.
@@ -20,13 +23,17 @@ final class SharedPreferencesAdapter implements LocalStorage {
         // Android의 getString은 문자열 목록의 인코딩 결과를 그대로 반환할 수 있다.
         final storageKey = _prefixedKey(key);
         final values = await _store.getAll(allowList: {storageKey});
-        return values[storageKey] as String?;
+        final value = values[storageKey] as String?;
+        if (value == null || !value.startsWith(_stringPrefix)) {
+          return value;
+        }
+        return value.substring(_stringPrefix.length);
       });
 
   @override
   Future<void> writeString(String key, String value) => guardStorage(
     StorageOperation.write,
-    () => _store.setString(_prefixedKey(key), value),
+    () => _store.setString(_prefixedKey(key), '$_stringPrefix$value'),
   );
 
   @override

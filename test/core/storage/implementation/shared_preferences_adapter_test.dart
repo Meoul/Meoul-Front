@@ -33,7 +33,8 @@ void main() {
       expect(await read(key), first);
       await write(key, updated);
       expect(await read(key), updated);
-      expect(await preferences.getAll(), {'meoul.feature.setting': updated});
+      final stored = updated is String ? 'meoul:string:$updated' : updated;
+      expect(await preferences.getAll(), {'meoul.feature.setting': stored});
       await storage.delete(key);
       expect(await read(key), isNull);
       expect(await preferences.getAll(), isEmpty);
@@ -41,6 +42,35 @@ void main() {
 
     test('문자열을 저장하고 빈 문자열로 갱신한 뒤 삭제한다', () async {
       await verifyValues(storage.readString, storage.writeString, '머울', '');
+    });
+
+    test('Android 실수형 예약 접두사로 시작하는 문자열을 그대로 읽는다', () async {
+      SharedPreferencesAsyncPlatform.instance = _AndroidPreferences();
+      const text = '${_AndroidPreferences.doublePrefix}1.25';
+
+      await storage.writeString('key', text);
+      expect(await storage.readString('key'), text);
+    });
+
+    test('원문이 저장용 접두사로 시작해도 원문을 보존한다', () async {
+      const text = 'meoul:string:머울';
+      await storage.writeString('key', text);
+      expect(await storage.readString('key'), text);
+    });
+
+    test('저장용 접두사 없이 저장한 기존 문자열은 그대로 읽는다', () async {
+      const text = '기존 meoul:string:값';
+      await SharedPreferencesAsync().setString('meoul.key', text);
+      expect(await storage.readString('key'), text);
+    });
+
+    test('double 값을 문자열로 조회하면 읽기 예외를 던진다', () async {
+      await storage.writeDouble('key', 1.25);
+      await expectLater(
+        storage.readString('key'),
+        _failsOn(StorageOperation.read),
+      );
+      expect(await storage.readDouble('key'), 1.25);
     });
 
     test('불리언을 저장하고 false로 갱신한 뒤 삭제한다', () async {
@@ -96,7 +126,7 @@ void main() {
     });
 
     test('Android처럼 목록이 문자열로 인코딩돼도 문자열 조회는 실패한다', () async {
-      SharedPreferencesAsyncPlatform.instance = _EncodedListPreferences();
+      SharedPreferencesAsyncPlatform.instance = _AndroidPreferences();
       const cities = ['서울', '부산'];
       await storage.writeStringList('recent', cities);
 
@@ -174,15 +204,32 @@ Matcher _failsOn(StorageOperation operation) => throwsA(
   isA<StorageException>().having((e) => e.operation, 'operation', operation),
 );
 
-final class _EncodedListPreferences extends InMemorySharedPreferencesAsync {
-  _EncodedListPreferences() : super.empty();
+final class _AndroidPreferences extends InMemorySharedPreferencesAsync {
+  _AndroidPreferences() : super.empty();
+
+  static const doublePrefix = 'VGhpcyBpcyB0aGUgcHJlZml4IGZvciBEb3VibGUu';
+
+  @override
+  Future<Map<String, Object>> getPreferences(
+    GetPreferencesParameters parameters,
+    SharedPreferencesOptions options,
+  ) async {
+    final values = await super.getPreferences(parameters, options);
+    values.updateAll((key, value) {
+      if (value is String && value.startsWith(doublePrefix)) {
+        return double.parse(value.substring(doublePrefix.length));
+      }
+      return value;
+    });
+    return values;
+  }
 
   @override
   Future<String?> getString(
     String key,
     SharedPreferencesOptions options,
   ) async {
-    final values = await getPreferences(
+    final values = await super.getPreferences(
       const GetPreferencesParameters(filter: PreferencesFilters()),
       options,
     );
