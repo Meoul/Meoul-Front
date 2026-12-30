@@ -5,6 +5,7 @@ import 'package:meoul/design_system/design_system.dart';
 class TabShell extends StatelessWidget {
   const TabShell({super.key, required this.navigationShell});
 
+  static const _homeIndex = 0;
   static const _items = [
     MeoulBottomTabItem(
       icon: MeoulIcons.home,
@@ -20,13 +21,19 @@ class TabShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBody: true,
-      body: navigationShell,
-      bottomNavigationBar: MeoulBottomTabBar(
-        items: _items,
-        selectedIndex: navigationShell.currentIndex,
-        onChanged: _changeTab,
+    return PopScope(
+      canPop: navigationShell.currentIndex == _homeIndex,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) navigationShell.goBranch(_homeIndex);
+      },
+      child: Scaffold(
+        extendBody: true,
+        body: navigationShell,
+        bottomNavigationBar: MeoulBottomTabBar(
+          items: _items,
+          selectedIndex: navigationShell.currentIndex,
+          onChanged: _changeTab,
+        ),
       ),
     );
   }
