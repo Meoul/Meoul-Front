@@ -6,7 +6,7 @@ import 'package:meoul/design_system/design_system.dart';
 void main() {
   testWidgets('앱이 뜬다', (tester) async {
     await tester.pumpWidget(const MeoulApp());
-    expect(find.text('MEOUL'), findsOneWidget);
+    expect(find.byType(MeoulBottomTabBar), findsOneWidget);
   });
 
   testWidgets('시스템 모드를 바꾸면 머울 색상과 Material 테마가 함께 바뀐다', (tester) async {
@@ -16,7 +16,7 @@ void main() {
     await tester.pumpWidget(const MeoulApp());
 
     void expectTheme(Brightness brightness, Color surface, Color text) {
-      final context = tester.element(find.byType(Scaffold));
+      final context = tester.element(find.byType(Scaffold).first);
       final theme = Theme.of(context);
       expect(theme.brightness, brightness);
       expect(context.colors.bgSurface, surface);
