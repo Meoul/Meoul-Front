@@ -5,6 +5,7 @@
 - 머울의 Android·iOS Flutter 클라이언트다. 명령은 이 저장소 루트에서 실행한다.
 - CI는 Flutter `3.47.6` stable을 사용한다. Dart SDK 제약은 `pubspec.yaml`의 `^3.10.0`을 따른다.
 - 의존성 설정과 로컬 실행은 [README](README.md)를 따른다. `env.json`이 없을 때만 `env.example.json`을 복사한다.
+- 코드 생성 대상이 바뀌면 `dart run build_runner build`를 실행한다. `*.g.dart`, `*.freezed.dart`는 직접 편집하지 않고 원본과 같은 커밋에 포함한다.
 
 ## 구조와 의존 방향
 

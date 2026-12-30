@@ -19,6 +19,17 @@ flutter run --dart-define-from-file=env.json
 | Flutter | 3.47.6 (stable) |
 | Dart | 3.13 이상 |
 
+## 코드 생성
+
+go_router의 타입 라우트, Riverpod의 Provider, Freezed 모델이나 JSON 변환을 정의한 원본을 변경하면 다음 명령을 실행합니다.
+
+```bash
+dart run build_runner build
+```
+
+작업 중 변경 사항을 자동으로 반영하려면 `dart run build_runner watch`를 사용합니다.
+CI에서는 코드를 생성하지 않으므로 원본과 함께 `*.g.dart`, `*.freezed.dart`의 변경 사항도 커밋합니다.
+
 ## 폴더 구조
 
 ```
