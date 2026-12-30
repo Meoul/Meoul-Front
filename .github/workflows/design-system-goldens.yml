@@ -31,6 +31,7 @@ jobs:
         run: |
           changed_files=$(git diff --name-only --no-renames "${BASE_SHA:?}...${HEAD_SHA:?}" -- \
             lib/design_system/ \
+            lib/core/util/ \
             test/design_system/ \
             assets/icons/ \
             ':(glob)assets/images/meoul_*' \
