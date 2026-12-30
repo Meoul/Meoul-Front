@@ -51,9 +51,7 @@ class MeoulButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
   }) : variant = MeoulButtonVariant.primary,
-       size = onPressed == null
-           ? MeoulButtonSize.large
-           : MeoulButtonSize.action,
+       size = MeoulButtonSize.action,
        _step = true;
 
   final String label;

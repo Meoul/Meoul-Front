@@ -99,20 +99,25 @@ void main() {
             );
             await tester.pumpAndSettle();
             final material = tester.widget<Material>(surface);
-            expect(tester.getSize(surface), Size(width, enabled ? 56 : 52));
+            final colors = tester.element(button).colors;
+            const label = MeoulTypography.buttonLabel;
+            expect(
+              tester.getSize(surface),
+              Size(width, MeoulLayout.bottomButtonHeight),
+            );
+            expect(tester.getRect(button), tester.getRect(surface));
             expect(material.shape, isA<StadiumBorder>());
             expect(
               material.color,
-              enabled ? const Color(0xFF_1C1C1E) : const Color(0x33_F2F2F2),
+              enabled
+                  ? colors.buttonTinted
+                  : colors.stepButtonDisabledBackground,
             );
-            expect(material.textStyle?.fontSize, enabled ? 17 : 15);
-            expect(
-              material.textStyle?.fontWeight,
-              enabled ? FontWeight.w700 : FontWeight.w500,
-            );
+            expect(material.textStyle?.fontSize, label.fontSize);
+            expect(material.textStyle?.fontWeight, label.fontWeight);
             expect(
               material.textStyle?.color,
-              enabled ? Colors.white : const Color(0xFF_B2B2B2),
+              enabled ? colors.textInverse : colors.buttonDisabledLabel,
             );
             await tester.tap(button);
             await tester.pumpAndSettle();
@@ -120,6 +125,26 @@ void main() {
           });
         }
       }
+
+      testWidgets('활성 상태가 바뀌어도 버튼 영역과 아래 요소의 위치를 유지한다', (tester) async {
+        Widget layout(VoidCallback? onPressed) => testApp(
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              MeoulButton.step(label: '다음', onPressed: onPressed),
+              const Text('안내 문구'),
+            ],
+          ),
+        );
+        await tester.pumpWidget(layout(null));
+        final bounds = tester.getRect(surface);
+        final below = tester.getRect(find.text('안내 문구'));
+        await tester.pumpWidget(layout(noop));
+        await tester.pumpAndSettle();
+        expect(tester.getRect(surface), bounds);
+        expect(tester.getRect(find.text('안내 문구')), below);
+      });
     });
 
     testWidgets('기본 하단 버튼은 비활성일 때도 높이 56을 유지한다', (tester) async {
