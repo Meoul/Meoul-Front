@@ -17,6 +17,8 @@ enum MeoulNavBarTrailingPlacement {
 }
 
 class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
+  static const _missingLabel = '뒤로가기와 닫기 외의 버튼에는 leadingLabel을 지정하세요.';
+
   const MeoulNavBar({
     super.key,
     this.title,
@@ -26,7 +28,14 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.trailing,
     this.trailingPlacement = MeoulNavBarTrailingPlacement.center,
     this.foregroundColor,
-  }) : _wordmark = false;
+  }) : _wordmark = false,
+       assert(
+         onLeadingPressed == null ||
+             leadingIcon == MeoulIcons.chevronLeft ||
+             leadingIcon == MeoulIcons.close ||
+             (leadingLabel != null && leadingLabel != ''),
+         _missingLabel,
+       );
 
   const MeoulNavBar.wordmark({
     super.key,
@@ -37,7 +46,14 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.trailingPlacement = MeoulNavBarTrailingPlacement.center,
     this.foregroundColor,
   }) : title = null,
-       _wordmark = true;
+       _wordmark = true,
+       assert(
+         onLeadingPressed == null ||
+             leadingIcon == MeoulIcons.chevronLeft ||
+             leadingIcon == MeoulIcons.close ||
+             (leadingLabel != null && leadingLabel != ''),
+         _missingLabel,
+       );
 
   final String? title;
 
@@ -54,13 +70,15 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => const Size.fromHeight(MeoulLayout.navBarHeight);
 
-  String get _buttonLabel =>
-      leadingLabel ??
-      switch (leadingIcon) {
-        MeoulIcons.chevronLeft => '뒤로가기',
-        MeoulIcons.close => '닫기',
-        _ => throw ArgumentError('다른 아이콘은 leadingLabel을 지정해야 합니다.'),
-      };
+  String get _buttonLabel {
+    final label = leadingLabel?.trim();
+    if (label != null && label.isNotEmpty) return label;
+    return switch (leadingIcon) {
+      MeoulIcons.chevronLeft => '뒤로가기',
+      MeoulIcons.close => '닫기',
+      _ => '추가 동작',
+    };
+  }
 
   @override
   Widget build(BuildContext context) {

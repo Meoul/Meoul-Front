@@ -172,6 +172,33 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    for (final wordmark in [false, true]) {
+      final type = wordmark ? '워드마크' : '일반';
+      MeoulNavBar nav({VoidCallback? onPressed, String? label}) => wordmark
+          ? MeoulNavBar.wordmark(
+              leadingIcon: MeoulIcons.more,
+              leadingLabel: label,
+              onLeadingPressed: onPressed,
+            )
+          : MeoulNavBar(
+              leadingIcon: MeoulIcons.more,
+              leadingLabel: label,
+              onLeadingPressed: onPressed,
+            );
+
+      test('$type / 추가 아이콘을 표시할 때 생성자에서 라벨 누락을 확인한다', () {
+        expect(() => nav(onPressed: noop), throwsAssertionError);
+        expect(() => nav(onPressed: noop, label: ''), throwsAssertionError);
+      });
+
+      testWidgets('$type / 버튼이 없으면 라벨이 필요 없고 표시할 때 지정한 라벨을 쓴다', (tester) async {
+        await tester.pumpWidget(testApp(nav()));
+        expect(button, findsNothing);
+        await tester.pumpWidget(testApp(nav(onPressed: noop, label: '더보기')));
+        expect(find.byTooltip('더보기'), findsOneWidget);
+      });
+    }
+
     testWidgets('배경에 맞춰 전경색을 바꾸고 추가 아이콘의 접근성 이름을 지정한다', (tester) async {
       const color = Color(0xFF_FAFAFA);
       await tester.pumpWidget(
