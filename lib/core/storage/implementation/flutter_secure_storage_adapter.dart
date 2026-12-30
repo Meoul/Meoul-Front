@@ -8,8 +8,9 @@ final class FlutterSecureStorageAdapter implements SecureStorage {
   static const _storage = FlutterSecureStorage(
     // 자동 초기화로 복호화 실패가 값 부재로 바뀌지 않도록 한다.
     aOptions: AndroidOptions(resetOnError: false),
+    // 기기가 다시 잠겨도 백그라운드 요청에 필요한 인증 정보를 읽을 수 있어야 한다.
     iOptions: IOSOptions(
-      accessibility: KeychainAccessibility.unlocked_this_device,
+      accessibility: KeychainAccessibility.first_unlock_this_device,
     ),
   );
 

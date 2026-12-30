@@ -60,11 +60,11 @@ void main() {
       await verifyOptions(containsPair('resetOnError', 'false'));
     });
 
-    test('iOS에서 모든 작업에 잠금이 풀린 현재 기기 전용 설정을 적용한다', () async {
+    test('iOS에서 모든 작업에 첫 잠금 해제 후 접근 가능한 현재 기기 전용 설정을 적용한다', () async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       await verifyOptions(
         allOf(
-          containsPair('accessibility', 'unlocked_this_device'),
+          containsPair('accessibility', 'first_unlock_this_device'),
           containsPair('synchronizable', 'false'),
           isNot(contains('groupId')),
         ),
