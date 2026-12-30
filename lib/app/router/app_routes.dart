@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meoul/app/router/placeholder_screen.dart';
 import 'package:meoul/app/router/tab_shell.dart';
+import 'package:meoul/app/router/x9_not_found_screen.dart';
 
 part 'app_routes.g.dart';
 
@@ -87,4 +88,13 @@ class LoginRoute extends GoRouteData with $LoginRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const PlaceholderScreen(title: '로그인');
+}
+
+@TypedGoRoute<NotFoundRoute>(path: '/not-found')
+class NotFoundRoute extends GoRouteData with $NotFoundRoute {
+  const NotFoundRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const NotFoundScreen();
 }

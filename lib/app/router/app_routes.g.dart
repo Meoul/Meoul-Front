@@ -6,7 +6,7 @@ part of 'app_routes.dart';
 // GoRouterGenerator
 // **************************************************************************
 
-List<RouteBase> get $appRoutes => [$tabShellRoute, $loginRoute];
+List<RouteBase> get $appRoutes => [$tabShellRoute, $loginRoute, $notFoundRoute];
 
 RouteBase get $tabShellRoute => StatefulShellRouteData.$route(
   factory: $TabShellRouteExtension._fromState,
@@ -145,6 +145,32 @@ mixin $LoginRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/login');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $notFoundRoute => GoRouteData.$route(
+  path: '/not-found',
+  hasOverriddenOnExit: false,
+  factory: $NotFoundRoute._fromState,
+);
+
+mixin $NotFoundRoute on GoRouteData {
+  static NotFoundRoute _fromState(GoRouterState state) => const NotFoundRoute();
+
+  @override
+  String get location => GoRouteData.$location('/not-found');
 
   @override
   void go(BuildContext context) => context.go(location);

@@ -96,4 +96,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(screen('홈'), findsOneWidget);
   });
+
+  testWidgets('잘못된 경로 안내 화면에서 뒤로가기를 누르면 홈으로 이동한다', (tester) async {
+    await tester.pumpWidget(const MeoulApp());
+    tester.element(screen('홈')).go('/unknown');
+    await tester.pumpAndSettle();
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    expect(screen('홈'), findsOneWidget);
+    expect(find.byType(NotFoundScreen), findsNothing);
+  });
 }
