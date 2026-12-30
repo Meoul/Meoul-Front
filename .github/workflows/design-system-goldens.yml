@@ -1,0 +1,58 @@
+name: Design system goldens
+
+on:
+  pull_request:
+    branches: [dev, main]
+    paths:
+      - 'lib/design_system/**'
+      - 'test/design_system/**'
+      - 'assets/icons/**'
+      - 'assets/images/meoul_*'
+      - 'assets/fonts/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/design-system-goldens.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  goldens:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.6
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: macOS 기준 이미지 비교
+        id: compare
+        run: flutter test --no-pub test/design_system/golden_test.dart
+
+      # 비교 실패를 유지하고, 검토할 새 이미지만 제공한다.
+      - name: 기준 이미지 후보 생성
+        id: candidates
+        if: failure() && steps.compare.outcome == 'failure'
+        run: flutter test --no-pub --update-goldens test/design_system/golden_test.dart
+
+      - name: 이미지 후보와 차이 저장
+        if: failure() && steps.candidates.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: meoul-goldens-macos
+          path: |
+            test/design_system/goldens/*.png
+            test/design_system/failures/*.png
+          retention-days: 7
+          if-no-files-found: error

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:meoul/design_system/theme/extension/meoul_colors.dart';
 
-// 기본 팔레트는 디자인 시스템 내부에서만 쓰고 화면에는 역할별 색상을 공개한다.
 abstract final class ColorTokens {
   static const main900 = Color(0xFF_56190C);
   static const main800 = Color(0xFF_6E200F);
@@ -48,10 +47,26 @@ abstract final class ColorTokens {
   static const paper = Color(0xFF_FCFAF7);
   static const darkSurface = Color(0xFF_0E0C13);
 
+  static const _buttonTinted = Color(0xFF_1C1C1E);
+  static const _buttonPrimaryPressed = Color(0xFF_3A3A3C);
+  static const _buttonSecondaryPressed = Color(0x33_767680);
+  static const _stepButtonDisabled = Color(0x33_F2F2F2);
+  static const _tabBarSelected = Color(0xB8_14141A);
+  static const _searchFloatingBackground = Color(0xD1_FFFFFF);
+  static const _searchFloatingBorder = Color(0xE6_FFFFFF);
+  static const _coolGray = Color(0xFF_F3F2F7);
+  static const _accentTeal = Color(0xFF_46D8C8);
+
+  static const _glassOnDark = Color(0x12_FFFFFF);
+  static const _glassClear = Color(0x1A_FFFFFF);
+  static const _glassSurface = Color(0x29_FFFFFF);
+  static const _glassFrost = Color(0x1F_767680);
+
   static const light = MeoulColors(
     bgSurface: white,
     bgSunken: Color(0xFF_F7F6F9),
     bgInverse: darkSurface,
+    bgControl: neutral100,
     borderSubtle: neutral100,
     borderDefault: neutral200,
     borderStrong: neutral400,
@@ -60,10 +75,48 @@ abstract final class ColorTokens {
     brandPressed: main400,
     brandSubtle: main100,
     brandOn: white,
+    brandBlack: neutral900,
     brandSecondary: secondary300,
     brandSecondarySubtle: secondary50,
+    accentTeal: _accentTeal,
+    buttonTinted: _buttonTinted,
+    buttonPrimaryPressed: _buttonPrimaryPressed,
+    buttonSecondaryPressed: _buttonSecondaryPressed,
+    buttonGhostPressed: neutral50,
+    buttonDisabledLabel: neutral400,
+    stepButtonDisabledBackground: _stepButtonDisabled,
+    compactSegmentBackground: neutral50,
+    // 8비트 알파로 반올림하지 않고 불투명도 10%를 유지한다.
+    tabBarTintedBackground: Color.fromRGBO(0xFF, 0xFF, 0xFF, 0.1),
+    tabBarSelected: _tabBarSelected,
+    tabBarInactive: neutral600,
+    tabBarBorder: white,
+    radioBorder: neutral300,
+    searchFilledBackground: neutral100,
+    searchFloatingBackground: _searchFloatingBackground,
+    searchFloatingBorder: _searchFloatingBorder,
+    textPrimaryOnDark: neutral50,
+    textDisabledOnDark: neutral700,
+    timerChipForeground: secondary400,
+    candyChipBackground: _coolGray,
+    candyChipForeground: main600,
+    candyChargeBackground: main500,
+    candyChargeOnGlass: neutral50,
+    trackRowSelectedBackground: _coolGray,
+    trackRowSelectedBorder: main200,
+    trackRowHighlight: main50,
+    textSecondaryOnLight: neutral600,
+    contentMuted: neutral500,
+    datePlaceForeground: neutral500,
     fillStrong: neutral900,
     fillOnStrong: white,
+    glassTint: white,
+    glassEdge: white,
+    glassActive: Color(0xFF_000000),
+    glassOnDark: _glassOnDark,
+    glassClear: _glassClear,
+    glassSurface: _glassSurface,
+    glassFrost: _glassFrost,
     mapGround: Color(0xFF_F4F2EE),
     mapRoad: Color(0xFF_EAE7E1),
     mapBlock: Color(0xCC_FFFFFF),
@@ -85,6 +138,7 @@ abstract final class ColorTokens {
     bgSurface: darkSurface,
     bgSunken: Color(0xFF_1A1722),
     bgInverse: white,
+    bgControl: neutral800,
     borderSubtle: neutral800,
     borderDefault: neutral700,
     borderStrong: neutral600,
@@ -93,10 +147,47 @@ abstract final class ColorTokens {
     brandPressed: main400,
     brandSubtle: main900,
     brandOn: white,
+    brandBlack: neutral900,
     brandSecondary: secondary200,
     brandSecondarySubtle: secondary900,
+    accentTeal: _accentTeal,
+    buttonTinted: _buttonTinted,
+    buttonPrimaryPressed: _buttonPrimaryPressed,
+    buttonSecondaryPressed: _buttonSecondaryPressed,
+    buttonGhostPressed: neutral800,
+    buttonDisabledLabel: neutral400,
+    stepButtonDisabledBackground: _stepButtonDisabled,
+    compactSegmentBackground: neutral800,
+    tabBarTintedBackground: Color(0x33_0E0C13),
+    tabBarSelected: _tabBarSelected,
+    tabBarInactive: neutral600,
+    tabBarBorder: white,
+    radioBorder: neutral300,
+    searchFilledBackground: neutral100,
+    searchFloatingBackground: _searchFloatingBackground,
+    searchFloatingBorder: _searchFloatingBorder,
+    textPrimaryOnDark: neutral50,
+    textDisabledOnDark: neutral700,
+    timerChipForeground: secondary400,
+    candyChipBackground: _coolGray,
+    candyChipForeground: main600,
+    candyChargeBackground: main500,
+    candyChargeOnGlass: neutral50,
+    trackRowSelectedBackground: _coolGray,
+    trackRowSelectedBorder: main200,
+    trackRowHighlight: main50,
+    textSecondaryOnLight: neutral600,
+    contentMuted: neutral500,
+    datePlaceForeground: white,
     fillStrong: neutral50,
     fillOnStrong: neutral900,
+    glassTint: Color(0xFF_1A1A1F),
+    glassEdge: Color(0xFF_6B6B73),
+    glassActive: white,
+    glassOnDark: _glassOnDark,
+    glassClear: _glassClear,
+    glassSurface: _glassSurface,
+    glassFrost: _glassFrost,
     mapGround: Color(0xFF_16141C),
     mapRoad: Color(0xFF_221F2A),
     mapBlock: Color(0xFF_1D1A25),

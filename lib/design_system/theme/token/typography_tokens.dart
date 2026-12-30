@@ -61,6 +61,14 @@ abstract final class MeoulTypography {
     letterSpacing: -0.34,
   );
 
+  static const buttonLabel = TextStyle(
+    fontFamily: baseFamily,
+    fontSize: 17,
+    fontWeight: FontWeight.w700,
+    height: 20 / 17,
+    letterSpacing: -0.17,
+  );
+
   static const bodyRegular = TextStyle(
     fontFamily: baseFamily,
     fontSize: 15,

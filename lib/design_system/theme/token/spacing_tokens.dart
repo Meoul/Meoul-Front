@@ -1,4 +1,5 @@
 abstract final class MeoulSpacing {
+  static const double space0 = 0;
   static const double space2 = 2;
   static const double space4 = 4;
   static const double space8 = 8;
