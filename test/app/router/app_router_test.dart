@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meoul/app/app.dart';
 import 'package:meoul/app/router/app_routes.dart';
-import 'package:meoul/app/router/not_found_screen.dart';
 import 'package:meoul/app/router/placeholder_screen.dart';
+import 'package:meoul/app/router/x9_not_found_screen.dart';
 import 'package:meoul/design_system/design_system.dart';
 
 void main() {
