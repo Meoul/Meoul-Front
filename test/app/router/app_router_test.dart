@@ -92,7 +92,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(NotFoundScreen), findsOneWidget);
 
-    await tester.tap(find.text('홈으로 가기'));
+    await tester.tap(find.text('홈으로'));
     await tester.pumpAndSettle();
     expect(screen('홈'), findsOneWidget);
   });

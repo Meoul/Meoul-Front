@@ -7,22 +7,32 @@ class NotFoundScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    void goHome() => const HomeRoute().go(context);
+
     return Scaffold(
+      appBar: MeoulNavBar(onLeadingPressed: goHome),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          spacing: MeoulSpacing.space16,
           children: [
             Text(
-              '화면을 찾을 수 없어요',
-              style: MeoulTypography.subtitle.copyWith(
+              '찾을 수 없어요',
+              style: MeoulTypography.titleLarge.copyWith(
                 color: context.colors.textPrimary,
               ),
             ),
+            const SizedBox(height: MeoulSpacing.space4),
+            Text(
+              '사라진 울림이거나 주소가 바뀌었어요.',
+              style: MeoulTypography.bodyRegular.copyWith(
+                color: context.colors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: MeoulSpacing.space24),
             MeoulButton(
-              label: '홈으로 가기',
-              size: MeoulButtonSize.medium,
-              onPressed: () => const HomeRoute().go(context),
+              label: '홈으로',
+              size: MeoulButtonSize.large,
+              onPressed: goHome,
             ),
           ],
         ),
