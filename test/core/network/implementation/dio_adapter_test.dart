@@ -157,25 +157,58 @@ void main() {
       );
     });
 
-    test('JSON 응답 수신 중 연결 중단을 네트워크 오류로 전달한다', () async {
-      Stream<Uint8List> interruptedBody() async* {
-        yield utf8.encode('{"id":');
-        throw const HttpException('Connection closed while receiving data');
+    group('응답 본문 수신 실패', () {
+      const closed = HttpException('Connection closed while receiving data');
+      final timeout = DioException.receiveTimeout(
+        requestOptions: RequestOptions(),
+        timeout: const Duration(seconds: 15),
+      );
+      final cancelled = DioException.requestCancelled(
+        requestOptions: RequestOptions(),
+        reason: null,
+      );
+
+      for (final (status, reason, cause, failure) in [
+        (401, '연결 중단', closed, isA<UnauthorizedFailure>()),
+        (401, '시간 초과', timeout, isA<UnauthorizedFailure>()),
+        (
+          503,
+          '소켓 오류',
+          const SocketException('Connection reset'),
+          isA<ServerFailure>(),
+        ),
+      ]) {
+        test('$status 응답은 $reason 시 상태와 기본 안내 문구를 유지한다', () async {
+          transport.response = _interruptedJson(status, cause);
+
+          await expectLater(
+            client.request(HttpMethod.get, '/me'),
+            throwsA(
+              failure
+                  .having((e) => e.statusCode, 'statusCode', status)
+                  .having((e) => e.code, 'code', isNull)
+                  .having((e) => e.message, 'message', '요청을 처리하지 못했어요.'),
+            ),
+          );
+          expect(transport.calls, 1);
+        });
       }
 
-      transport.response = ResponseBody(
-        interruptedBody(),
-        200,
-        headers: {
-          Headers.contentTypeHeader: [Headers.jsonContentType],
-        },
-      );
+      for (final (status, reason, cause, failure) in [
+        (200, '연결 중단', closed, isA<NetworkFailure>()),
+        (200, '시간 초과', timeout, isA<TimeoutFailure>()),
+        (401, '사용자 취소', cancelled, isA<CancelledFailure>()),
+      ]) {
+        test('$status 응답 수신 중 $reason 예외를 그대로 전달한다', () async {
+          transport.response = _interruptedJson(status, cause);
 
-      await expectLater(
-        client.request(HttpMethod.get, '/me'),
-        throwsA(isA<NetworkFailure>()),
-      );
-      expect(transport.calls, 1);
+          await expectLater(
+            client.request(HttpMethod.get, '/me'),
+            throwsA(failure),
+          );
+          expect(transport.calls, 1);
+        });
+      }
     });
 
     test('유효하지 않은 경로와 다른 서버로 향하는 요청은 전송하지 않는다', () async {
@@ -199,6 +232,21 @@ void main() {
       expect(transport.closed, isTrue);
     });
   });
+}
+
+ResponseBody _interruptedJson(int status, Exception cause) {
+  Stream<Uint8List> body() async* {
+    yield utf8.encode('{"code":');
+    throw cause;
+  }
+
+  return ResponseBody(
+    body(),
+    status,
+    headers: {
+      Headers.contentTypeHeader: [Headers.jsonContentType],
+    },
+  );
 }
 
 ResponseBody _json(Object? data, {int status = 200}) {

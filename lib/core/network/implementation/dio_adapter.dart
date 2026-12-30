@@ -80,9 +80,11 @@ final class _ResponseTransformer implements Transformer {
   ) async {
     try {
       return await _delegate.transformResponse(options, responseBody);
-    } on FormatException {
-      // Dio는 HTTP 오류를 전달하기 전에 본문을 해석하므로 상태 코드가 유실될 수 있다.
+    } on Exception catch (error) {
       if (options.validateStatus(responseBody.statusCode)) rethrow;
+      if (error is DioException && CancelToken.isCancel(error)) rethrow;
+
+      // Dio가 본문 변환 이후에도 원래 상태 코드로 badResponse를 만들도록 한다.
       return null;
     }
   }
