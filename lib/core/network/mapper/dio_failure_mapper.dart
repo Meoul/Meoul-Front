@@ -16,10 +16,22 @@ abstract final class DioFailureMapper {
       DioExceptionType.badCertificate => const CertificateFailure(),
       DioExceptionType.cancel => const CancelledFailure(),
       DioExceptionType.badResponse => _fromResponse(error.response),
+      DioExceptionType.unknown
+          when _isCertificateVerificationFailure(error.error) =>
+        const CertificateFailure(),
       DioExceptionType.unknown when _isConnectionLoss(error.error) =>
         const NetworkFailure(),
       DioExceptionType.unknown => const UnknownFailure(_fallbackMessage),
     };
+  }
+
+  static bool _isCertificateVerificationFailure(Object? cause) {
+    if (cause is! HandshakeException) return false;
+
+    // dart:io에서 인증서 검증 실패 사유가 osError에만 담길 수 있다.
+    const marker = 'CERTIFICATE_VERIFY_FAILED';
+    return cause.message.contains(marker) ||
+        (cause.osError?.message.contains(marker) ?? false);
   }
 
   static bool _isConnectionLoss(Object? cause) {
