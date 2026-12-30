@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   goldens:
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -36,21 +36,27 @@ jobs:
 
       - run: flutter pub get
 
-      - name: macOS 기준 이미지 비교
+      - name: Ubuntu 기준 이미지 비교
         id: compare
-        run: flutter test --no-pub test/design_system/golden_test.dart
+        run: >-
+          flutter test --no-pub --reporter expanded
+          --dart-define=MEOUL_GOLDEN_BASELINE=true
+          test/design_system/golden_test.dart
 
       # 비교 실패를 유지하고, 검토할 새 이미지만 제공한다.
       - name: 기준 이미지 후보 생성
         id: candidates
         if: failure() && steps.compare.outcome == 'failure'
-        run: flutter test --no-pub --update-goldens test/design_system/golden_test.dart
+        run: >-
+          flutter test --no-pub --update-goldens
+          --dart-define=MEOUL_GOLDEN_BASELINE=true
+          test/design_system/golden_test.dart
 
       - name: 이미지 후보와 차이 저장
         if: failure() && steps.candidates.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: meoul-goldens-macos
+          name: meoul-goldens-ubuntu
           path: |
             test/design_system/goldens/*.png
             test/design_system/failures/*.png

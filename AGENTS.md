@@ -42,7 +42,7 @@ flutter analyze
 flutter test
 ```
 
-- 공용 컴포넌트의 골든 테스트는 같은 PR에 포함한다. 기준 이미지 환경은 FE 개발 계획서의 macOS 기준을 따른다.
+- 공용 컴포넌트의 골든 테스트와 검토한 기준 이미지는 같은 PR에 포함한다. 기준 이미지는 Ubuntu 24.04 x64와 Flutter 3.47.6에서 생성하고 비교한다. 기본 CI는 렌더링을 검증하고 [골든 워크플로](.github/workflows/design-system-goldens.yml)에서 픽셀을 비교한다. [골든 테스트 안내](test/design_system/README.md)를 따른다.
 
 ## 이슈와 PR
 
