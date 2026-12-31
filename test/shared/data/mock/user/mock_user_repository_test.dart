@@ -10,12 +10,12 @@ void main() {
     provider: SocialProvider.kakao,
     token: 'social-token',
   );
-  late TokenStorage tokenStorage;
+  late SecureStorage secureStorage;
 
-  setUp(() => tokenStorage = TokenStorage(_FakeSecureStorage()));
+  setUp(() => secureStorage = _FakeSecureStorage());
 
   MockUserRepository repository({Failure? failure}) => MockUserRepository(
-    tokenStorage: tokenStorage,
+    secureStorage: secureStorage,
     delay: Duration.zero,
     failure: failure,
   );
@@ -35,7 +35,7 @@ void main() {
 
     await repository().signOut();
 
-    expect(await tokenStorage.read(), isNull);
+    expect(await TokenStorage(secureStorage).read(), isNull);
     expect(await repository().restore(), isNull);
   });
 
@@ -45,7 +45,7 @@ void main() {
       throwsA(isA<NetworkFailure>()),
     );
 
-    expect(await tokenStorage.read(), isNull);
+    expect(await TokenStorage(secureStorage).read(), isNull);
   });
 }
 

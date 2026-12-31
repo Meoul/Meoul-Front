@@ -76,6 +76,17 @@ void main() {
       expect(container.read(apiClientProvider.exists), isFalse);
     });
 
+    test('Mock 모드에서는 기본 Mock 사용자 저장소를 제공한다', () {
+      final container = ProviderContainer.test(
+        overrides: buildAppOverrides(
+          env: Env(useMock: 'true'),
+          appVersion: '1.2.3',
+        ),
+      );
+
+      expect(container.read(userRepositoryProvider), isA<MockUserRepository>());
+    });
+
     test('Mock을 끄면 앱 버전 없이 의존성을 구성할 수 없다', () {
       expect(
         () => buildAppOverrides(env: Env(useMock: 'false'), appVersion: null),

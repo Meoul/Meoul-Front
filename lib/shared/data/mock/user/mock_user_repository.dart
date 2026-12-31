@@ -1,16 +1,17 @@
 import 'package:meoul/core/error/error.dart';
+import 'package:meoul/core/storage/storage.dart';
 import 'package:meoul/shared/data/token_storage.dart';
 import 'package:meoul/shared/entity/entity.dart';
 import 'package:meoul/shared/repository/repository.dart';
 
 class MockUserRepository implements UserRepository {
-  const MockUserRepository({
-    required TokenStorage tokenStorage,
+  MockUserRepository({
+    required SecureStorage secureStorage,
     this.user = const User(id: '1024', role: UserRole.member, nickname: '가은'),
     this.isNewUser = false,
     this.delay = const Duration(milliseconds: 500),
     this.failure,
-  }) : _tokenStorage = tokenStorage;
+  }) : _tokenStorage = TokenStorage(secureStorage);
 
   final TokenStorage _tokenStorage;
   final User user;
