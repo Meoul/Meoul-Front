@@ -35,7 +35,8 @@ void main() {
 
     await repository().signOut();
 
-    expect(await TokenStorage(secureStorage).read(), isNull);
+    expect(await secureStorage.read('auth.accessToken'), isNull);
+    expect(await secureStorage.read('auth.refreshToken'), isNull);
     expect(await repository().restore(), isNull);
   });
 
