@@ -4,9 +4,9 @@ import 'package:meoul/core/network/interceptor/request_headers_interceptor.dart'
 
 void main() {
   group('RequestHeadersInterceptor', () {
-    final interceptor = RequestHeadersInterceptor(appVersion: '1.2.3');
+    final interceptor = RequestHeadersInterceptor(appVersion: ' 1.2.3 ');
 
-    test('JSON 응답과 앱 버전을 지정하고 다음 인터셉터로 전달한다', () {
+    test('JSON 응답과 앞뒤 공백을 제거한 앱 버전을 지정하고 다음 인터셉터로 전달한다', () {
       final options = RequestOptions();
       final handler = RequestInterceptorHandler();
 
