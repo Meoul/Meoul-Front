@@ -26,6 +26,7 @@ class _MeoulAppState extends State<MeoulApp> {
       theme: MeoulTheme.light,
       darkTheme: MeoulTheme.dark,
       routerConfig: _router,
+      builder: (_, child) => MeoulSystemUi(child: child!),
     );
   }
 }

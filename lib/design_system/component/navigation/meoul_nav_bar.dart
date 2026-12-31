@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:meoul/design_system/component/button/meoul_icon_button.dart';
 import 'package:meoul/design_system/component/icon/meoul_icons.dart';
+import 'package:meoul/design_system/component/layout/meoul_system_ui.dart';
 import 'package:meoul/design_system/theme/extension/theme_context.dart';
 import 'package:meoul/design_system/theme/token/layout_tokens.dart';
 import 'package:meoul/design_system/theme/token/spacing_tokens.dart';
@@ -28,6 +29,7 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.trailing,
     this.trailingPlacement = MeoulNavBarTrailingPlacement.center,
     this.foregroundColor,
+    this.statusBarBackgroundBrightness,
   }) : _wordmark = false,
        assert(
          onLeadingPressed == null ||
@@ -45,6 +47,7 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.trailing,
     this.trailingPlacement = MeoulNavBarTrailingPlacement.center,
     this.foregroundColor,
+    this.statusBarBackgroundBrightness,
   }) : title = null,
        _wordmark = true,
        assert(
@@ -65,6 +68,9 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? trailing;
   final MeoulNavBarTrailingPlacement trailingPlacement;
   final Color? foregroundColor;
+
+  /// 상태바 뒤의 배경이 테마와 다를 때 지정한다. [foregroundColor]와 독립적이다.
+  final Brightness? statusBarBackgroundBrightness;
   final bool _wordmark;
 
   @override
@@ -89,7 +95,7 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
             ? colors.textInverse
             : colors.textPrimary);
     final hasTitle = title?.trim().isNotEmpty ?? false;
-    return SafeArea(
+    final bar = SafeArea(
       bottom: false,
       child: SizedBox(
         height: preferredSize.height,
@@ -130,6 +136,10 @@ class MeoulNavBar extends StatelessWidget implements PreferredSizeWidget {
           ],
         ),
       ),
+    );
+    return MeoulSystemUi(
+      statusBarBackgroundBrightness: statusBarBackgroundBrightness,
+      child: bar,
     );
   }
 }
