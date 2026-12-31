@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meoul/app/app.dart';
 import 'package:meoul/design_system/design_system.dart';
@@ -8,6 +9,44 @@ void main() {
     await tester.pumpWidget(const MeoulApp());
     expect(find.byType(MeoulBottomTabBar), findsOneWidget);
   });
+
+  for (final (theme, opposite) in const [
+    (Brightness.light, Brightness.dark),
+    (Brightness.dark, Brightness.light),
+  ]) {
+    testWidgets('${theme.name} / 전체 화면에서 상단 바 없는 홈으로 돌아오면 상태바를 복원한다', (
+      tester,
+    ) async {
+      final platform = tester.platformDispatcher;
+      addTearDown(platform.clearPlatformBrightnessTestValue);
+      platform.platformBrightnessTestValue = theme;
+      tester.view.padding = const FakeViewPadding(top: 54);
+      addTearDown(tester.view.resetPadding);
+
+      await tester.pumpWidget(const MeoulApp());
+      await tester.pumpAndSettle();
+      final tabs = find.byType(MeoulBottomTabBar);
+      final navigator = Navigator.of(tester.element(tabs), rootNavigator: true);
+      _expectStatusBar(theme, icons: opposite);
+
+      final result = navigator.push<void>(
+        MaterialPageRoute(
+          builder: (context) => MeoulSystemUi(
+            statusBarBackgroundBrightness: opposite,
+            child: Scaffold(backgroundColor: context.colors.bgInverse),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      _expectStatusBar(opposite, icons: theme);
+
+      navigator.pop();
+      await tester.pumpAndSettle();
+      await result;
+      expect(tabs, findsOneWidget);
+      _expectStatusBar(theme, icons: opposite);
+    });
+  }
 
   testWidgets('시스템 모드를 바꾸면 머울 색상과 Material 테마가 함께 바뀐다', (tester) async {
     final platform = tester.platformDispatcher;
@@ -42,4 +81,9 @@ void main() {
       const Color(0xFFFAFAFA),
     );
   });
+}
+
+void _expectStatusBar(Brightness background, {required Brightness icons}) {
+  expect(SystemChrome.latestStyle?.statusBarIconBrightness, icons);
+  expect(SystemChrome.latestStyle?.statusBarBrightness, background);
 }
