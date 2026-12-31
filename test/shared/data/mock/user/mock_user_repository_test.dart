@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:meoul/core/error/error.dart';
 import 'package:meoul/core/storage/storage.dart';
 import 'package:meoul/shared/data/data.dart';
+import 'package:meoul/shared/data/mock/mock.dart';
 import 'package:meoul/shared/entity/entity.dart';
 
 void main() {
