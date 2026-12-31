@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:meoul/app/app.dart';
 import 'package:meoul/design_system/design_system.dart';
+
+import 'app/test_app.dart';
 
 void main() {
   testWidgets('앱이 뜬다', (tester) async {
-    await tester.pumpWidget(const MeoulApp());
+    await pumpMeoulApp(tester);
     expect(find.byType(MeoulBottomTabBar), findsOneWidget);
   });
 
@@ -23,7 +24,7 @@ void main() {
       tester.view.padding = const FakeViewPadding(top: 54);
       addTearDown(tester.view.resetPadding);
 
-      await tester.pumpWidget(const MeoulApp());
+      await pumpMeoulApp(tester);
       await tester.pumpAndSettle();
       final tabs = find.byType(MeoulBottomTabBar);
       final navigator = Navigator.of(tester.element(tabs), rootNavigator: true);
@@ -52,7 +53,7 @@ void main() {
     final platform = tester.platformDispatcher;
     addTearDown(platform.clearPlatformBrightnessTestValue);
     platform.platformBrightnessTestValue = Brightness.light;
-    await tester.pumpWidget(const MeoulApp());
+    await pumpMeoulApp(tester);
 
     void expectTheme(Brightness brightness, Color surface, Color text) {
       final context = tester.element(find.byType(Scaffold).first);
