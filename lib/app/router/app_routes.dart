@@ -81,6 +81,15 @@ class SettingsRoute extends GoRouteData with $SettingsRoute {
       const PlaceholderScreen(title: '설정');
 }
 
+@TypedGoRoute<SplashRoute>(path: '/splash')
+class SplashRoute extends GoRouteData with $SplashRoute {
+  const SplashRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const PlaceholderScreen(title: '스플래시');
+}
+
 @TypedGoRoute<LoginRoute>(path: '/login')
 class LoginRoute extends GoRouteData with $LoginRoute {
   const LoginRoute();
