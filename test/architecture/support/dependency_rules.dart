@@ -30,6 +30,7 @@ final class DependencyRules {
 
     final to = path.split('/');
     final area = to[1];
+    final isSharedData = path.startsWith('lib/shared/data/');
     switch (from) {
       case ['lib', 'core', ...]:
         if (area != 'core') {
@@ -38,6 +39,9 @@ final class DependencyRules {
       case ['lib', 'shared', ...]:
         if (area != 'shared' && area != 'core') {
           return 'shared는 다른 앱 계층 중 core만 참조할 수 있습니다.';
+        }
+        if (isDomain && isSharedData) {
+          return '공용 도메인에서 shared/data를 직접 참조할 수 없습니다.';
         }
       case ['lib', 'design_system', ...]:
         if (area != 'design_system' && !path.startsWith('lib/core/util/')) {
@@ -53,7 +57,7 @@ final class DependencyRules {
         if (!const {'core', 'shared', 'design_system'}.contains(area)) {
           return 'feature는 다른 앱 계층 중 core, shared, design_system만 참조할 수 있습니다.';
         }
-        if (path.startsWith('lib/shared/data/')) {
+        if (isSharedData) {
           return _layerViolation(layer, 'data');
         }
         if (layer == 'domain' && area == 'design_system') {

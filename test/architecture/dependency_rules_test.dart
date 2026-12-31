@@ -10,6 +10,8 @@ void main() {
   const screen = 'lib/features/auth/presentation/login.dart';
   const domain = 'lib/features/auth/domain/user.dart';
   const data = 'lib/features/auth/data/user_api.dart';
+  const entity = 'lib/shared/entity/user/user.dart';
+  const repository = 'lib/shared/repository/user/user_repository.dart';
   const shared = 'lib/shared/data/mock/user/mock_user_repository.dart';
   const core = 'lib/core/storage/storage.dart';
   const design = 'lib/design_system/theme/theme.dart';
@@ -169,7 +171,9 @@ export 'package:flutter/widgets.dart';
       ('lib/app/router/guards.dart', 'package:meoul/features/auth/auth.dart'),
       (core, '../config/config.dart'),
       (core, 'package:flutter/services.dart'),
+      (repository, 'package:meoul/shared/entity/entity.dart'),
       (shared, 'package:meoul/core/storage/storage.dart'),
+      (shared, 'package:meoul/shared/entity/entity.dart'),
       (shared, '../../../repository/repository.dart'),
       (design, '../component/button.dart'),
       (design, '../../core/util/formatter.dart'),
@@ -219,9 +223,12 @@ export 'package:flutter/widgets.dart';
       (domain, 'dart:ui_web'),
       (domain, 'package:flutter_riverpod/flutter_riverpod.dart'),
       (domain, 'package:meoul/design_system/design_system.dart'),
-      ('lib/shared/entity/user/user.dart', 'package:flutter/widgets.dart'),
-      ('lib/shared/entity/user/user.dart', 'dart:ui_web'),
-      ('lib/shared/repository/user/user_repository.dart', 'dart:ui'),
+      (entity, 'package:flutter/widgets.dart'),
+      (entity, 'dart:ui_web'),
+      (repository, 'dart:ui'),
+      (entity, '../../data/mock/mock.dart'),
+      (repository, 'package:meoul/shared/data/mock/mock.dart'),
+      ('lib/shared/domain/user.dart', '../data/remote/user_api.dart'),
       (shared, 'package:meoul/app/di/di.dart'),
       (shared, '../../../../features/auth/auth.dart'),
       (shared, 'package:meoul/design_system/design_system.dart'),
@@ -239,6 +246,18 @@ export 'package:flutter/widgets.dart';
         expect(rules.violations(source, "import '$uri';"), hasLength(1));
       });
     }
+  });
+
+  test('공용 저장소의 공개 파일에서 구현체를 export하면 위반 규칙을 알린다', () {
+    const source = 'lib/shared/repository/repository.dart';
+    const content = "export '../data/mock/mock.dart';";
+    expect(
+      rules.violations(source, content).single,
+      allOf(
+        contains('$source:1 → ../data/mock/mock.dart'),
+        contains('shared/data'),
+      ),
+    );
   });
 
   test('공개 파일에서 금지된 계층을 export하면 파일, 줄, 경로, 규칙을 알린다', () {
