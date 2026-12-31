@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meoul/design_system/design_system.dart';
@@ -174,6 +175,31 @@ void main() {
 
     for (final wordmark in [false, true]) {
       final type = wordmark ? '워드마크' : '일반';
+
+      testWidgets('$type / 상단 안전 영역까지 상태바 배경 밝기를 적용한다', (tester) async {
+        tester.view.padding = const FakeViewPadding(top: 54);
+        addTearDown(tester.view.resetPadding);
+        final appBar = wordmark
+            ? const MeoulNavBar.wordmark(
+                statusBarBackgroundBrightness: Brightness.dark,
+              )
+            : const MeoulNavBar(
+                title: '보관함',
+                statusBarBackgroundBrightness: Brightness.dark,
+              );
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: MeoulTheme.light,
+            home: Scaffold(appBar: appBar),
+          ),
+        );
+        expect(SystemChrome.latestStyle?.statusBarBrightness, Brightness.dark);
+        expect(
+          SystemChrome.latestStyle?.statusBarIconBrightness,
+          Brightness.light,
+        );
+      });
+
       MeoulNavBar nav({VoidCallback? onPressed, String? label}) => wordmark
           ? MeoulNavBar.wordmark(
               leadingIcon: MeoulIcons.more,
