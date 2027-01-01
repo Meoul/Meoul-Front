@@ -9,6 +9,7 @@ List<Override> buildAppOverrides({
   required Env env,
   required String? appVersion,
   TrackRepository? trackRepository,
+  UserRepository? userRepository,
 }) {
   final version = tryParseAppVersion(appVersion);
   final allowMissingVersion = env.useMock && appVersion == null;
@@ -20,6 +21,7 @@ List<Override> buildAppOverrides({
     envProvider.overrideWithValue(env),
     if (version != null) appVersionProvider.overrideWithValue(version),
     ..._trackOverrides(useMock: env.useMock, repository: trackRepository),
+    ..._userOverrides(useMock: env.useMock, repository: userRepository),
   ];
 }
 
@@ -32,5 +34,20 @@ List<Override> _trackOverrides({
       trackRepositoryProvider.overrideWithValue(repository)
     else if (useMock)
       trackRepositoryProvider.overrideWith((ref) => MockTrackRepository()),
+  ];
+}
+
+List<Override> _userOverrides({
+  required bool useMock,
+  required UserRepository? repository,
+}) {
+  return [
+    if (repository != null)
+      userRepositoryProvider.overrideWithValue(repository)
+    else if (useMock)
+      userRepositoryProvider.overrideWith(
+        (ref) =>
+            MockUserRepository(secureStorage: ref.watch(secureStorageProvider)),
+      ),
   ];
 }
