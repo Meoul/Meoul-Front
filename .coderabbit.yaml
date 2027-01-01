@@ -31,7 +31,8 @@ reviews:
       instructions: design_system이 features를 import하지 않는지 본다.
     - path: "**/*.dart"
       instructions: |
-        import는 상대경로 대신 package:meoul/... 절대경로를 쓴다.
+        lib/ 내부 코드를 import할 때는 package:meoul/... 절대경로를 쓴다.
+        상대경로는 test/ 내 파일이 test/ 내 보조 파일을 import할 때만 허용한다.
         print 대신 로거를 쓴다. 주석은 왜 그렇게 했는지만 한 줄로 남긴다.
 chat:
   auto_reply: true
