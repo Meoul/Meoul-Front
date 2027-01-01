@@ -35,4 +35,28 @@ void main() {
       );
     });
   }
+
+  test('다시 복원하다 실패하면 이전 사용자가 남아 있어도 로그인으로 보낸다', () async {
+    var fails = false;
+    final provider = FutureProvider<User?>((ref) async {
+      if (fails) throw const NetworkFailure();
+      return member.value;
+    }, retry: (_, _) => null);
+    final container = ProviderContainer.test();
+    await container.read(provider.future);
+
+    fails = true;
+    container.invalidate(provider);
+    await expectLater(
+      container.read(provider.future),
+      throwsA(isA<NetworkFailure>()),
+    );
+    final session = container.read(provider);
+
+    expect(session.value, member.value);
+    expect(
+      redirectByAuth(session: session, isAdmin: false, path: '/home'),
+      '/login',
+    );
+  });
 }

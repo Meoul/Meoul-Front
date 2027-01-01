@@ -32,7 +32,7 @@ final class SessionProvider extends $AsyncNotifierProvider<Session, User?> {
   Session create() => Session();
 }
 
-String _$sessionHash() => r'e0bc301ea8e2a8863e0d40149081996e85f0c1f2';
+String _$sessionHash() => r'af08e70e49d2720196a89a9701d0a82d77dfc285';
 
 abstract class _$Session extends $AsyncNotifier<User?> {
   FutureOr<User?> build();
@@ -90,4 +90,4 @@ final class IsAdminProvider extends $FunctionalProvider<bool, bool, bool>
   }
 }
 
-String _$isAdminHash() => r'5376fe2e1d78c17dfdebcc08e326b190f2f18a3a';
+String _$isAdminHash() => r'48d7068d50a254e1266bf7b2f566ef668b7e7154';

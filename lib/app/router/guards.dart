@@ -16,7 +16,9 @@ String? redirectByAuth({
   if (session.isLoading) return path == splash ? null : splash;
   if (path == const NotFoundRoute().location) return null;
 
-  if (session.value == null) return path == login ? null : login;
+  if (session.hasError || session.value == null) {
+    return path == login ? null : login;
+  }
   if (path == splash || path == login) return home;
 
   final isAdminPath = path == _adminPath || path.startsWith('$_adminPath/');
