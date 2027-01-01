@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:meoul/core/storage/storage.dart';
 
 class AuthTokens {
@@ -10,25 +12,28 @@ class AuthTokens {
 class TokenStorage {
   const TokenStorage(this._storage);
 
-  static const _accessTokenKey = 'auth.accessToken';
-  static const _refreshTokenKey = 'auth.refreshToken';
+  static const _tokensKey = 'auth.tokens';
 
   final SecureStorage _storage;
 
   Future<AuthTokens?> read() async {
-    final accessToken = await _storage.read(_accessTokenKey);
-    final refreshToken = await _storage.read(_refreshTokenKey);
-    if (accessToken == null || refreshToken == null) return null;
-    return AuthTokens(accessToken: accessToken, refreshToken: refreshToken);
+    final saved = await _storage.read(_tokensKey);
+    if (saved == null) return null;
+
+    final json = jsonDecode(saved) as Map<String, dynamic>;
+    return AuthTokens(
+      accessToken: json['accessToken'] as String,
+      refreshToken: json['refreshToken'] as String,
+    );
   }
 
-  Future<void> write(AuthTokens tokens) async {
-    await _storage.write(_accessTokenKey, tokens.accessToken);
-    await _storage.write(_refreshTokenKey, tokens.refreshToken);
-  }
+  Future<void> write(AuthTokens tokens) => _storage.write(
+    _tokensKey,
+    jsonEncode({
+      'accessToken': tokens.accessToken,
+      'refreshToken': tokens.refreshToken,
+    }),
+  );
 
-  Future<void> clear() async {
-    await _storage.delete(_accessTokenKey);
-    await _storage.delete(_refreshTokenKey);
-  }
+  Future<void> clear() => _storage.delete(_tokensKey);
 }
